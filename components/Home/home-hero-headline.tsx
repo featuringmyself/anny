@@ -22,7 +22,7 @@ export default function HomeHeroHeadline() {
         <span className="block sm:inline">Get cited in </span>
         <RotatingModelName />
         <span className="mt-1.5 block whitespace-nowrap text-[0.8em] text-zinc-500 sm:text-[1em]">
-          then keep the mention.
+          & fix what keeps you out
         </span>
       </span>
     </h1>
