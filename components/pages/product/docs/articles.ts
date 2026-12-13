@@ -440,11 +440,6 @@ export const docArticles: DocArticle[] = [
           "White-label PDF, agency branding, client logo, no Dodox chrome",
         ],
       },
-      { type: "h2", text: "API and MCP" },
-      {
-        type: "p",
-        text: "Advanced and agency plans include API keys under Settings → Developer. Pull visibility time series, mention rows, and fanout data into Looker, Sheets, or Slack bots. MCP access exposes the same objects to coding agents and internal tools.",
-      },
       {
         type: "callout",
         title: "Example weekly pack",
