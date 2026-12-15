@@ -9,6 +9,7 @@ import { RegisterCtaLink } from "@/components/register-cta-link";
 import { Button } from "@/components/ui/button";
 
 import chatgptLogo from "@/public/services/orbit/chatgpt.webp";
+import claudeLogo from "@/public/ai-logo/claudeLogo.svg";
 import geminiLogo from "@/public/services/orbit/gemini.webp";
 import perplexityLogo from "@/public/services/orbit/perplexity.webp";
 import copilotLogo from "@/public/services/orbit/copilot.webp";
@@ -17,6 +18,7 @@ const LOGOS = [
   { name: "ChatGPT", src: chatgptLogo },
   { name: "Gemini", src: geminiLogo },
   { name: "Perplexity", src: perplexityLogo },
+  { name: "Claude", src: claudeLogo },
   { name: "Copilot", src: copilotLogo },
 ] as const;
 
