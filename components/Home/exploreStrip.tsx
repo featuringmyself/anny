@@ -32,6 +32,24 @@ const links = [
     framing: "Free. Which bots are allowed or blocked?",
     group: "Tools",
   },
+  {
+    href: "/compare/ahrefs",
+    name: "Dodox vs Ahrefs",
+    framing: "Brand Radar already tracks AI mentions. Compare the jobs.",
+    group: "Compare",
+  },
+  {
+    href: "/compare/semrush",
+    name: "Dodox vs Semrush",
+    framing: "The $99 AI toolkit versus a separate GEO workflow.",
+    group: "Compare",
+  },
+  {
+    href: "/compare/profound",
+    name: "Dodox vs Profound",
+    framing: "Enterprise contract versus a published monthly price.",
+    group: "Compare",
+  },
 ] as const;
 
 export default function ExploreStrip() {
@@ -57,8 +75,13 @@ export default function ExploreStrip() {
       </div>
 
       <ul className="mx-auto mt-10 grid max-w-3xl gap-3 px-6 sm:grid-cols-2">
-        {links.map((item) => (
-          <li key={item.href}>
+        {links.map((item, index) => (
+          <li
+            key={item.href}
+            className={
+              index === links.length - 1 ? "sm:col-span-2" : undefined
+            }
+          >
             <Link
               href={item.href}
               className="group flex h-full flex-col rounded-2xl border p-5 text-left transition-transform hover:-translate-y-0.5"

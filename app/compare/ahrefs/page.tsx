@@ -1,44 +1,13 @@
-import { brand } from "@/components/Home/brand";
-import JsonLd from "@/components/JsonLd";
-import CompareHero from "@/components/pages/compare/CompareHero";
-import VsMatrix from "@/components/pages/compare/VsMatrix";
-import VsVerdict from "@/components/pages/compare/VsVerdict";
-import { ahrefsMatrix, ahrefsVerdict } from "@/components/pages/compare/data/ahrefs";
-import { pageMetadata, webpageJsonLd } from "@/lib/seo";
-
-const title = "Dodox vs Ahrefs, AI visibility comparison";
-const description =
-  "Ahrefs is SEO-first. Dodox is built for AI answer visibility, citations, and GEO across ChatGPT, Claude, Gemini, and more.";
+import ComparePage from "@/components/pages/compare/ComparePage";
+import { ahrefsCompare } from "@/components/pages/compare/data/ahrefs";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  path: "/compare/ahrefs",
-  title,
-  description,
+  path: ahrefsCompare.slug,
+  title: ahrefsCompare.title,
+  description: ahrefsCompare.description,
 });
 
 export default function CompareAhrefsPage() {
-  return (
-    <>
-      <JsonLd
-        data={webpageJsonLd({ path: "/compare/ahrefs", title, description })}
-      />
-      <CompareHero
-        competitor="Ahrefs"
-        framing="SEO-first vs AI answers"
-        headline={
-          <>
-            Ahrefs owns classic SEO.{" "}
-            <span style={{ color: brand.body }}>Dodox owns AI mentions.</span>
-          </>
-        }
-        description="Backlinks and SERPs still matter, but when buyers ask ChatGPT, you need a different dashboard."
-      />
-      <VsMatrix competitor="Ahrefs" rows={ahrefsMatrix} />
-      <VsVerdict
-        competitor="Ahrefs"
-        pickDodoxWhen={ahrefsVerdict.pickDodoxWhen}
-        pickCompetitorWhen={ahrefsVerdict.pickCompetitorWhen}
-      />
-    </>
-  );
+  return <ComparePage content={ahrefsCompare} />;
 }

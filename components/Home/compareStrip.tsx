@@ -12,17 +12,17 @@ const compares = [
   {
     href: "/compare/ahrefs",
     name: "Ahrefs",
-    framing: "SEO-first vs AI answer visibility",
+    framing: "Brand Radar already tracks AI mentions. Compare the jobs.",
   },
   {
     href: "/compare/semrush",
     name: "Semrush",
-    framing: "Marketing suite vs purpose-built GEO",
+    framing: "The $99 AI toolkit versus a separate GEO workflow.",
   },
   {
     href: "/compare/profound",
     name: "Profound",
-    framing: "Peer AI visibility tools compared",
+    framing: "Enterprise contract versus a published monthly price.",
   },
 ] as const;
 
@@ -58,8 +58,9 @@ export default function CompareStrip() {
           className="mt-5 max-w-md text-base font-medium leading-relaxed"
           style={{ color: BODY }}
         >
-          Classic SEO tools track rankings and backlinks. Dodox tracks whether AI
-          answers mention your brand, then helps you change that.
+          Ahrefs and Semrush now sell AI visibility too. These pages compare the
+          named products, the published prices, and when the other tool is the
+          better buy.
         </p>
       </div>
 

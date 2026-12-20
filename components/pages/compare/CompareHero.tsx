@@ -1,22 +1,22 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 
 import { brand } from "@/components/Home/brand";
+import { RegisterCtaLink } from "@/components/register-cta-link";
+import { TalkToSalesButton } from "@/components/talk-to-sales";
+import { Button } from "@/components/ui/button";
 
-import logoImg from "@/public/logo.png";
+import { COMPARE_CHECKED_ON } from "./types";
 
 type CompareHeroProps = {
   competitor: string;
-  framing: string;
   headline: ReactNode;
-  description: string;
+  shortAnswer: string;
 };
 
 export default function CompareHero({
   competitor,
-  framing,
   headline,
-  description,
+  shortAnswer,
 }: CompareHeroProps) {
   return (
     <header
@@ -31,19 +31,9 @@ export default function CompareHero({
         <div className="absolute bottom-[-24%] left-[-12%] h-90 w-110 rounded-full bg-[#45ab8d]/12 blur-[140px]" />
       </div>
 
-      <div className="relative mx-auto flex max-w-4xl flex-col items-center px-6 pt-16 pb-16 text-center sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
-        {/* <Image
-          src={logoImg}
-          alt="Dodox"
-          width={logoImg.width}
-          height={logoImg.height}
-          priority
-          className="h-9 w-auto object-contain sm:h-10"
-          style={{ width: "auto" }}
-        /> */}
-
+      <div className="relative mx-auto flex max-w-3xl flex-col items-center px-6 pt-16 pb-16 text-center sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
         <p
-          className="mt-6 text-sm font-semibold tracking-[0.08em] uppercase"
+          className="text-sm font-semibold tracking-[0.08em] uppercase"
           style={{ color: brand.tertiary }}
         >
           Dodox vs {competitor}
@@ -58,18 +48,34 @@ export default function CompareHero({
         </h1>
 
         <p
-          className="mt-5 max-w-xl text-base leading-relaxed font-medium sm:mt-6 sm:text-lg"
+          className="mt-5 max-w-2xl text-base leading-relaxed font-medium sm:mt-6 sm:text-lg"
           style={{ color: brand.body }}
         >
-          {description}
+          {shortAnswer}
         </p>
 
         <p
-          className="mt-4 text-sm font-semibold"
+          className="mt-4 max-w-xl text-sm font-medium"
           style={{ color: brand.bodyStrong }}
         >
-          {framing}
+          Published by Dodox. Facts checked {COMPARE_CHECKED_ON} against each
+          vendor&apos;s public pages.
         </p>
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Button
+            size="lg"
+            className="h-12 rounded-lg border border-zinc-900 bg-brand px-6 text-base font-semibold text-white shadow-sm hover:bg-emerald-50 hover:text-black"
+            render={<RegisterCtaLink source="compare-hero" />}
+          >
+            Start tracking
+          </Button>
+          <TalkToSalesButton
+            size="lg"
+            className="h-12 cursor-pointer rounded-lg border border-zinc-900 bg-white px-6 text-base font-semibold text-zinc-900 shadow-sm hover:bg-zinc-900 hover:text-white"
+            source="compare-hero"
+          />
+        </div>
       </div>
     </header>
   );

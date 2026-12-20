@@ -162,27 +162,29 @@ Visibility tracking for Google AI Mode and AI Overview, the SERP surfaces where 
 
 ### Dodox vs Ahrefs, https://www.dodoxhq.com/compare/ahrefs
 
-Ahrefs is SEO-first (backlinks, keyword research, technical crawl). Dodox is built for AI answer visibility, citations, and GEO across ChatGPT, Claude, Gemini, and more.
+Checked 20 December 2026. Ahrefs Brand Radar already tracks AI mentions, citations, and cited pages. Custom prompts start at $50/mo. One AI index is $199/mo. All platforms are $699/mo. Dodox is not a backlink index or a technical crawler.
 
-Pick Dodox when buyers ask ChatGPT or Gemini before they Google; you need to know which articles AI cites; marketing owns AI visibility as a channel.
+Pick Dodox when AI answers are a weekly workflow on the team's own prompts, and the team wants a published price plus an audit, Snapshots, or managed work.
 
-Pick Ahrefs when backlinks, content gaps, and technical SEO are still the primary KPI; you need deep crawl history and SERP datasets; AI answer tracking is a nice-to-have.
+Pick Ahrefs when backlinks, keywords, and crawl history are still the primary KPI, or when the team wants Brand Radar's prebuilt index beside Ahrefs SEO data.
+
+Use both when Ahrefs stays the SEO system and Dodox runs the daily AI-answer workflow.
 
 ### Dodox vs Semrush, https://www.dodoxhq.com/compare/semrush
 
-Semrush is an all-in-one marketing suite. Dodox is purpose-built for AI answer visibility and GEO.
+Checked 20 December 2026. The Semrush AI Visibility Toolkit is a real product at $99/mo per domain, with 25 tracked prompts, competitor research, prompt research, and an AI site audit. There is no free trial. Each extra user needs another $99 license.
 
-Pick Dodox when AI search is a first-class channel; you want crisp mention/source/model coverage without suite bloat; the team already has SEO tooling and needs a GEO layer.
+Pick Dodox when AI answers are the workflow and the team already has SEO tooling.
 
-Pick Semrush when one vendor for SEO, PPC, content, and social is required; AI visibility is secondary to classic rankings; budget already centers on Semrush.
+Pick Semrush when one vendor for SEO, PPC, content, and social is required, and AI visibility can stay a report beside rankings.
 
 ### Dodox vs Profound, https://www.dodoxhq.com/compare/profound
 
-Both track AI brand mentions and competitor visibility. Dodox emphasizes marketing-team UX, broader model coverage including Google AI Mode/Overview, agency multi-client workspaces, and actionable GEO gaps.
+Checked 20 December 2026. Profound sells custom Enterprise only. Starter and Growth were retired in September 2026. Enterprise lists up to 11 engines, including Google AI Mode and AI Overviews, plus SSO, SOC 2, and an API. Dodox does not claim broader model coverage than Profound.
 
-Pick Dodox for clarity over research-lab complexity, day-one AI Mode coverage, and agency portfolio views.
+Pick Dodox for a published monthly price, a self-serve start, the $100 audit, and $10 agency Snapshots.
 
-Pick Profound when already standardized on Profound for enterprise AI audits, or when deep custom research programs matter more than a daily dashboard.
+Pick Profound when the company needs enterprise controls, Profound's engine list, or a custom research program.
 
 ## Partnerships
 

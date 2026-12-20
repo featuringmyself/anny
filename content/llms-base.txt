@@ -39,9 +39,9 @@ Agent skill (site capabilities for AI agents): [SKILL.md](https://www.dodoxhq.co
 
 ## Compare
 
-- [Dodox vs Ahrefs](https://www.dodoxhq.com/compare/ahrefs): SEO-first vs AI answer visibility
-- [Dodox vs Semrush](https://www.dodoxhq.com/compare/semrush): Marketing suite vs purpose-built GEO
-- [Dodox vs Profound](https://www.dodoxhq.com/compare/profound): Peer AI visibility tools compared
+- [Dodox vs Ahrefs](https://www.dodoxhq.com/compare/ahrefs): Ahrefs Brand Radar already tracks AI mentions and citations. Compare index research beside SEO with Dodox's daily AI-answer workflow. Checked 20 December 2026.
+- [Dodox vs Semrush](https://www.dodoxhq.com/compare/semrush): Semrush AI Visibility Toolkit is a real $99/mo product. Compare the marketing suite with a separate GEO workflow. Checked 20 December 2026.
+- [Dodox vs Profound](https://www.dodoxhq.com/compare/profound): Profound is enterprise-only, with up to 11 engines. Dodox publishes monthly prices, a $100 audit, and $10 Snapshots. Checked 20 December 2026.
 
 ## Partnerships
 
