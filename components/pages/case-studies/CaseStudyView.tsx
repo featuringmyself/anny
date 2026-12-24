@@ -234,12 +234,12 @@ export default function CaseStudyView({ study }: CaseStudyViewProps) {
         <div className="mx-auto max-w-2xl">
           <p className="text-sm font-medium text-[#7a9fff]">Next step</p>
           <p className="mt-3 text-3xl font-medium tracking-tight text-balance md:text-4xl">
-            Ready to move your AI visibility?
+            See where AI answers mention you, and where they don&apos;t.
           </p>
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-zinc-400 md:text-base">
-            Dodox tracks visibility, answer position, sentiment, and sources
-            across ChatGPT, Gemini, AI Mode, and more - so you can close the
-            gaps that cost you recommendations.
+            Dodox tracks visibility, answer position, sentiment, and cited
+            sources across ChatGPT, Gemini, AI Mode, and more, so the next
+            recommendation is something you can measure and work on.
           </p>
           <div className="mt-8">
             <TalkToSalesButton
