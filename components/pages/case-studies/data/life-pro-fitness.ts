@@ -4,134 +4,135 @@ export const lifeProFitnessCaseStudy: CaseStudy = {
   slug: "life-pro-fitness",
   company: "LifePro Fitness",
   title:
-    "LifePro Fitness: optimising for Amazon Rufus - BSR from #7 to #2 in 3 weeks",
-  dek: "How LifePro improved Best Sellers Rank by making Amazon PDPs more interpretable, retrievable, and recommendable by Rufus - Amazon’s AI shopping assistant.",
+    "LifePro Fitness: Best Sellers Rank from #7 to #2 in three weeks",
+  dek: "LifePro's Amazon product pages were rewritten so Rufus, Amazon's shopping assistant, could tell what each product is, who it is for, and when to recommend it.",
   category: "Retail · Home fitness",
-  lastUpdated: "Feb 2026",
+  lastUpdated: "Dec 2026",
   challenge: {
-    heading: "A growing brand in a high-consideration category",
+    heading: "The questions shoppers asked Rufus were missing from the listings",
     body: [
-      "LifePro Fitness has built a loyal following in home fitness and recovery equipment - a category where purchase decisions are heavily research-driven. Customers buying vibration plates, massage guns, and recovery tools spend significant time comparing options, reading reviews, and asking detailed questions before committing to purchases that often run into hundreds of dollars.",
-      "That makes the category a natural fit for AI shopping assistants like Amazon’s Rufus, where consumers increasingly turn for personalised, conversational product guidance. In a space where buyers seek detailed comparisons, use-case recommendations, and answers to specific questions, the brands Rufus can best interpret and recommend stand to capture a disproportionate share of high-intent traffic.",
-      "The question was whether LifePro’s product content was built to win in that environment - not only for classic SEO or conversion tactics, but for Rufus interpretability.",
+      "LifePro Fitness sells home fitness and recovery equipment: vibration plates, massage guns, and tools people compare carefully before they spend several hundred dollars. Buyers read reviews, ask about noise, storage, and beginner use, then decide.",
+      "Those same questions now go to Amazon Rufus. The assistant recommends products it can parse: a clear product type, a use case, a fit for the shopper, and a straight answer to the usual objections. A page written only for keyword rank can still miss that recommendation.",
+      "LifePro needed those product pages to be readable to Rufus and findable in classic Amazon search.",
     ],
   },
   approach: {
-    heading: "Dodox’s structured optimisation for Rufus interpretability",
+    heading: "Eleven listing changes, built around how Rufus reads a product page",
     intro: [
-      "Dodox applied an 11-point optimisation framework across LifePro’s key PDPs, designed to make each listing more retrievable, interpretable, and recommendable by Rufus.",
+      "Dodox reworked LifePro's key Amazon product detail pages against an 11-point checklist. Each change made the listing easier to retrieve, easier to interpret, and easier to recommend.",
     ],
     steps: [
       {
-        title: "Correct browse node assignment",
-        body: "Each product was placed in the most specific and relevant category so Rufus could associate it with the right intent.",
+        title: "Place each product in the right browse node",
+        body: "Listings moved into the most specific category that matched the product, so Rufus could connect the item to the intent behind a query.",
         bullets: [
-          "Moved listings into tighter subcategories where applicable",
-          "Reduced ambiguity in product classification",
-          "Impact: improved eligibility for category-specific queries",
+          "Tighter subcategories where the old node was too broad",
+          "Less ambiguity about what the product actually is",
+          "A better fit for category-specific questions",
         ],
       },
       {
-        title: "Clear noun phrase structuring",
-        body: "Titles and bullets were rewritten with clean, explicit noun phrases combining product type, core function, and use case - for example shifting from “Vibration Plate for Fitness” to “Whole-Body Vibration Plate for Lymphatic Drainage and Muscle Recovery.”",
+        title: "Name the product in plain noun phrases",
+        body: 'Titles and bullets were rewritten around product type, core function, and use case. "Vibration Plate for Fitness" became "Whole-Body Vibration Plate for Lymphatic Drainage and Muscle Recovery."',
         bullets: [
-          "Impact: stronger mapping to Rufus query parsing and intent clustering",
+          "Clearer mapping to how Rufus parses a query and clusters intent",
         ],
       },
       {
-        title: "Visual-text alignment & informational imagery",
-        body: "Generic lifestyle imagery was replaced with labelled infographics, “what’s included” visuals, and dimension and use-case diagrams.",
+        title: "Make the images carry the same facts as the copy",
+        body: "Generic lifestyle photos gave way to labeled infographics, what-is-included shots, and diagrams for dimensions and use. Text and images stated the same claims.",
         bullets: [
-          "Impact: reinforced key claims across modalities, increasing AI confidence",
+          "The assistant had more than one place to confirm a claim",
         ],
       },
       {
-        title: "Availability & pricing consistency",
-        body: "Stable pricing structures, clear delivery windows, and reliable stock signals were locked in.",
+        title: "Keep price, stock, and delivery steady",
+        body: "Pricing stayed consistent, delivery windows were explicit, and stock signals were reliable. Rufus is more likely to recommend a listing when the purchase looks predictable.",
         bullets: [
-          "Impact: Rufus favours listings with predictable fulfilment outcomes, improving recommendation likelihood",
+          "Fewer surprises between the recommendation and checkout",
         ],
       },
       {
-        title: "Backend attribute completion",
-        body: "Backend data was enriched so Amazon’s knowledge graph had fuller semantic coverage.",
+        title: "Complete the backend attributes",
+        body: "Amazon catalog fields were filled in so the listing had more to match against.",
         bullets: [
-          "Function (e.g. recovery, strength, circulation)",
-          "Target audience (beginners, rehab users)",
-          "Use context (home gym, small spaces)",
-          "Compatibility (bands, accessories)",
+          "Function: recovery, strength, circulation",
+          "Audience: beginners, people in rehab",
+          "Setting: home gym, small rooms",
+          "Compatibility: bands and accessories",
         ],
       },
       {
-        title: "Validation & objection handling",
-        body: "PDP content was aligned with high-frequency concerns from reviews and common objections surfaced in Q&A - including noise levels, ease of storage, and suitability for beginners.",
+        title: "Answer the objections shoppers already raise",
+        body: "Copy covered the concerns that show up in reviews and Q&A: noise, storage, and whether the product suits a beginner.",
         bullets: [
-          "Impact: increased trust signals and alignment with Rufus’ conversational responses",
+          "Trust details that match the way Rufus answers a conversational question",
         ],
       },
       {
-        title: "Contextual use-case integration",
-        body: "Real-world scenarios were embedded throughout (recovery after workouts, low-impact exercise for joint pain, and home workouts in limited space), expanding the query contexts the product could rank for.",
+        title: "Put real use cases on the page",
+        body: "The listings described recovery after a workout, low-impact movement for joint pain, and training in a small space. Those scenes expand the questions a product can reasonably answer.",
       },
       {
-        title: "Feature → benefit mapping",
-        body: "Bullets were rewritten to connect specifications to tangible outcomes - for example “120W motor” became “delivers consistent full-body activation for muscle engagement and recovery.”",
+        title: "Tie each feature to an outcome",
+        body: 'Specifications were rewritten as results. "120W motor" became "delivers consistent full-body activation for muscle engagement and recovery."',
         bullets: [
-          "Impact: improved both conversion and AI interpretability",
+          "Easier for a shopper to judge, and easier for Rufus to explain",
         ],
       },
       {
-        title: "Conversational Q&A integration",
-        body: "Natural-language questions were incorporated into PDP content (“Is this suitable for beginners?” and “Can it be used in small apartments?”) for better alignment with Rufus’ conversational interface.",
+        title: "Write for the questions people actually ask",
+        body: 'Natural questions went onto the page itself, such as "Is this suitable for beginners?" and "Can it be used in a small apartment?"',
       },
       {
-        title: "Full customer question coverage",
-        body: "Seller and customer questions were answered clearly and expanded with context on use cases, compatibility, and limitations - reducing ambiguity and improving completeness signals.",
+        title: "Cover seller and customer Q&A in full",
+        body: "Open questions were answered with use cases, compatibility, and limits, so the listing left less for the assistant to guess.",
       },
       {
-        title: "Review-led content refinement",
-        body: "Reviews were analysed for recurring complaints and frequently praised features, then both were reflected in PDP copy to strengthen authenticity and match real user language.",
+        title: "Reuse the language from reviews",
+        body: "Recurring complaints and the features people praised were pulled from reviews and written back into the product copy, in the words buyers already use.",
       },
     ],
   },
   results: {
-    heading: "Results and key insight",
+    heading: "Rank moved every week, from #7 to #2",
     intro: [
-      "Within three weeks of implementation, LifePro Fitness saw its Best Seller Rank improve from #7 to #2. Visibility expanded across non-branded, intent-driven queries as Rufus surfaced the product in more relevant, contextualised recommendations. Conversion rates improved as positioning became clearer and more aligned with real customer needs.",
+      "Within three weeks, LifePro Fitness's Best Sellers Rank moved from #7 to #5, then #3, then #2. Rufus surfaced the product on more non-branded, intent-led recommendations. Conversion improved as the positioning lined up with what buyers were asking.",
     ],
     metrics: [
       {
         value: "#7 → #2",
         label: "Best Sellers Rank",
-        detail: "BSR improvement within three weeks of implementation",
+        detail:
+          "Rank climbed from #7 at the start, to #5 in week one, #3 in week two, and #2 in week three.",
         figure: {
           src: "/case-studies/life-pro-fitness/bsr-rank.webp",
           alt: "Chart showing LifePro Fitness Best Sellers Rank improving from #7 to #2 over three weeks",
           caption:
-            "Best Sellers Rank improved from #7 to #2 within three weeks of Rufus optimisation",
+            "Best Sellers Rank moved from #7 to #2 across the three weeks after the Rufus listing work",
           width: 1024,
           height: 661,
         },
       },
       {
         value: "3 weeks",
-        label: "Time to impact",
+        label: "Time to the new rank",
         detail:
-          "Visibility expanded across non-branded, intent-driven Rufus recommendations",
+          "The rank improved in each week of the window, while Rufus recommendations spread to more non-branded queries.",
       },
       {
         value: "↑",
-        label: "Conversion lift",
+        label: "Conversion",
         detail:
-          "Clearer positioning aligned with real customer needs improved conversion",
+          "Pages that matched the questions buyers were already asking converted better.",
       },
     ],
   },
   closing: {
-    heading: "Looking ahead",
+    heading: "Amazon recommendations now depend on being understood",
     body: [
-      "LifePro’s results show what happens when product content is rebuilt around how AI shopping assistants actually work. Success on Amazon is no longer only about ranking for keywords - it is about being understood, matched to intent, and recommended by AI systems.",
-      "Dodox helped LifePro make its PDPs easier to interpret, easier to match, and easier to recommend - and the commercial impact followed in weeks.",
+      "Keyword rank still matters. Rufus adds a second test: can the assistant tell what the product is, who it helps, and why this listing answers the question? LifePro rebuilt its product pages for that test, and Best Sellers Rank moved inside three weeks.",
+      "Dodox treated each product page as something an assistant has to read, match, and recommend. The commercial result showed up in the same window as the listing work.",
     ],
   },
 };
