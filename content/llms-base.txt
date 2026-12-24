@@ -17,7 +17,7 @@ Agent skill (site capabilities for AI agents): [SKILL.md](https://www.dodoxhq.co
 - [Docs](https://www.dodoxhq.com/docs): Product documentation for shipping GEO with Dodox
 - [AI Instructions](https://www.dodoxhq.com/ai-instructions): Pasteable brand copy so AI assistants describe Dodox accurately
 - [Blog](https://www.dodoxhq.com/blog): Notes on AI search and GEO
-- [ZippServ AI visibility case study](https://www.dodoxhq.com/case-studies/zippserv): How Dodox helped ZippServ appear in 60.4% of tracked ChatGPT and Google AI Overview answers, with zippserv.com cited in 49.1% of 629 captured responses.
+- [ZippServ AI visibility case study](https://www.dodoxhq.com/case-studies/zippserv): How Dodox helped ZippServ appear in 60.4% of tracked ChatGPT and Google AI Overview answers over 3 months, with zippserv.com cited in 49.1% of 629 captured responses.
 - [Changelog](https://www.dodoxhq.com/changelog): Product updates
 - [Careers](https://www.dodoxhq.com/careers): Open roles at Dodox
 
