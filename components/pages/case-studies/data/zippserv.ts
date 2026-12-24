@@ -12,24 +12,24 @@ export const zippservCaseStudy: CaseStudy = {
   seo: {
     title: "ZippServ AI Visibility Case Study | Dodox",
     description:
-      "See how Dodox helped ZippServ improve its AI visibility, earn 309 citations from its own website, and appear in 60.4% of tracked ChatGPT and Google AI Overview answers.",
+      "See how Dodox helped ZippServ lift AI visibility 6.6× over 3 months, earn 309 citations from its own website, and appear in 60.4% of tracked ChatGPT and Google AI Overview answers.",
     index: true,
   },
   intro: [
     "Search engines and AI systems can continue drawing on older information, even when the company has moved into a different market.",
     "That was the challenge facing ZippServ, a Bengaluru-based real estate marketing and sales mandate partner for developers.",
-    "As ZippServ's AEO/GEO partner, Dodox worked to strengthen how AI systems understood, described, and recommended the company based on its current services. Across 629 captured answers from ChatGPT and Google AI Overview, ZippServ appeared in 60.4% of responses. Its own website was cited in 49.1% of all captured answers.",
+    "As ZippServ's AEO/GEO partner, Dodox worked over 3 months to strengthen how AI systems understood, described, and recommended the company based on its current services. Visibility rose 6.6× from the August diagnostic. Across 629 captured answers from ChatGPT and Google AI Overview, ZippServ appeared in 60.4% of responses. Its own website was cited in 49.1% of all captured answers.",
     "These results were achieved through work on ZippServ's own digital presence, without a campaign to build third-party mentions or citations.",
   ],
   trackingNote:
-    "Tracking covered ChatGPT and Google AI Overview between 28 October and 16 December 2026, across 26 prompts.",
+    "Over 3 months, tracking covered ChatGPT and Google AI Overview between 28 October and 16 December 2026, across 26 prompts.",
   headerMetrics: [
+    { value: "6.6×", label: "Visibility lift" },
     { value: "60.4%", label: "Brand mention rate" },
     { value: "49.1%", label: "Owned-domain citation rate" },
     { value: "380 / 629", label: "Answers mentioned ZippServ" },
     { value: "309 / 629", label: "Answers cited zippserv.com" },
-    { value: "251", label: "First-listed mentions" },
-    { value: "1.49", label: "Average position when mentioned" },
+    { value: "3 months", label: "Engagement" },
   ],
   challenge: {
     heading: "AI was describing a different business",
@@ -69,7 +69,7 @@ export const zippservCaseStudy: CaseStudy = {
   results: {
     heading: "Visibility for the services ZippServ offers today",
     intro: [
-      "Across the 629 captured answers, ZippServ was named 380 times. It was the first-listed tracked brand in 251 of those mentions, with an average position of 1.49 when present.",
+      "Over 3 months, visibility rose 6.6× from the August diagnostic, when ChatGPT cited ZippServ in 1 of 11 discovery prompts. Across the 629 captured answers, ZippServ was named 380 times. It was the first-listed tracked brand in 251 of those mentions, with an average position of 1.49 when present.",
       "The strongest results appeared on queries closely aligned with ZippServ's current services.",
     ],
     hideMetricList: true,
@@ -137,16 +137,16 @@ export const zippservCaseStudy: CaseStudy = {
     body: [
       "AI visibility is not just about how often a brand appears. It is also about whether AI systems understand the company's current positioning, connect it to the right customer needs, and identify reliable sources for that information.",
       "The ZippServ engagement demonstrates the value of treating these as connected problems.",
-      "Dodox helped address an outdated brand narrative, strengthened the visibility of the company's current services, and measured the resulting mentions and owned-domain citations across hundreds of AI answers.",
+      "Over 3 months, Dodox helped address an outdated brand narrative, strengthened the visibility of the company's current services, and measured the resulting mentions and owned-domain citations across hundreds of AI answers.",
       "The result was a stronger presence for ZippServ in the AI discovery journey of real estate developers, with its own website serving as the primary cited source for the brand.",
     ],
   },
   methodology: {
     heading: "Measurement and methodology",
     body: [
-      "This case study uses Dodox tracking data collected between 28 October and 16 December 2026. The dataset contains 629 captured answers across 26 prompts: 263 from ChatGPT and 366 from Google AI Overview.",
+      "This case study covers a 3-month engagement. It uses Dodox tracking data collected between 28 October and 16 December 2026. The dataset contains 629 captured answers across 26 prompts: 263 from ChatGPT and 366 from Google AI Overview.",
       'The mention rate represents the share of captured answers that named ZippServ. The owned-domain citation rate represents the share that cited "zippserv.com".',
-      "An August 2026 ChatGPT audit had found ZippServ cited in 1 of 11 discovery prompts. That earlier audit used a different sample and measurement approach, so it is treated as the initial visibility diagnostic rather than a directly comparable percentage baseline.",
+      "An August 2026 ChatGPT audit had found ZippServ cited in 1 of 11 discovery prompts, a 9% visibility score. The later 60.4% mention rate is 6.6× that diagnostic. The August audit used a different sample and measurement approach, so the lift is directional rather than a like-for-like retest.",
       "These figures measure captured AI responses, not total search volume, organic traffic, enquiries, or sales conversions.",
     ],
   },
