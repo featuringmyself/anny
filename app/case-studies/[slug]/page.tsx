@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import JsonLd from "@/components/JsonLd";
 import CaseStudyView from "@/components/pages/case-studies/CaseStudyView";
 import {
   getCaseStudyBySlug,
   getCaseStudySlugs,
 } from "@/components/pages/case-studies/data";
-import { SITE_NAME } from "@/lib/site";
+import {
+  absoluteUrl,
+  breadcrumbJsonLd,
+  pageMetadata,
+  webpageJsonLd,
+} from "@/lib/seo";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -33,6 +40,15 @@ export async function generateMetadata({
     };
   }
 
+  if (study.seo?.index) {
+    return pageMetadata({
+      path: `/case-studies/${study.slug}`,
+      title: study.seo.title,
+      description: study.seo.description,
+      robots: { index: true, follow: true },
+    });
+  }
+
   return {
     title: `${study.company} case study - ${SITE_NAME}`,
     description: study.dek,
@@ -57,8 +73,49 @@ export default async function CaseStudyPage({ params }: PageProps) {
     notFound();
   }
 
+  const path = `/case-studies/${study.slug}`;
+  const title = study.seo?.title ?? `${study.company} case study - ${SITE_NAME}`;
+  const description = study.seo?.description ?? study.dek;
+
   return (
     <main>
+      {study.seo?.index ? (
+        <>
+          <JsonLd
+            data={webpageJsonLd({
+              path,
+              title,
+              description,
+            })}
+          />
+          <JsonLd
+            data={{
+              "@context": "https://schema.org",
+              "@type": "Article",
+              "@id": `${absoluteUrl(path)}#article`,
+              headline: study.title,
+              description,
+              dateModified: "2026-12-24",
+              inLanguage: "en",
+              mainEntityOfPage: absoluteUrl(path),
+              url: absoluteUrl(path),
+              author: { "@id": `${SITE_URL}#organization` },
+              publisher: { "@id": `${SITE_URL}#organization` },
+              about: {
+                "@type": "Organization",
+                name: study.company,
+                ...(study.website ? { url: study.website } : {}),
+              },
+            }}
+          />
+          <JsonLd
+            data={breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: study.company, path },
+            ])}
+          />
+        </>
+      ) : null}
       <CaseStudyView study={study} />
     </main>
   );
