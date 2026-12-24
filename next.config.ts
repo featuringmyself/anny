@@ -71,6 +71,11 @@ const nextConfig: NextConfig = {
         destination: "/aeo-audit",
         permanent: true,
       },
+      {
+        source: "/case-studies/zippserv-ai-visibility",
+        destination: "/case-studies/zippserv",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

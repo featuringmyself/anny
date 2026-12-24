@@ -1,9 +1,16 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import PatternStrip from "@/components/PatternStrip";
 import { TalkToSalesButton } from "@/components/talk-to-sales";
+import { Button } from "@/components/ui/button";
 
-import type { CaseStudy, CaseStudyFigure } from "./types";
+import type {
+  CaseStudy,
+  CaseStudyFigure,
+  CaseStudyMetric,
+  CaseStudyTable,
+} from "./types";
 
 type CaseStudyViewProps = {
   study: CaseStudy;
@@ -37,7 +44,131 @@ function Prose({ children }: { children: string }) {
   );
 }
 
+function DataTable({ table }: { table: CaseStudyTable }) {
+  const [labelColumn, valueColumn] = table.columns;
+
+  return (
+    <div className="mt-8">
+      <dl className="divide-y divide-zinc-100 border border-zinc-200 bg-white md:hidden">
+        {table.caption ? (
+          <p className="border-b border-zinc-100 px-4 py-3 text-sm text-zinc-500">
+            {table.caption}
+          </p>
+        ) : null}
+        {table.rows.map((row) => (
+          <div key={row.join("|")} className="px-4 py-4">
+            <dt className="text-[15px] leading-relaxed text-zinc-700">
+              {row[0]}
+            </dt>
+            <dd className="mt-2 flex items-baseline justify-between gap-3">
+              <span className="text-xs font-medium tracking-wide text-zinc-500 uppercase">
+                {valueColumn ?? labelColumn}
+              </span>
+              <span className="text-base font-medium tabular-nums text-zinc-900">
+                {row[1]}
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="hidden overflow-x-auto border border-zinc-200 bg-white md:block">
+        <table className="w-full text-left text-sm">
+          {table.caption ? (
+            <caption className="border-b border-zinc-100 px-4 py-3 text-left text-sm text-zinc-500">
+              {table.caption}
+            </caption>
+          ) : null}
+          <thead className="bg-zinc-50 text-xs font-medium tracking-wide text-zinc-500 uppercase">
+            <tr>
+              {table.columns.map((column) => (
+                <th key={column} scope="col" className="px-4 py-3 font-medium">
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row) => (
+              <tr key={row.join("|")} className="border-t border-zinc-100">
+                {row.map((cell, index) => (
+                  <td
+                    key={`${cell}-${index}`}
+                    className={`px-4 py-3 align-top leading-relaxed ${
+                      index === 0
+                        ? "text-zinc-700"
+                        : "font-medium tabular-nums text-zinc-900"
+                    }`}
+                  >
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function headerGridClass(count: number) {
+  if (count === 3) return "md:grid-cols-3";
+  if (count === 6) return "md:grid-cols-3";
+  return "md:grid-cols-4";
+}
+
+function headerCellClass(index: number, count: number) {
+  const classes = ["bg-white/70 px-5 py-6 backdrop-blur-sm md:px-8"];
+
+  if (index % 2 === 0) {
+    classes.push("border-r");
+  }
+
+  const mobileLastRowStart = count - (count % 2 === 0 ? 2 : 1);
+  if (index < mobileLastRowStart) {
+    classes.push("border-b");
+  }
+
+  if (count === 3) {
+    classes.push("md:border-b-0");
+    classes.push(index < count - 1 ? "md:border-r" : "md:border-r-0");
+  } else if (count === 6) {
+    classes.push(index < 3 ? "md:border-b" : "md:border-b-0");
+    classes.push(index % 3 === 2 ? "md:border-r-0" : "md:border-r");
+  } else {
+    classes.push("md:border-b-0");
+    classes.push(index < count - 1 ? "md:border-r" : "md:border-r-0");
+  }
+
+  return classes.join(" ");
+}
+
+function MetricStrip({ metrics }: { metrics: CaseStudyMetric[] }) {
+  return (
+    <div
+      className={`relative grid grid-cols-2 border-t ${headerGridClass(metrics.length)}`}
+    >
+      {metrics.map((metric, index) => (
+        <div
+          key={metric.label}
+          className={headerCellClass(index, metrics.length)}
+        >
+          <p className="text-2xl font-medium tracking-tight text-zinc-900 tabular-nums md:text-3xl">
+            {metric.value}
+          </p>
+          <p className="mt-1.5 text-xs leading-snug text-zinc-500 md:text-sm">
+            {metric.label}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function CaseStudyView({ study }: CaseStudyViewProps) {
+  const headerMetrics = study.headerMetrics ?? study.results.metrics;
+
   return (
     <article className="pb-0">
       <header className="relative overflow-hidden border-b">
@@ -67,34 +198,33 @@ export default function CaseStudyView({ study }: CaseStudyViewProps) {
           </p>
         </div>
 
-        <div
-          className={`relative grid grid-cols-2 border-t ${
-            study.results.metrics.length === 3
-              ? "md:grid-cols-3"
-              : "md:grid-cols-4"
-          }`}
-        >
-          {study.results.metrics.map((metric, index) => (
-            <div
-              key={metric.label}
-              className={`bg-white/70 px-5 py-6 backdrop-blur-sm md:px-8 ${
-                index % 2 === 0 ? "border-r" : ""
-              } ${index < 2 ? "border-b md:border-b-0" : ""} ${
-                index < study.results.metrics.length - 1 ? "md:border-r" : ""
-              }`}
-            >
-              <p className="text-2xl font-medium tracking-tight text-zinc-900 tabular-nums md:text-3xl">
-                {metric.value}
-              </p>
-              <p className="mt-1.5 text-xs leading-snug text-zinc-500 md:text-sm">
-                {metric.label}
-              </p>
-            </div>
-          ))}
-        </div>
+        <MetricStrip metrics={headerMetrics} />
       </header>
 
       <PatternStrip />
+
+      {study.intro?.length ? (
+        <section className="border-b px-6 py-14 md:px-12 md:py-20">
+          <div className="mx-auto max-w-2xl">
+            <div className="space-y-4">
+              {study.intro.map((paragraph) => (
+                <Prose key={paragraph.slice(0, 48)}>{paragraph}</Prose>
+              ))}
+            </div>
+            {study.trackingNote ? (
+              <p className="mt-8 text-sm leading-relaxed text-zinc-500">
+                {study.trackingNote}
+              </p>
+            ) : null}
+          </div>
+        </section>
+      ) : study.trackingNote ? (
+        <section className="border-b px-6 py-8 md:px-12">
+          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-zinc-500">
+            {study.trackingNote}
+          </p>
+        </section>
+      ) : null}
 
       <section className="border-b px-6 py-14 md:px-12 md:py-20">
         <div className="mx-auto max-w-2xl">
@@ -193,28 +323,63 @@ export default function CaseStudyView({ study }: CaseStudyViewProps) {
             ))}
           </div>
 
-          <div className="mt-12 space-y-14">
-            {study.results.metrics.map((metric) => (
-              <div key={metric.label}>
-                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <p className="text-4xl font-medium tracking-tight text-[#2462ff] tabular-nums md:text-5xl">
-                    {metric.value}
-                  </p>
-                  <p className="text-lg font-medium tracking-tight text-zinc-900">
-                    {metric.label}
-                  </p>
+          {study.results.table ? <DataTable table={study.results.table} /> : null}
+
+          {study.results.note ? (
+            <p className="mt-6 text-[15px] leading-relaxed text-zinc-600 md:text-base">
+              {study.results.note}
+            </p>
+          ) : null}
+
+          {study.results.hideMetricList ? null : (
+            <div className="mt-12 space-y-14">
+              {study.results.metrics.map((metric) => (
+                <div key={metric.label}>
+                  <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                    <p className="text-4xl font-medium tracking-tight text-[#2462ff] tabular-nums md:text-5xl">
+                      {metric.value}
+                    </p>
+                    <p className="text-lg font-medium tracking-tight text-zinc-900">
+                      {metric.label}
+                    </p>
+                  </div>
+                  {metric.detail ? (
+                    <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-zinc-600 md:text-base">
+                      {metric.detail}
+                    </p>
+                  ) : null}
+                  {metric.figure ? <Figure figure={metric.figure} /> : null}
                 </div>
-                {metric.detail ? (
-                  <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-zinc-600 md:text-base">
-                    {metric.detail}
-                  </p>
-                ) : null}
-                {metric.figure ? <Figure figure={metric.figure} /> : null}
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
+
+      {study.sections?.map((section) => (
+        <section
+          key={section.heading}
+          className="border-b px-6 py-14 md:px-12 md:py-20"
+        >
+          <div className="mx-auto max-w-2xl">
+            <p className="text-sm font-medium text-[#2462ff]">{section.eyebrow}</p>
+            <h2 className="mt-3 text-2xl font-medium tracking-tight text-zinc-900 text-balance md:text-3xl">
+              {section.heading}
+            </h2>
+            <div className="mt-6 space-y-4">
+              {section.body.map((paragraph) => (
+                <Prose key={paragraph.slice(0, 48)}>{paragraph}</Prose>
+              ))}
+            </div>
+            {section.table ? <DataTable table={section.table} /> : null}
+            {section.note ? (
+              <p className="mt-6 text-[15px] leading-relaxed text-zinc-600 md:text-base">
+                {section.note}
+              </p>
+            ) : null}
+          </div>
+        </section>
+      ))}
 
       <section className="border-b px-6 py-14 md:px-12 md:py-20">
         <div className="mx-auto max-w-2xl">
@@ -230,25 +395,66 @@ export default function CaseStudyView({ study }: CaseStudyViewProps) {
         </div>
       </section>
 
+      {study.methodology ? (
+        <section className="border-b bg-white px-6 py-14 md:px-12 md:py-20">
+          <div className="mx-auto max-w-2xl">
+            <p className="text-sm font-medium text-[#2462ff]">Methodology</p>
+            <h2 className="mt-3 text-2xl font-medium tracking-tight text-zinc-900 text-balance md:text-3xl">
+              {study.methodology.heading}
+            </h2>
+            <div className="mt-6 space-y-4">
+              {study.methodology.body.map((paragraph) => (
+                <Prose key={paragraph.slice(0, 48)}>{paragraph}</Prose>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       <aside className="bg-zinc-950 px-6 py-14 text-white md:px-12 md:py-20">
         <div className="mx-auto max-w-2xl">
-          <p className="text-sm font-medium text-[#7a9fff]">Next step</p>
+          <p className="text-sm font-medium text-[#7a9fff]">
+            {study.cta?.eyebrow ?? "Next step"}
+          </p>
           <p className="mt-3 text-3xl font-medium tracking-tight text-balance md:text-4xl">
-            Ready to move your AI visibility?
+            {study.cta?.heading ?? "Ready to move your AI visibility?"}
           </p>
-          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-zinc-400 md:text-base">
-            Dodox tracks visibility, answer position, sentiment, and sources
-            across ChatGPT, Gemini, AI Mode, and more - so you can close the
-            gaps that cost you recommendations.
-          </p>
+          {study.cta ? (
+            <div className="mt-4 max-w-xl space-y-4">
+              {study.cta.body.map((paragraph) => (
+                <p
+                  key={paragraph.slice(0, 48)}
+                  className="text-[15px] leading-relaxed text-zinc-400 md:text-base"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          ) : (
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-zinc-400 md:text-base">
+              Dodox tracks visibility, answer position, sentiment, and sources
+              across ChatGPT, Gemini, AI Mode, and more - so you can close the
+              gaps that cost you recommendations.
+            </p>
+          )}
           <div className="mt-8">
-            <TalkToSalesButton
-              source={`case-study-${study.slug}`}
-              size="lg"
-              className="bg-[#2462ff] px-5 text-white hover:bg-[#2462ff]/90"
-            >
-              Talk to sales
-            </TalkToSalesButton>
+            {study.cta ? (
+              <Button
+                size="lg"
+                className="bg-[#2462ff] px-5 text-white hover:bg-[#2462ff]/90"
+                render={<Link href={study.cta.href} />}
+              >
+                {study.cta.label}
+              </Button>
+            ) : (
+              <TalkToSalesButton
+                source={`case-study-${study.slug}`}
+                size="lg"
+                className="bg-[#2462ff] px-5 text-white hover:bg-[#2462ff]/90"
+              >
+                Talk to sales
+              </TalkToSalesButton>
+            )}
           </div>
         </div>
       </aside>
