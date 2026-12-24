@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 export const revalidate = 60;
 
 import { getRoleSlugs } from "@/components/pages/careers/roles";
+import { getIndexableCaseStudies } from "@/components/pages/case-studies/data";
 import { getBlogSitemapEntries } from "@/lib/blog/content";
 import { SITE_DATE_MODIFIED, SITE_URL } from "@/lib/site";
 
@@ -68,5 +69,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.4,
   }));
 
-  return [...staticEntries, ...blogEntries, ...careerEntries];
+  const caseStudyEntries = getIndexableCaseStudies().map((study) => ({
+    url: `${SITE_URL}/case-studies/${study.slug}`,
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority: 0.75,
+  }));
+
+  return [...staticEntries, ...blogEntries, ...careerEntries, ...caseStudyEntries];
 }

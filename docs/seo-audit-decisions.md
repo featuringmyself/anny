@@ -202,6 +202,6 @@ clear the apex `seo.canonicalUrl` open flag below.
 | YouTube post orphan (blog index + sitemap) | **Resolved** — INDEX; ISR/CDN skew, not CMS/GROQ. Live www includes post. | Spot-check post-deploy; then drop this row |
 | Sanity `seo.canonicalUrl` on YouTube post still apex | Post canonical still `https://dodoxhq.com/blog/...` while `SITE_URL` is www | After deploy / CMS cleanup — set per-post canonicals to www |
 | Creator affiliate disclosure wording | Affiliate language present; explicit “ad disclosure” phrasing not confirmed as sufficient | Legal pass when creator program is marketed widely |
-| Case studies stay noindex | Intentional for private proof; trades away public E-E-A-T | Decide if sanitized public versions should be indexable |
+| Case studies stay noindex | Intentional for private proof; trades away public E-E-A-T. ZippServ (`/case-studies/zippserv`) is the first public, indexable case study. LifePro and Winn-Dixie remain noindex. | Keep older proof pages noindex unless they are rewritten as public case studies |
 | Soft-claim accuracy (Reddit / award-winning / #1 open-source) | Wording confirmed in templates; primary sources not verified this session | `verify-primary-source` pass before next services/footer edit |
 | llms-full dollar amounts / `/audit` AEO | **Resolved** — pricing synced; `/audit` restored in llms after live 200 | Drop after next AEO deploy confirms live files |

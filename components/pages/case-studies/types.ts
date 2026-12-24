@@ -20,13 +20,46 @@ export type CaseStudyStep = {
   figure?: CaseStudyFigure;
 };
 
+export type CaseStudyTable = {
+  caption?: string;
+  columns: string[];
+  rows: string[][];
+};
+
+export type CaseStudySection = {
+  eyebrow: string;
+  heading: string;
+  body: string[];
+  table?: CaseStudyTable;
+  note?: string;
+};
+
+export type CaseStudySeo = {
+  title: string;
+  description: string;
+  index: boolean;
+};
+
+export type CaseStudyCta = {
+  eyebrow?: string;
+  heading: string;
+  body: string[];
+  label: string;
+  href: string;
+};
+
 export type CaseStudy = {
   slug: string;
   company: string;
+  website?: string;
   title: string;
   dek: string;
   category: string;
   lastUpdated: string;
+  seo?: CaseStudySeo;
+  intro?: string[];
+  trackingNote?: string;
+  headerMetrics?: CaseStudyMetric[];
   challenge: {
     heading: string;
     body: string[];
@@ -41,9 +74,18 @@ export type CaseStudy = {
     heading: string;
     intro: string[];
     metrics: CaseStudyMetric[];
+    table?: CaseStudyTable;
+    note?: string;
+    hideMetricList?: boolean;
   };
+  sections?: CaseStudySection[];
   closing: {
     heading: string;
     body: string[];
   };
+  methodology?: {
+    heading: string;
+    body: string[];
+  };
+  cta?: CaseStudyCta;
 };
