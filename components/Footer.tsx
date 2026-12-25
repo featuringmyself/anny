@@ -13,6 +13,7 @@ const columns = [
       { label: "Services", href: "/services" },
       { label: "Audit", href: "/aeo-audit" },
       { label: "FAQ", href: "/faq" },
+      { label: "Contact", href: "/contact" },
       { label: "AI Instructions", href: "/ai-instructions" },
     ],
   },

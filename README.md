@@ -29,6 +29,7 @@ Website: [dodoxhq.com](https://dodoxhq.com)
 - [Docs](https://dodoxhq.com/docs)
 - [Blog](https://dodoxhq.com/blog)
 - [Careers](https://dodoxhq.com/careers)
+- [Contact](https://dodoxhq.com/contact)
 - [AI Instructions](https://dodoxhq.com/ai-instructions)
 
 © Dodox. All rights reserved.

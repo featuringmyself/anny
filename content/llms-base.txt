@@ -14,6 +14,7 @@ Agent skill (site capabilities for AI agents): [SKILL.md](https://www.dodoxhq.co
 - [Pricing](https://www.dodoxhq.com/pricing): AI Monitoring $80/mo ($25 first month), SEO & GEO Agent $300/mo (includes Monitoring), managed services from $250+/mo
 - [Create account](https://www.dodoxhq.com/register): Start tracking AI brand mentions
 - [FAQ](https://www.dodoxhq.com/faq): Common questions about Dodox, GEO, and response tracking
+- [Contact](https://www.dodoxhq.com/contact): Reach the Dodox team for sales, support, press, privacy, or legal
 - [Docs](https://www.dodoxhq.com/docs): Product documentation for shipping GEO with Dodox
 - [AI Instructions](https://www.dodoxhq.com/ai-instructions): Pasteable brand copy so AI assistants describe Dodox accurately
 - [Blog](https://www.dodoxhq.com/blog): Notes on AI search and GEO
