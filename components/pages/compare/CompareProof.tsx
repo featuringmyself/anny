@@ -8,13 +8,14 @@ import mentions from "@/public/features/chatgpt/mention-frequency.webp";
 import sources from "@/public/features/chatgpt/data-earned.webp";
 import actions from "@/public/features/chatgpt/recommended-actions.webp";
 
+const featured = {
+  src: dashboard,
+  alt: "Dodox dashboard showing AI visibility across answer engines",
+  title: "Mentions and citations, kept separate",
+  body: "Dodox records whether a model named the brand, and which URLs the answer cited. A page can be cited without the brand being recommended, and a mention without a citation is a different problem.",
+};
+
 const screens = [
-  {
-    src: dashboard,
-    alt: "Dodox dashboard showing AI visibility across answer engines",
-    title: "Mentions and citations, kept separate",
-    body: "Dodox records whether a model named the brand, and which URLs the answer cited. A page can be cited without the brand being recommended, and a mention without a citation is a different problem.",
-  },
   {
     src: mentions,
     alt: "Visibility chart and rankings table for brand mention frequency",
@@ -39,71 +40,93 @@ const offers = [
   {
     href: "/pricing",
     name: "AI Monitoring",
-    detail: "$80/mo after a $25 first month. Mentions, citations, sentiment, and alerts.",
+    detail: "$80/mo after a $25 first month",
   },
   {
     href: "/pricing",
     name: "SEO & GEO Agent",
-    detail: "$300/mo, including Monitoring. Content agent, citation work, and weekly action plans.",
+    detail: "$300/mo, including Monitoring",
   },
   {
     href: "/aeo-audit",
     name: "Visibility audit",
-    detail: "$100 worldwide or ₹5,000 in India. 49 prompts, about 5 days.",
+    detail: "$100 or ₹5,000",
   },
   {
     href: "/standings",
     name: "Agency Snapshots",
-    detail: "$10 or ₹500. White-label standing on 25 prompts across ChatGPT, Perplexity, and AI Overviews.",
+    detail: "$10 or ₹500",
   },
 ] as const;
 
 export default function CompareProof() {
   return (
     <section
-      className="w-full rounded-2xl bg-white"
+      className="w-full overflow-hidden rounded-2xl"
+      style={{ backgroundColor: brand.dark }}
       aria-labelledby="compare-proof-heading"
     >
-      <div className="mx-auto max-w-5xl px-6 py-16 sm:py-20">
+      <div className="mx-auto max-w-3xl px-6 pt-16 text-center sm:pt-20">
         <h2
           id="compare-proof-heading"
-          className="text-center text-[1.75rem] leading-tight font-bold tracking-tight sm:text-3xl"
-          style={{ color: brand.tertiary }}
+          className="text-[1.75rem] leading-tight font-bold tracking-tight text-white sm:text-3xl"
         >
           What Dodox shows after the answer
         </h2>
-        <p
-          className="mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed font-medium sm:text-lg"
-          style={{ color: brand.body }}
-        >
+        <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed font-medium text-neutral-200/90 sm:text-lg">
           These are Dodox product screens. They are here so the comparison shows
           the workflow, not only a feature name.
         </p>
+      </div>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
+      <div className="mx-auto max-w-5xl px-4 pt-10 pb-16 sm:px-6 sm:pb-20">
+        <article className="overflow-hidden rounded-2xl border border-white/10 bg-white">
+          <Image
+            src={featured.src}
+            alt={featured.alt}
+            className="h-auto w-full"
+            sizes="(min-width: 1024px) 64rem, 100vw"
+          />
+          <div className="px-6 py-5" style={{ backgroundColor: brand.cream }}>
+            <h3
+              className="text-lg font-bold tracking-tight"
+              style={{ color: brand.tertiary }}
+            >
+              {featured.title}
+            </h3>
+            <p
+              className="mt-2 text-sm leading-relaxed font-medium sm:text-base"
+              style={{ color: brand.bodyStrong }}
+            >
+              {featured.body}
+            </p>
+          </div>
+        </article>
+
+        <div className="mt-4 grid items-stretch gap-4 md:grid-cols-3">
           {screens.map((screen) => (
             <article
               key={screen.title}
-              className="overflow-hidden rounded-2xl border"
-              style={{ borderColor: brand.ink, backgroundColor: brand.sticker }}
+              className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white"
             >
-              <div className="bg-white px-4 pt-4">
+              <div className="relative h-48 bg-[#f6f7f4] sm:h-52">
                 <Image
                   src={screen.src}
                   alt={screen.alt}
-                  className="h-auto w-full rounded-xl"
-                  sizes="(min-width: 768px) 28rem, 100vw"
+                  fill
+                  className="object-contain p-3"
+                  sizes="(min-width: 768px) 20rem, 100vw"
                 />
               </div>
-              <div className="px-6 py-5">
+              <div className="px-5 py-4">
                 <h3
-                  className="text-lg font-bold tracking-tight"
+                  className="text-base font-bold tracking-tight"
                   style={{ color: brand.tertiary }}
                 >
                   {screen.title}
                 </h3>
                 <p
-                  className="mt-2 text-sm leading-relaxed font-medium sm:text-base"
+                  className="mt-2 text-sm leading-relaxed font-medium"
                   style={{ color: brand.bodyStrong }}
                 >
                   {screen.body}
@@ -113,19 +136,19 @@ export default function CompareProof() {
           ))}
         </div>
 
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {offers.map((offer) => (
             <li key={offer.name}>
               <Link
                 href={offer.href}
-                className="block rounded-2xl border px-5 py-4"
-                style={{ borderColor: brand.ink, backgroundColor: brand.cream }}
+                className="flex h-full flex-col rounded-2xl border border-white/15 px-4 py-4"
+                style={{ backgroundColor: brand.cream }}
               >
-                <p className="text-base font-bold tracking-tight text-zinc-900">
+                <p className="text-sm font-bold tracking-tight text-zinc-900">
                   {offer.name}
                 </p>
                 <p
-                  className="mt-1 text-sm leading-relaxed font-medium"
+                  className="mt-1 text-sm font-medium"
                   style={{ color: brand.body }}
                 >
                   {offer.detail}

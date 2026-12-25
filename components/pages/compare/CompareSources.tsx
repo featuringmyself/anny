@@ -1,13 +1,27 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 import { brand } from "@/components/Home/brand";
 
+import { CompareHeading } from "./CompareSections";
 import { COMPARE_CHECKED_ON, type CompareSource } from "./types";
 
 const otherPages = [
-  { href: "/compare/ahrefs", label: "Dodox vs Ahrefs" },
-  { href: "/compare/semrush", label: "Dodox vs Semrush" },
-  { href: "/compare/profound", label: "Dodox vs Profound" },
+  {
+    href: "/compare/ahrefs",
+    label: "Dodox vs Ahrefs",
+    framing: "Brand Radar already tracks AI mentions.",
+  },
+  {
+    href: "/compare/semrush",
+    label: "Dodox vs Semrush",
+    framing: "The $99 toolkit versus a separate GEO workflow.",
+  },
+  {
+    href: "/compare/profound",
+    label: "Dodox vs Profound",
+    framing: "Enterprise contract versus a published monthly price.",
+  },
 ] as const;
 
 export default function CompareSources({
@@ -22,54 +36,68 @@ export default function CompareSources({
       className="w-full rounded-2xl bg-white"
       aria-labelledby="compare-sources-heading"
     >
-      <div className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
-        <h2
-          id="compare-sources-heading"
-          className="text-[1.75rem] leading-tight font-bold tracking-tight sm:text-3xl"
-          style={{ color: brand.tertiary }}
-        >
-          Sources
-        </h2>
-        <p
-          className="mt-4 text-base leading-relaxed font-medium"
-          style={{ color: brand.body }}
-        >
-          Prices and features change. The figures on this page were checked on{" "}
-          {COMPARE_CHECKED_ON}. Confirm them on the vendor pages before you buy.
-        </p>
-        <ul className="mt-6 space-y-3">
+      <CompareHeading
+        id="compare-sources-heading"
+        title="Sources"
+        intro={`Prices and features change. The figures on this page were checked on ${COMPARE_CHECKED_ON}. Confirm them on the vendor pages before you buy.`}
+      />
+      <div className="mx-auto max-w-3xl px-6 pt-8 pb-16 sm:pb-20">
+        <ul className="grid gap-3">
           {sources.map((source) => (
             <li key={source.href}>
               <a
                 href={source.href}
-                className="text-base font-semibold underline underline-offset-4"
-                style={{ color: brand.tertiary }}
+                className="flex items-start justify-between gap-3 rounded-2xl border px-5 py-4"
+                style={{
+                  borderColor: `${brand.ink}22`,
+                  backgroundColor: brand.cream,
+                }}
                 rel="noreferrer"
                 target="_blank"
               >
-                {source.label}
+                <span
+                  className="text-base font-semibold"
+                  style={{ color: brand.tertiary }}
+                >
+                  {source.label}
+                </span>
+                <ArrowUpRight
+                  className="mt-0.5 size-4 shrink-0 text-zinc-400"
+                  aria-hidden
+                />
               </a>
             </li>
           ))}
         </ul>
 
         <h3
-          className="mt-12 text-sm font-bold tracking-[0.08em] uppercase"
+          className="mt-12 text-center text-sm font-bold tracking-[0.08em] uppercase"
           style={{ color: brand.tertiary }}
         >
           Other comparisons
         </h3>
-        <ul className="mt-4 flex flex-col gap-2">
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {otherPages
             .filter((page) => page.href !== slug)
             .map((page) => (
               <li key={page.href}>
                 <Link
                   href={page.href}
-                  className="text-base font-semibold underline underline-offset-4"
-                  style={{ color: brand.bodyStrong }}
+                  className="block rounded-2xl border px-5 py-4"
+                  style={{
+                    borderColor: `${brand.ink}22`,
+                    backgroundColor: brand.peach,
+                  }}
                 >
-                  {page.label}
+                  <span className="text-base font-bold tracking-tight text-zinc-900">
+                    {page.label}
+                  </span>
+                  <span
+                    className="mt-1 block text-sm font-medium"
+                    style={{ color: brand.body }}
+                  >
+                    {page.framing}
+                  </span>
                 </Link>
               </li>
             ))}

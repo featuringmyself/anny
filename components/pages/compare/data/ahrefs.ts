@@ -12,6 +12,16 @@ export const ahrefsCompare: CompareContent = {
   headline: "Ahrefs already tracks AI mentions. The question is which job you are buying.",
   shortAnswer:
     "Ahrefs Brand Radar tracks brand mentions and citations in AI answers, with a large prompt index and custom prompt packs from $50/mo. Dodox is the fit when the team wants a published monthly workflow on its own buyer prompts, then an audit, a Snapshot, or managed work. Keep Ahrefs when backlinks, keywords, and crawl history are still the main job.",
+  prices: {
+    dodox: {
+      amount: "$80/mo",
+      note: "AI Monitoring, after a $25 first month. The Agent is $300/mo and includes Monitoring.",
+    },
+    competitor: {
+      amount: "From $50/mo",
+      note: "Custom prompts. One AI index is $199/mo. All platforms are $699/mo.",
+    },
+  },
   method: compareMethod,
   products: [
     {

@@ -12,6 +12,16 @@ export const semrushCompare: CompareContent = {
   headline: "Semrush already sells AI visibility. The choice is a suite, or a separate workflow.",
   shortAnswer:
     "The Semrush AI Visibility Toolkit is a real product at $99/mo per domain, with a visibility score, competitor research, prompt research, and 25 daily tracked prompts. Dodox is the fit when AI answers are the workflow and the team wants mention and citation detail plus a path to execution. Keep Semrush when SEO, PPC, content, and social need to sit in one vendor.",
+  prices: {
+    dodox: {
+      amount: "$80/mo",
+      note: "AI Monitoring, after a $25 first month. The Agent is $300/mo and includes Monitoring.",
+    },
+    competitor: {
+      amount: "$99/mo",
+      note: "AI Visibility Toolkit, per domain. The pricing page shows this billed annually.",
+    },
+  },
   method: compareMethod,
   products: [
     {
