@@ -125,7 +125,8 @@ export const SITEMAP_QUERY = defineQuery(/* groq */ `
   *[_type == "post" && defined(slug.current) && publishedAt <= now() && seo.noIndex != true]{
     "href": "/blog/" + slug.current,
     _updatedAt,
-    publishedAt
+    publishedAt,
+    "updatedAt": coalesce(updatedAt, _updatedAt)
   }
 `);
 
