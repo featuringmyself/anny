@@ -418,7 +418,7 @@ function buildImagesCategory(ctx: FullScanContext): ReadinessCategory {
   if (scope.total === 0) {
     body = "No images on scanned pages, nothing to evaluate for alt text.";
   } else if (scope.missing === 0 && scope.generic === 0) {
-    body = `All ${scope.total} ${scope.label} images include descriptive alt text.`;
+    body = `All ${scope.total} ${scope.label} images include an alt attribute.`;
   } else if (scope.missing > 0) {
     body = `Of ${scope.total} ${scope.label} images, ${scope.missing} have no alt and ${scope.generic} use generic labels, only ~${usable} carry usable context for AI and screen readers.`;
   } else {
