@@ -31,7 +31,7 @@ const columns = [
     links: [
       { label: "ChatGPT visibility tracker", href: "/features/chatgpt" },
       { label: "Gemini visibility tracker", href: "/features/gemini" },
-      { label: "AI Mode Visibility Tracker", href: "/features/ai-mode" },
+      { label: "Google AI Mode tracker", href: "/features/ai-mode" },
       { label: "For agencies", href: "/features/agencies" },
     ],
   },
