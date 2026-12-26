@@ -1,9 +1,9 @@
 import Link from "next/link";
 
-import { TalkToSalesButton } from "@/components/talk-to-sales";
 import { Button } from "@/components/ui/button";
 
 import { SectionEyebrow, SectionIntro } from "./shared";
+import { TrackForFreeButton } from "./TrackForFreeButton";
 
 const steps = [
   {
@@ -65,11 +65,7 @@ export default function AiModeGapActions() {
       </p>
 
       <div className="mt-8 flex flex-wrap gap-3">
-        <TalkToSalesButton
-          size="lg"
-          className="bg-[#2462ff] px-5 hover:bg-[#2462ff]/90"
-          source="ai-mode-gap-actions"
-        />
+        <TrackForFreeButton source="ai-mode-gap-actions" className="px-5" />
         <Button
           size="lg"
           variant="outline"

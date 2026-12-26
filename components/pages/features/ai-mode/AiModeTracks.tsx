@@ -105,7 +105,7 @@ export default function AiModeTracks() {
         eyebrow={<SectionEyebrow>What Dodox tracks</SectionEyebrow>}
         title="What Dodox tracks on Google AI Mode and AI Overviews"
         titleId="ai-mode-tracks-heading"
-        description="Presence, position, citations, competitors, and change over time. The screens below are live Dodox product UI; the dual-panel examples above are labelled illustrations."
+        description="Presence, position, citations, competitors, and change over time, all in one place."
       />
 
       <div className="mt-10 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-2">

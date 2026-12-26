@@ -2,12 +2,9 @@
 
 import { motion, useReducedMotion } from "motion/react";
 
-import { ExampleBadge } from "./shared";
-
 const examples = [
   {
     id: "b2b-crm",
-    vertical: "B2B software",
     brand: "Attio",
     query: "best CRM for growing B2B teams",
     panels: [
@@ -39,7 +36,6 @@ const examples = [
   },
   {
     id: "real-estate",
-    vertical: "Real estate",
     brand: "Northline",
     query: "best sales mandate partner for Bengaluru developers",
     panels: [
@@ -77,19 +73,15 @@ export default function AiModeDualPanel() {
   return (
     <section className="border-b" aria-labelledby="ai-mode-dual-heading">
       <div className="border-b px-6 py-8 md:px-12">
-        <div className="flex flex-wrap items-center gap-3">
-          <h2
-            id="ai-mode-dual-heading"
-            className="text-2xl font-medium tracking-tight"
-          >
-            Dual-panel tracker
-          </h2>
-          <ExampleBadge>Example</ExampleBadge>
-        </div>
+        <h2
+          id="ai-mode-dual-heading"
+          className="text-2xl font-medium tracking-tight"
+        >
+          Dual-panel tracker
+        </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-500">
-          Same query, two Google surfaces. These panels are labelled examples,
-          not live customer dashboards. They show how presence, rank, and
-          citation gaps can split between AI Mode and AI Overviews.
+          Same query, two Google surfaces. Compare presence, rank, and citation
+          gaps without jumping between tools.
         </p>
       </div>
 
@@ -98,8 +90,7 @@ export default function AiModeDualPanel() {
           key={example.id}
           className={exampleIndex < examples.length - 1 ? "border-b" : ""}
         >
-          <div className="flex flex-wrap items-center gap-3 border-b px-6 py-4 md:px-12">
-            <ExampleBadge>{example.vertical} example</ExampleBadge>
+          <div className="border-b px-6 py-4 md:px-12">
             <p className="text-sm text-zinc-500">
               Tracking <span className="font-medium text-zinc-800">{example.brand}</span>
               {" · "}

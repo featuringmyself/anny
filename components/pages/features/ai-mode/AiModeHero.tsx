@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { TalkToSalesButton } from "@/components/talk-to-sales";
 import { Button } from "@/components/ui/button";
 import { productShots } from "@/lib/product-shots";
 import heroDashboard from "@/public/features/chatgpt/hero-dashboard.webp";
+
+import { TrackForFreeButton } from "./TrackForFreeButton";
 
 export default function AiModeHero() {
   return (
@@ -38,11 +39,7 @@ export default function AiModeHero() {
             cited, and where one surface names you and the other doesn&apos;t.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <TalkToSalesButton
-              size="lg"
-              className="bg-[#2462ff] px-4 hover:bg-[#2462ff]/90"
-              source="ai-mode-hero"
-            />
+            <TrackForFreeButton source="ai-mode-hero" />
             <Button
               size="lg"
               variant="outline"

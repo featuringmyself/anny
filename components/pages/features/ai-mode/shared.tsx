@@ -64,11 +64,3 @@ export function FeatureCell({
     </article>
   );
 }
-
-export function ExampleBadge({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-flex items-center rounded-full border border-border bg-zinc-50 px-2.5 py-0.5 text-xs font-medium tracking-wide text-zinc-500 uppercase">
-      {children}
-    </span>
-  );
-}

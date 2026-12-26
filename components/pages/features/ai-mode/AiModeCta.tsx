@@ -1,7 +1,8 @@
 import Link from "next/link";
 
-import { TalkToSalesButton } from "@/components/talk-to-sales";
 import { Button } from "@/components/ui/button";
+
+import { TrackForFreeButton } from "./TrackForFreeButton";
 
 export default function AiModeCta() {
   return (
@@ -14,10 +15,9 @@ export default function AiModeCta() {
         and where one answer recommends you and the other does not.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <TalkToSalesButton
-          size="lg"
-          className="bg-[#2462ff] px-5 text-white hover:bg-[#2462ff]/90"
+        <TrackForFreeButton
           source="ai-mode-footer-cta"
+          className="px-5 text-white"
         />
         <Button
           size="lg"
