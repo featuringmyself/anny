@@ -5,6 +5,7 @@ import { Download } from "lucide-react";
 import { brand } from "@/components/Home/brand";
 import { TalkToSalesButton } from "@/components/talk-to-sales";
 import { Button } from "@/components/ui/button";
+import { productShots } from "@/lib/product-shots";
 import { SNAPSHOT_TALK_TO_SALES_COPY, snapshotProof } from "./content";
 import { SNAPSHOT_SAMPLE_PDF } from "./sample";
 
@@ -128,26 +129,31 @@ export default function StandingsHero() {
 
       <div className="relative mx-auto mt-7 max-w-5xl px-4 sm:mt-12 sm:px-6">
         <figure
-          className="relative aspect-[5/3] overflow-hidden rounded-t-2xl ring-1 ring-black/5 sm:aspect-16/9"
+          className="overflow-hidden rounded-t-2xl ring-1 ring-black/5"
           style={{ backgroundColor: brand.cream }}
         >
-          <Image
-            src={heroVisual}
-            alt="AI visibility standing dashboard"
-            fill
-            priority
-            className="object-cover object-top"
-            sizes="(max-width: 1024px) 100vw, 64rem"
-          />
+          <div className="relative aspect-[5/3] sm:aspect-16/9">
+            <Image
+              src={heroVisual}
+              alt={productShots.chatgptHero.alt}
+              fill
+              priority
+              className="object-cover object-top"
+              sizes="(max-width: 1024px) 100vw, 64rem"
+            />
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-28"
+              style={{
+                background:
+                  "linear-gradient(to top, #f6f7f4 0%, rgba(246,247,244,0) 100%)",
+              }}
+              aria-hidden
+            />
+          </div>
+          <figcaption className="border-t border-black/5 bg-[#f7f3ec] px-4 py-3 text-left text-sm font-medium leading-snug text-zinc-700">
+            {productShots.chatgptHero.caption}
+          </figcaption>
         </figure>
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-28"
-          style={{
-            background:
-              "linear-gradient(to top, #f6f7f4 0%, rgba(246,247,244,0) 100%)",
-          }}
-          aria-hidden
-        />
       </div>
 
       <div className="relative grid grid-cols-2 border-t border-zinc-900/10 md:grid-cols-4">

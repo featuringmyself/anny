@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { TalkToSalesButton } from "@/components/talk-to-sales";
+import { productShots } from "@/lib/product-shots";
 import heroDashboard from "@/public/features/chatgpt/hero-dashboard.webp";
 
 export default function ChatGptHero() {
@@ -46,7 +47,7 @@ export default function ChatGptHero() {
         <figure className="relative min-w-0 overflow-hidden border border-border bg-white">
           <Image
             src={heroDashboard}
-            alt="Dodox ChatGPT visibility dashboard showing brand overview, competitor trends, and sentiment"
+            alt={productShots.chatgptHero.alt}
             width={heroDashboard.width}
             height={heroDashboard.height}
             className="h-auto w-full"
@@ -54,8 +55,8 @@ export default function ChatGptHero() {
             placeholder="blur"
             priority
           />
-          <figcaption className="sr-only">
-            Product screenshot of the ChatGPT visibility overview
+          <figcaption className="border-t border-border px-4 py-3 text-sm leading-relaxed text-zinc-500">
+            {productShots.chatgptHero.caption}
           </figcaption>
         </figure>
       </div>

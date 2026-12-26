@@ -4,6 +4,7 @@ import Link from "next/link";
 import { brand } from "@/components/Home/brand";
 import { TalkToSalesButton } from "@/components/talk-to-sales";
 import { Button } from "@/components/ui/button";
+import { productShots } from "@/lib/product-shots";
 
 import logoImg from "@/public/logo.png";
 import chatgptLogo from "@/public/services/orbit/chatgpt.webp";
@@ -110,26 +111,31 @@ export default function OfferingsHero() {
 
       <div className="relative mx-auto mt-10 max-w-5xl px-4 pb-0 sm:mt-12 sm:px-6">
         <figure
-          className="relative aspect-16/9 overflow-hidden rounded-t-2xl ring-1 ring-black/5"
+          className="overflow-hidden rounded-t-2xl ring-1 ring-black/5"
           style={{ backgroundColor: brand.cream }}
         >
-          <Image
-            src={heroVisual}
-            alt="Multi-client agency workspace"
-            fill
-            priority
-            className="object-cover object-top"
-            sizes="(max-width: 1024px) 100vw, 64rem"
-          />
+          <div className="relative aspect-16/9">
+            <Image
+              src={heroVisual}
+              alt={productShots.clientManagement.alt}
+              fill
+              priority
+              className="object-cover object-top"
+              sizes="(max-width: 1024px) 100vw, 64rem"
+            />
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 sm:h-32"
+              style={{
+                background:
+                  "linear-gradient(to top, #f6f7f4 0%, rgba(246,247,244,0.7) 45%, rgba(246,247,244,0) 100%)",
+              }}
+              aria-hidden
+            />
+          </div>
+          <figcaption className="border-t border-black/5 bg-[#f7f3ec] px-4 py-3 text-left text-sm font-medium leading-snug text-zinc-700">
+            {productShots.clientManagement.caption}
+          </figcaption>
         </figure>
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 sm:h-32"
-          style={{
-            background:
-              "linear-gradient(to top, #f6f7f4 0%, rgba(246,247,244,0.7) 45%, rgba(246,247,244,0) 100%)",
-          }}
-          aria-hidden
-        />
       </div>
     </header>
   );

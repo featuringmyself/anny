@@ -38,22 +38,20 @@ export default function Services() {
       className="w-full rounded-2xl bg-white py-16 sm:py-20 lg:py-24"
       aria-labelledby="home-services-heading"
     >
-      <div className="mx-auto max-w-3xl px-6 text-center">
-        <h2
-          id="home-services-heading"
-          className="text-[1.75rem] leading-tight font-bold tracking-tight sm:text-3xl md:text-[2.4rem]"
-          style={{ color: brand.tertiary }}
-        >
-          Prefer a team that runs the work?
-        </h2>
-        <p
-          className="mx-auto mt-4 max-w-lg text-base font-medium leading-relaxed sm:text-lg"
-          style={{ color: brand.body }}
-        >
-          Done-for-you GEO: strategy, execution, audits, and training, without
-          building a new team.
-        </p>
-      </div>
+      <h2
+        id="home-services-heading"
+        className="mx-auto max-w-3xl px-6 text-center text-[1.75rem] leading-tight font-bold tracking-tight sm:text-3xl md:text-[2.4rem]"
+        style={{ color: brand.tertiary }}
+      >
+        Prefer a team that runs the work?
+      </h2>
+      <p
+        className="mx-auto mt-4 max-w-lg px-6 text-center text-base font-medium leading-relaxed sm:text-lg"
+        style={{ color: brand.body }}
+      >
+        Done-for-you GEO: strategy, execution, audits, and training, without
+        building a new team.
+      </p>
 
       <ul className="mx-auto mt-10 grid max-w-5xl gap-3 px-6 sm:grid-cols-2 sm:gap-4 lg:mt-12">
         {offerings.map((offering) => (
@@ -73,7 +71,7 @@ export default function Services() {
                 height={40}
                 className="size-8 shrink-0 sm:size-10"
               />
-              <div className="flex min-w-0 flex-1 flex-col">
+              <header className="flex min-w-0 flex-1 flex-col">
                 <h3 className="m-0 text-lg leading-snug font-bold tracking-tight text-zinc-900 sm:text-xl">
                   {offering.title}
                 </h3>
@@ -83,7 +81,7 @@ export default function Services() {
                 >
                   {offering.body}
                 </p>
-              </div>
+              </header>
             </Link>
           </li>
         ))}

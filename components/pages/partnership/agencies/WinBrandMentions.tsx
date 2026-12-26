@@ -21,7 +21,8 @@ const features: Feature[] = [
       "Dodox surfaces the questions real users ask AI assistants about your clients’ categories and products. Start with smart prompt suggestions instead of building lists from scratch.",
     image: promptTrackingImage,
     alt: "Tracked Prompts table in Dodox showing three prompts with visibility scores of 76%, 84%, and 67% for the United States, Canada, and Germany",
-    caption: "Example tracked prompts with visibility and location",
+    caption:
+      "Best AI native CRM 2025 is 76% visible in the US, Top rated CRM platforms with analytics features 84% in Canada, and Tools for measuring brand visibility on LLMs 67% in Germany.",
     imageClassName: "mt-8 w-full",
   },
   {
@@ -30,7 +31,8 @@ const features: Feature[] = [
       "Serving clients in multiple geos? Track AI search performance by country and language so you can coordinate content, PR, and localisation by market, not guesswork.",
     image: multiGeoImage,
     alt: "Grid of eight country flags for multi-geo coverage: United States, India, Spain, United Kingdom, Canada, Germany, France, and Brazil",
-    caption: "Supported markets across major geos",
+    caption:
+      "Supported markets: United States, India, Spain, United Kingdom, Canada, Germany, France, and Brazil.",
     imageClassName: "mt-10 w-full max-w-md",
   },
   {
@@ -39,7 +41,8 @@ const features: Feature[] = [
       "No more copy-pasting prompts into ChatGPT, Perplexity, and Google AI one by one. Dodox runs checks across all major engines daily and compiles results into client-ready dashboards.",
     image: auditsImage,
     alt: "Dodox AI SEO audit results table with date, platform, mention status, position, and competing brand mentions across Gemini, Perplexity, and ChatGPT",
-    caption: "Daily audit results across major AI engines",
+    caption:
+      "On 27 Feb 2026 Gemini and Perplexity did not mention the brand. ChatGPT mentioned it at position 6.0, with competitor logos in All Mentions.",
     imageClassName: "mt-8 w-full",
   },
   {
@@ -48,7 +51,8 @@ const features: Feature[] = [
       "Manage multiple clients and projects under one subscription, distribute prompts across any project, invite your team, and export white-label reports that plug straight into your retainers.",
     image: clientManagementImage,
     alt: "Dodox agency client workspace listing Amadora, Albato, and Ordemio with prompt counts, execution totals, and LLM coverage for ChatGPT, Claude, and Gemini",
-    caption: "Multi-client workspace with prompts, executions, and LLMs",
+    caption:
+      "Amadora: 177 prompts, 2700 executions. Albato: 97 prompts, 1509 executions. Ordemio: 102 prompts, 1306 executions. Each row tracks ChatGPT, Perplexity, and Gemini.",
     imageClassName: "mt-8 w-full",
   },
 ];
@@ -100,7 +104,9 @@ export default function WinBrandMentions() {
                       sizes="(max-width: 768px) 100vw, 50vw"
                       placeholder="blur"
                     />
-                    <figcaption className="sr-only">{feature.caption}</figcaption>
+                    <figcaption className="mt-3 text-sm leading-relaxed text-zinc-500">
+                      {feature.caption}
+                    </figcaption>
                   </figure>
                 </article>
               </li>

@@ -2,8 +2,10 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 
 import { brand } from "@/components/Home/brand";
+import ProductShotFigure from "@/components/product-shot-figure";
 import { TalkToSalesButton } from "@/components/talk-to-sales";
 import { Button } from "@/components/ui/button";
+import { productShots } from "@/lib/product-shots";
 
 import standingImg from "@/public/metrics/allAIGraph.webp";
 import competitiveImg from "@/public/metrics/aiSources.webp";
@@ -16,6 +18,8 @@ export type PackageCard = {
   name: string;
   blurb: string;
   image: StaticImageData;
+  alt: string;
+  caption: string;
   featured?: boolean;
 };
 
@@ -26,6 +30,8 @@ export const packages: readonly PackageCard[] = [
     name: "GEO Standing Snapshot",
     blurb: "Where the client stands in AI answers today: score, gaps, PDF.",
     image: standingImg,
+    alt: productShots.allAIGraph.alt,
+    caption: productShots.allAIGraph.caption,
     featured: true,
   },
   {
@@ -34,6 +40,8 @@ export const packages: readonly PackageCard[] = [
     name: "Competitive SOV Audit",
     blurb: "Who AI names instead: prompts, citations, rivals.",
     image: competitiveImg,
+    alt: productShots.aiSources.alt,
+    caption: productShots.aiSources.caption,
   },
   {
     id: "visibility-retainer",
@@ -41,6 +49,8 @@ export const packages: readonly PackageCard[] = [
     name: "Visibility Retainer Kit",
     blurb: "Always-on tracking + scorecards under your brand every week.",
     image: retainerImg,
+    alt: productShots.clientManagement.alt,
+    caption: productShots.clientManagement.caption,
     featured: true,
   },
   {
@@ -49,6 +59,8 @@ export const packages: readonly PackageCard[] = [
     name: "Pitch Workspace",
     blurb: "Prospect gap chart before the meeting. Convert on signature.",
     image: pitchImg,
+    alt: productShots.actionPlans.alt,
+    caption: productShots.actionPlans.caption,
   },
 ] as const;
 
@@ -84,18 +96,19 @@ export default function OfferingsPackages() {
               outline: pkg.featured ? `2px solid ${brand.lime}` : undefined,
             }}
           >
-            <div
-              className="relative aspect-16/10 overflow-hidden"
+            <ProductShotFigure
+              caption={pkg.caption}
+              mediaClassName="aspect-16/10"
               style={{ backgroundColor: brand.sticker }}
             >
               <Image
                 src={pkg.image}
-                alt=""
+                alt={pkg.alt}
                 fill
                 className="object-cover object-top"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
-            </div>
+            </ProductShotFigure>
 
             <div className="flex flex-1 flex-col p-6 sm:p-7">
               <span

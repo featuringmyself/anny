@@ -127,19 +127,19 @@ export default async function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} h-full antialiased`}
     >
-      <body className="min-h-full  font-sans">
+      <body className="mx-auto flex min-h-full max-w-7xl flex-col border-l border-r font-sans">
         <JsonLd data={organizationJsonLd} />
         <JsonLd data={websiteJsonLd} />
         <JsonLd data={softwareJsonLd} />
-        <div className="flex flex-col max-w-7xl mx-auto border-l border-r">
-          <MarketingChrome>
+        <MarketingChrome>
+          <header>
             <Navbar />
-          </MarketingChrome>
-          {children}
-          <MarketingChrome>
-            <Footer />
-          </MarketingChrome>
-        </div>
+          </header>
+        </MarketingChrome>
+        {children}
+        <MarketingChrome>
+          <Footer />
+        </MarketingChrome>
         <SanityLive />
         {isDraftMode ? <VisualEditing /> : null}
       </body>

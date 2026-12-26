@@ -25,17 +25,15 @@ export default function Products() {
       id="plans"
       aria-labelledby="home-products-heading"
     >
-      <div className="mx-auto max-w-3xl px-6 pt-16 text-center sm:pt-20 lg:pt-24">
-        <h2
-          id="home-products-heading"
-          className="text-3xl leading-[1.12] font-bold tracking-tight text-white sm:text-4xl"
-        >
-          Two plans. Clear jobs.
-        </h2>
-        <p className="mx-auto mt-4 max-w-lg text-base font-medium leading-relaxed text-neutral-200/90 sm:text-lg">
-          Monitoring alone, or the SEO &amp; GEO Agent with Monitoring included.
-        </p>
-      </div>
+      <h2
+        id="home-products-heading"
+        className="mx-auto max-w-3xl px-6 pt-16 text-center text-3xl leading-[1.12] font-bold tracking-tight text-white sm:pt-20 sm:text-4xl lg:pt-24"
+      >
+        Two plans. Clear jobs.
+      </h2>
+      <p className="mx-auto mt-4 max-w-lg px-6 text-center text-base font-medium leading-relaxed text-neutral-200/90 sm:text-lg">
+        Monitoring alone, or the SEO &amp; GEO Agent with Monitoring included.
+      </p>
 
       <div className="mx-auto grid max-w-5xl gap-4 px-6 pt-10 pb-16 sm:gap-5 sm:pb-20 md:grid-cols-2 lg:pt-12 lg:pb-24">
         {agentPlans.map((plan) => (
@@ -58,7 +56,7 @@ export default function Products() {
               </span>
             ) : null}
 
-            <div className="flex items-center gap-3">
+            <header className="flex items-center gap-3">
               <Image
                 src={ART[plan.id] ?? "/pricing/agent-monitor.svg"}
                 alt=""
@@ -69,7 +67,7 @@ export default function Products() {
               <h3 className="text-xl font-bold tracking-tight text-zinc-900 sm:text-2xl">
                 {plan.name}
               </h3>
-            </div>
+            </header>
 
             <p
               className="mt-4 text-[15px] font-medium leading-relaxed"
@@ -80,7 +78,7 @@ export default function Products() {
 
             {plan.introPrice ? (
               <>
-                <div className="mt-6 flex items-end gap-1.5">
+                <p className="mt-6 flex items-end gap-1.5">
                   <span
                     className="text-4xl font-bold tracking-tight tabular-nums sm:text-5xl"
                     style={{ color: brand.tertiary }}
@@ -90,14 +88,14 @@ export default function Products() {
                   <span className="pb-1.5 text-sm font-semibold text-zinc-500">
                     {plan.introLabel ?? "first month"}
                   </span>
-                </div>
+                </p>
                 <p className="mt-1 text-sm font-medium text-zinc-500">
                   Then {plan.price}
                   {plan.period}
                 </p>
               </>
             ) : (
-              <div className="mt-6 flex items-end gap-1.5">
+              <p className="mt-6 flex items-end gap-1.5">
                 <span
                   className="text-4xl font-bold tracking-tight tabular-nums sm:text-5xl"
                   style={{ color: brand.tertiary }}
@@ -107,7 +105,7 @@ export default function Products() {
                 <span className="pb-1.5 text-sm font-semibold text-zinc-500">
                   {plan.period}
                 </span>
-              </div>
+              </p>
             )}
 
             <div className="mt-6 border-t border-zinc-900/10 pt-5">

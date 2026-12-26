@@ -176,16 +176,17 @@ export default function AgencyOsFeatures() {
               <figure>
                 <Image
                   src={actionPlansImage}
-                  alt="Dodox GEO action plan table with high-impact objectives, deliverables, and impact ratings for agency clients"
+                  alt="GEO action plan table with High-impact rows for a G2 product profile, a verified review program targeting 10 or more reviews in 60–90 days, a best-for-agencies landing page, and a public methodology hub"
                   width={900}
                   height={924}
                   className="h-auto w-full rounded-2xl border border-zinc-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   placeholder="blur"
                 />
-                <figcaption className="sr-only">
-                  Dodox GEO action plan table with high-impact objectives,
-                  deliverables, and impact ratings for agency clients
+                <figcaption className="mt-3 text-sm leading-relaxed text-zinc-500">
+                  High-impact plan: publish a G2 profile, collect at least 10
+                  verified reviews in 60–90 days, ship a “best for agencies”
+                  landing page, and document how visibility scores are computed.
                 </figcaption>
               </figure>
             }

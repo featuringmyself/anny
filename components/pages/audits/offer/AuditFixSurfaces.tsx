@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { brand } from "@/components/Home/brand";
+import ProductShotFigure from "@/components/product-shot-figure";
 import { auditFixSurfaces } from "./content";
 
 export default function AuditFixSurfaces() {
@@ -30,34 +31,40 @@ export default function AuditFixSurfaces() {
       {/* Mobile: compact rows with thumb */}
       <ol className="mx-auto mt-4 flex max-w-5xl flex-col gap-1.5 px-3.5 pb-5 sm:hidden">
         {auditFixSurfaces.map((surface, i) => (
-          <li
-            key={surface.title}
-            className="flex gap-2.5 overflow-hidden rounded-lg border bg-white text-left"
-            style={{ borderColor: `${brand.ink}14` }}
-          >
-            <div className="relative w-[4.5rem] shrink-0 self-stretch min-h-16">
-              <Image
-                src={surface.src}
-                alt=""
-                fill
-                className="object-cover object-top"
-                sizes="72px"
-              />
-            </div>
-            <div className="min-w-0 py-2 pr-2.5">
-              <p
-                className="text-[10px] font-bold tabular-nums"
-                style={{ color: brand.tertiary }}
-              >
-                {String(i + 1).padStart(2, "0")} · {surface.title}
-              </p>
-              <p
-                className="mt-0.5 text-[12px] font-medium leading-snug"
-                style={{ color: brand.body }}
-              >
-                {surface.body}
-              </p>
-            </div>
+          <li key={surface.title}>
+            <figure
+              className="overflow-hidden rounded-lg border bg-white text-left"
+              style={{ borderColor: `${brand.ink}14` }}
+            >
+              <div className="flex gap-2.5">
+                <div className="relative w-[4.5rem] shrink-0 self-stretch min-h-16">
+                  <Image
+                    src={surface.src}
+                    alt={surface.label}
+                    fill
+                    className="object-cover object-top"
+                    sizes="72px"
+                  />
+                </div>
+                <div className="min-w-0 py-2 pr-2.5">
+                  <p
+                    className="text-[10px] font-bold tabular-nums"
+                    style={{ color: brand.tertiary }}
+                  >
+                    {String(i + 1).padStart(2, "0")} · {surface.title}
+                  </p>
+                  <p
+                    className="mt-0.5 text-[12px] font-medium leading-snug"
+                    style={{ color: brand.body }}
+                  >
+                    {surface.body}
+                  </p>
+                </div>
+              </div>
+              <figcaption className="border-t border-black/5 px-2.5 py-2 text-[11px] font-medium leading-snug text-zinc-600">
+                {surface.caption}
+              </figcaption>
+            </figure>
           </li>
         ))}
       </ol>
@@ -70,7 +77,10 @@ export default function AuditFixSurfaces() {
             className="overflow-hidden rounded-2xl border bg-white text-left"
             style={{ borderColor: `${brand.ink}14` }}
           >
-            <div className="relative aspect-16/10">
+            <ProductShotFigure
+              caption={surface.caption}
+              mediaClassName="aspect-16/10"
+            >
               <Image
                 src={surface.src}
                 alt={surface.label}
@@ -78,7 +88,7 @@ export default function AuditFixSurfaces() {
                 className="object-cover object-top"
                 sizes="33vw"
               />
-            </div>
+            </ProductShotFigure>
             <div className="p-5">
               <span
                 className="text-xs font-bold tabular-nums"

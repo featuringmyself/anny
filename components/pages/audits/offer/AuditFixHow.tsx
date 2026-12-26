@@ -1,25 +1,35 @@
 import Image from "next/image";
 
 import { brand } from "@/components/Home/brand";
+import ProductShotFigure from "@/components/product-shot-figure";
 import { AUDIT_FIX_TURNAROUND } from "@/lib/audit-fix-pricing";
+import { productShots } from "@/lib/product-shots";
 import { auditFixSteps } from "./content";
 
 const stepMedia = [
   {
     kind: "image" as const,
     src: "/partnership/agencies/ws-prompt-tracking.webp",
+    alt: productShots.promptTracking.alt,
+    caption: productShots.promptTracking.caption,
   },
   {
     kind: "video" as const,
     src: "/services/videos/brand-visibility.webm",
+    alt: "Brand visibility standing across AI engines",
+    caption: "Brand visibility standing across AI engines.",
   },
   {
     kind: "image" as const,
     src: "/partnership/agencies/feature-action-plans.webp",
+    alt: productShots.actionPlans.alt,
+    caption: productShots.actionPlans.caption,
   },
   {
     kind: "image" as const,
     src: "/metrics/searchQueries.webp",
+    alt: productShots.searchQueries.alt,
+    caption: productShots.searchQueries.caption,
   },
 ] as const;
 
@@ -86,7 +96,10 @@ export default function AuditFixHow() {
                 borderColor: `${brand.ink}14`,
               }}
             >
-              <div className="relative aspect-16/10">
+              <ProductShotFigure
+                caption={media.caption}
+                mediaClassName="aspect-16/10"
+              >
                 {media.kind === "video" ? (
                   <video
                     className="absolute inset-0 h-full w-full object-cover object-top"
@@ -95,20 +108,20 @@ export default function AuditFixHow() {
                     loop
                     playsInline
                     preload="metadata"
-                    aria-hidden
+                    aria-label={media.alt}
                   >
                     <source src={media.src} type="video/webm" />
                   </video>
                 ) : (
                   <Image
                     src={media.src}
-                    alt=""
+                    alt={media.alt}
                     fill
                     className="object-cover object-top"
                     sizes="25vw"
                   />
                 )}
-              </div>
+              </ProductShotFigure>
               <div className="p-5">
                 <span
                   className="text-xs font-bold tabular-nums"

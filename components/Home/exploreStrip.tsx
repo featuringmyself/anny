@@ -58,21 +58,19 @@ export default function ExploreStrip() {
       className="w-full rounded-2xl bg-white py-16 sm:py-20"
       aria-labelledby="explore-heading"
     >
-      <div className="mx-auto max-w-3xl px-6 text-center">
-        <h2
-          id="explore-heading"
-          className="text-[1.75rem] leading-tight font-bold tracking-tight sm:text-3xl"
-          style={{ color: brand.tertiary }}
-        >
-          Explore on your own
-        </h2>
-        <p
-          className="mx-auto mt-4 max-w-md text-base font-medium leading-relaxed text-pretty"
-          style={{ color: brand.body }}
-        >
-          Free checks and honest comparisons. No signup required.
-        </p>
-      </div>
+      <h2
+        id="explore-heading"
+        className="mx-auto max-w-3xl px-6 text-center text-[1.75rem] leading-tight font-bold tracking-tight sm:text-3xl"
+        style={{ color: brand.tertiary }}
+      >
+        Explore on your own
+      </h2>
+      <p
+        className="mx-auto mt-4 max-w-md px-6 text-center text-base font-medium leading-relaxed text-pretty"
+        style={{ color: brand.body }}
+      >
+        Free checks and honest comparisons. No signup required.
+      </p>
 
       <ul className="mx-auto mt-10 grid max-w-3xl gap-3 px-6 sm:grid-cols-2">
         {links.map((item, index) => (
@@ -90,27 +88,25 @@ export default function ExploreStrip() {
                 borderColor: `${brand.ink}22`,
               }}
             >
-              <span
+              <small
                 className="text-[11px] font-semibold tracking-[0.08em] uppercase"
                 style={{ color: brand.tertiary }}
               >
                 {item.group}
-              </span>
-              <span className="mt-2 flex items-start justify-between gap-2">
-                <span className="text-base font-bold tracking-tight text-zinc-900">
-                  {item.name}
-                </span>
+              </small>
+              <h3 className="mt-2 flex items-start justify-between gap-2 text-base font-bold tracking-tight text-zinc-900">
+                {item.name}
                 <ArrowUpRight
                   className="mt-0.5 size-4 shrink-0 text-zinc-400 transition-colors group-hover:text-[#025864]"
                   aria-hidden
                 />
-              </span>
-              <span
+              </h3>
+              <p
                 className="mt-1.5 text-sm font-medium leading-snug"
                 style={{ color: brand.body }}
               >
                 {item.framing}
-              </span>
+              </p>
             </Link>
           </li>
         ))}

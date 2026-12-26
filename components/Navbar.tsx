@@ -181,34 +181,34 @@ export default function Navbar() {
 
   return (
     <nav
+      aria-label="Primary"
       data-hidden={hidden ? "" : undefined}
       className={cn(
-        "sticky top-0 z-50 border-b bg-background translate-y-0",
+        "sticky top-0 z-50 flex items-center justify-between border-b bg-background p-4 translate-y-0",
         "transition-transform duration-300 ease-out motion-reduce:transition-none",
         "data-hidden:-translate-y-full data-hidden:focus-within:translate-y-0",
       )}
     >
-      <div className="flex items-center justify-between p-4">
-        <Link
-          href="/"
-          className="flex items-center gap-2 text-2xl font-medium tracking-tight"
-        >
-          <Image
-            src={logoImg}
-            alt="Dodox"
-            width={30}
-            height={30}
-            preload
-          />
-          <span>Dodox</span>
-        </Link>
+      <Link
+        href="/"
+        className="flex items-center gap-2 text-2xl font-medium tracking-tight"
+      >
+        <Image
+          src={logoImg}
+          alt=""
+          width={30}
+          height={30}
+          preload
+        />
+        Dodox
+      </Link>
 
-        <div className="hidden items-center gap-12 text-sm font-medium md:flex">
-          {navLinks.map((link) => {
-            const active = isActivePath(pathname, link.href);
-            return (
+      <ul className="hidden items-center gap-12 text-sm font-medium md:flex">
+        {navLinks.map((link) => {
+          const active = isActivePath(pathname, link.href);
+          return (
+            <li key={link.href}>
               <Link
-                key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
@@ -218,50 +218,49 @@ export default function Navbar() {
               >
                 {link.label}
               </Link>
-            );
-          })}
-        </div>
+            </li>
+          );
+        })}
+      </ul>
 
-        <div className="hidden items-center gap-4 md:flex">
-          <Button
-            className="px-3"
-            render={
-              <RegisterCtaLink source="navbar" />
-            }
-          >
-            Register
-          </Button>
-        </div>
+      <Button
+        className="hidden px-3 md:inline-flex"
+        render={
+          <RegisterCtaLink source="navbar" />
+        }
+      >
+        Register
+      </Button>
 
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger
-            render={
-              <Button
-                variant="ghost"
-                size="icon"
-                className="md:hidden"
-                aria-label="Open menu"
-              />
-            }
-          >
-            <Menu />
-          </SheetTrigger>
-          <SheetContent side="right" className="w-[min(100%,20rem)] gap-0">
-            <SheetHeader>
-              <SheetTitle>Menu</SheetTitle>
-            </SheetHeader>
-            <div className="flex flex-col gap-1 px-4">
-              {navLinks.map((link) => {
-                const active = isActivePath(pathname, link.href);
-                return (
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetTrigger
+          render={
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden"
+              aria-label="Open menu"
+            />
+          }
+        >
+          <Menu />
+        </SheetTrigger>
+        <SheetContent side="right" className="w-[min(100%,20rem)] gap-0">
+          <SheetHeader>
+            <SheetTitle>Menu</SheetTitle>
+          </SheetHeader>
+          <ul className="flex flex-col gap-1 px-4">
+            {navLinks.map((link) => {
+              const active = isActivePath(pathname, link.href);
+              return (
+                <li key={link.href}>
                   <SheetClose
-                    key={link.href}
                     render={
                       <Link
                         href={link.href}
                         aria-current={active ? "page" : undefined}
                         className={cn(
-                          "rounded-md px-3 py-3 text-base font-medium transition-colors hover:bg-muted hover:text-zinc-900",
+                          "block rounded-md px-3 py-3 text-base font-medium transition-colors hover:bg-muted hover:text-zinc-900",
                           active ? "bg-muted text-zinc-900" : "text-zinc-700",
                         )}
                       />
@@ -269,23 +268,23 @@ export default function Navbar() {
                   >
                     {link.label}
                   </SheetClose>
-                );
-              })}
-            </div>
-            <SheetFooter>
-              <Button
-                className="w-full"
-                size="lg"
-                render={
-                  <RegisterCtaLink source="navbar-mobile" />
-                }
-              >
-                Register
-              </Button>
-            </SheetFooter>
-          </SheetContent>
-        </Sheet>
-      </div>
+                </li>
+              );
+            })}
+          </ul>
+          <SheetFooter>
+            <Button
+              className="w-full"
+              size="lg"
+              render={
+                <RegisterCtaLink source="navbar-mobile" />
+              }
+            >
+              Register
+            </Button>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
     </nav>
   );
 }

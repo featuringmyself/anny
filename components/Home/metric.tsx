@@ -1,6 +1,9 @@
 import Image from "next/image";
 
 import { brand } from "@/components/Home/brand";
+import { cn } from "@/lib/utils";
+import ProductShotFigure from "@/components/product-shot-figure";
+import { productShots } from "@/lib/product-shots";
 import allAiGraph from "@/public/metrics/allAIGraph.webp";
 import aiSources from "@/public/metrics/aiSources.webp";
 import brandMonitor from "@/public/metrics/brandMonitor.webp";
@@ -15,18 +18,21 @@ const features = [
     title: "See your AI visibility",
     body: "One view of how often ChatGPT, Claude, Gemini, and Perplexity mention you. Tracked daily so shifts are obvious.",
     image: allAiGraph,
+    shot: productShots.allAIGraph,
     mediaFirst: false,
   },
   {
     title: "Find the sources that skip you",
     body: "AI cites specific pages. See which ones drive answers, who wrote them, and where competitors show up instead.",
     image: aiSources,
+    shot: productShots.aiSources,
     mediaFirst: true,
   },
   {
     title: "Read every word AI says",
     body: "Full responses, sentiment, and mention history. Know the narrative before it hardens.",
     image: brandMonitor,
+    shot: productShots.brandMonitor,
     mediaFirst: false,
   },
 ] as const;
@@ -37,21 +43,19 @@ export default function Metric() {
       className="w-full rounded-2xl bg-white py-16 sm:py-20 lg:py-24"
       aria-labelledby="metrics-heading"
     >
-      <div className="mx-auto max-w-3xl px-6 text-center">
-        <h2
-          id="metrics-heading"
-          className="text-[1.75rem] leading-tight font-bold tracking-tight sm:text-3xl md:text-[2.4rem]"
-          style={{ color: brand.tertiary }}
-        >
-          Monitoring that tells the truth
-        </h2>
-        <p
-          className="mx-auto mt-4 max-w-lg text-base font-medium leading-relaxed sm:text-lg"
-          style={{ color: brand.body }}
-        >
-          Know what changed. Then decide what to ship next.
-        </p>
-      </div>
+      <h2
+        id="metrics-heading"
+        className="mx-auto max-w-3xl px-6 text-center text-[1.75rem] leading-tight font-bold tracking-tight sm:text-3xl md:text-[2.4rem]"
+        style={{ color: brand.tertiary }}
+      >
+        Monitoring that tells the truth
+      </h2>
+      <p
+        className="mx-auto mt-4 max-w-lg px-6 text-center text-base font-medium leading-relaxed sm:text-lg"
+        style={{ color: brand.body }}
+      >
+        Know what changed. Then decide what to ship next.
+      </p>
 
       <ul className="mx-auto mt-14 flex max-w-5xl flex-col gap-16 px-6 lg:mt-16 lg:gap-20">
         {features.map((feature) => (
@@ -59,26 +63,24 @@ export default function Metric() {
             key={feature.title}
             className="grid items-center gap-8 md:grid-cols-2 md:gap-12"
           >
-            <div
-              className={
-                feature.mediaFirst ? "order-2 md:order-1" : "order-2 md:order-2"
-              }
+            <ProductShotFigure
+              caption={feature.shot.caption}
+              className={cn(
+                "rounded-2xl",
+                feature.mediaFirst ? "order-2 md:order-1" : "order-2 md:order-2",
+              )}
+              mediaClassName="aspect-16/10"
+              style={{ backgroundColor: brand.cream }}
             >
-              <figure
-                className="relative aspect-16/10 overflow-hidden rounded-2xl"
-                style={{ backgroundColor: brand.cream }}
-              >
-                <Image
-                  src={feature.image}
-                  alt=""
-                  fill
-                  className="object-cover object-top"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-                <figcaption className="sr-only">{feature.body}</figcaption>
-              </figure>
-            </div>
-            <div
+              <Image
+                src={feature.image}
+                alt={feature.shot.alt}
+                fill
+                className="object-cover object-top"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+            </ProductShotFigure>
+            <header
               className={
                 feature.mediaFirst
                   ? "order-1 md:order-2"
@@ -97,7 +99,7 @@ export default function Metric() {
               >
                 {feature.body}
               </p>
-            </div>
+            </header>
           </li>
         ))}
       </ul>

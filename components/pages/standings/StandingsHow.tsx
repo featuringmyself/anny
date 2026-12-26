@@ -1,6 +1,8 @@
 import Image from "next/image";
 
 import { brand } from "@/components/Home/brand";
+import ProductShotFigure from "@/components/product-shot-figure";
+import { productShots } from "@/lib/product-shots";
 import { snapshotSteps } from "./content";
 
 import promptTracking from "@/public/partnership/agencies/ws-prompt-tracking.webp";
@@ -8,7 +10,12 @@ import audits from "@/public/partnership/agencies/ws-audits.webp";
 import comparison from "@/public/metrics/allAIGraph.webp";
 import actionPlans from "@/public/partnership/agencies/feature-action-plans.webp";
 
-const stepMedia = [promptTracking, audits, comparison, actionPlans] as const;
+const stepMedia = [
+  { image: promptTracking, shot: productShots.promptTracking },
+  { image: audits, shot: productShots.audits },
+  { image: comparison, shot: productShots.allAIGraph },
+  { image: actionPlans, shot: productShots.actionPlans },
+] as const;
 
 export default function StandingsHow() {
   return (
@@ -71,15 +78,18 @@ export default function StandingsHow() {
               borderColor: `${brand.ink}14`,
             }}
           >
-            <div className="relative aspect-16/10">
+            <ProductShotFigure
+              caption={stepMedia[i].shot.caption}
+              mediaClassName="aspect-16/10"
+            >
               <Image
-                src={stepMedia[i]}
-                alt=""
+                src={stepMedia[i].image}
+                alt={stepMedia[i].shot.alt}
                 fill
                 className="object-cover object-top"
                 sizes="(max-width: 640px) 100vw, 25vw"
               />
-            </div>
+            </ProductShotFigure>
             <div className="p-5">
               <span
                 className="text-xs font-bold tabular-nums"

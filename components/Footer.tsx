@@ -21,7 +21,7 @@ const columns = [
     title: "Product",
     links: [
       { label: "Docs", href: "/docs" },
-      { label: "Blog", href: "/blog" },             
+      { label: "Blog", href: "/blog" },
       { label: "Pricing", href: "/pricing" },
       { label: "Changelog", href: "/changelog" },
     ],
@@ -69,72 +69,74 @@ export default function Footer() {
         className="w-full overflow-hidden rounded-2xl text-white"
         style={{ backgroundColor: brand.dark }}
       >
-        <div className="px-6 py-12 md:px-10 md:py-16 lg:px-12">
-          <div className="flex flex-col gap-12 lg:flex-row lg:gap-16">
-            <div className="shrink-0 lg:w-52">
-              <Link
-                href="/"
-                className="inline-flex items-center gap-2 text-xl font-medium tracking-tight text-white"
-              >
-                <Image
-                  src={logoImg}
-                  alt="Dodox"
-                  width={28}
-                  height={28}
-                  className="size-7 brightness-0 invert"
-                />
-                Dodox
-              </Link>
-              <p className="mt-4 max-w-52 text-sm font-medium leading-relaxed text-neutral-200/80">
-                SEO &amp; GEO Agent with AI monitoring. Earn citations where models look.
-              </p>
-            </div>
-
-            <div className="grid flex-1 grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
-              {columns.map((column) => (
-                <div key={column.title}>
-                  <h3 className="text-sm font-semibold tracking-tight text-white">
-                    {column.title}
-                  </h3>
-                  <ul className="mt-4 space-y-2.5">
-                    {column.links.map((link) => (
-                      <li key={link.label}>
-                        <Link
-                          href={link.href}
-                          className="text-sm font-medium leading-snug tracking-tight text-white/55 transition-colors hover:text-white"
-                        >
-                          {link.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+        <div className="flex flex-col gap-12 px-6 py-12 md:px-10 md:py-16 lg:flex-row lg:gap-16 lg:px-12">
+          <div className="shrink-0 lg:w-52">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 text-xl font-medium tracking-tight text-white"
+            >
+              <Image
+                src={logoImg}
+                alt=""
+                width={28}
+                height={28}
+                className="size-7 brightness-0 invert"
+              />
+              Dodox
+            </Link>
+            <p className="mt-4 max-w-52 text-sm font-medium leading-relaxed text-neutral-200/80">
+              SEO &amp; GEO Agent with AI monitoring. Earn citations where models look.
+            </p>
           </div>
+
+          <nav
+            aria-label="Footer"
+            className="grid flex-1 grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-5"
+          >
+            {columns.map((column) => (
+              <div key={column.title}>
+                <h3 className="text-sm font-semibold tracking-tight text-white">
+                  {column.title}
+                </h3>
+                <ul className="mt-4 space-y-2.5">
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="text-sm font-medium leading-snug tracking-tight text-white/55 transition-colors hover:text-white"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
 
-        <div className="border-t border-white/10">
-          <div className="flex flex-col gap-4 px-6 py-5 md:flex-row md:items-center md:justify-between md:px-10 lg:px-12">
-            <div className="space-y-1 text-xs font-medium text-white/45">
-              <p>
-                Track and earn AI citations on your site, and
-                wherever else models look — regularly recommended on Reddit.
-              </p>
-              <p>© {new Date().getFullYear()} Dodox. All rights reserved.</p>
-            </div>
-            <nav className="flex flex-wrap gap-x-5 gap-y-2">
-              {legal.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="text-xs font-medium text-white/45 transition-colors hover:text-white"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
+        <div className="flex flex-col gap-4 border-t border-white/10 px-6 py-5 md:flex-row md:items-center md:justify-between md:px-10 lg:px-12">
+          <div className="space-y-1 text-xs font-medium text-white/45">
+            <p>
+              Track and earn AI citations on your site, and
+              wherever else models look — regularly recommended on Reddit.
+            </p>
+            <p>© {new Date().getFullYear()} Dodox. All rights reserved.</p>
           </div>
+          <nav aria-label="Legal">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              {legal.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="text-xs font-medium text-white/45 transition-colors hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>

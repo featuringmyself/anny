@@ -24,21 +24,19 @@ export default function Faq({
       className="w-full rounded-2xl bg-white px-6 py-16 sm:py-20 md:px-12"
       aria-labelledby="faq-heading"
     >
-      <div className="mx-auto max-w-2xl text-center">
-        <Heading
-          id="faq-heading"
-          className="text-[1.75rem] font-bold tracking-tight sm:text-3xl md:text-4xl"
-          style={{ color: brand.tertiary }}
-        >
-          FAQ
-        </Heading>
-        <p
-          className="mx-auto mt-4 max-w-md text-base font-medium leading-relaxed sm:text-lg"
-          style={{ color: brand.body }}
-        >
-          Short answers about Dodox, GEO, and what each plan includes.
-        </p>
-      </div>
+      <Heading
+        id="faq-heading"
+        className="mx-auto max-w-2xl text-center text-[1.75rem] font-bold tracking-tight sm:text-3xl md:text-4xl"
+        style={{ color: brand.tertiary }}
+      >
+        FAQ
+      </Heading>
+      <p
+        className="mx-auto mt-4 max-w-md text-center text-base font-medium leading-relaxed sm:text-lg"
+        style={{ color: brand.body }}
+      >
+        Short answers about Dodox, GEO, and what each plan includes.
+      </p>
 
       <Accordion
         defaultValue={["item-0"]}
@@ -99,7 +97,7 @@ function FaqAnswer({ answer }: { answer: string }) {
           const detail = item.slice(colonIdx + 1).trim();
           return (
             <li key={item}>
-              <span className="font-medium text-foreground">{label}</span>{" "}
+              <strong className="font-medium text-foreground">{label}</strong>{" "}
               {detail}
             </li>
           );

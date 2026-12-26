@@ -68,6 +68,22 @@ const domains = [
   { logo: "/brand-logos/google.png", domain: "google.com", type: "Corporate", used: "39%", citations: "34%" },
 ];
 
+const domainTypeLegend = [
+  ["UGC", "#5d82dc"],
+  ["Editorial", "#7765d6"],
+  ["Corporate", "#aa77d7"],
+  ["Competitor", "#df98b7"],
+  ["Others", "#e5e5e5"],
+] as const;
+
+const sidebarPages = [
+  [House, "Overview", true],
+  [Scan, "Prompts", false],
+  [Circle, "Sources", false],
+  [Box, "Models", false],
+  [Settings, "Settings", false],
+] as const;
+
 // Masking rather than overlaying a gradient dissolves the panel's own borders
 // too, and the eased stops avoid the visible midpoint of a two-stop ramp.
 const bottomFadeMask = `linear-gradient(to bottom, ${[
@@ -151,24 +167,24 @@ function Chart() {
         ))}
       </svg>
 
-      <div className="absolute bottom-2 left-0 right-0 flex justify-around px-5 text-[9px] text-zinc-400">
+      <ol className="absolute bottom-2 left-0 right-0 flex list-none justify-around px-5 text-[9px] text-zinc-400">
         {["Mar", "Apr", "May", "Jun", "Jul", "Aug"].map((month) => (
-          <span key={month}>{month}</span>
+          <li key={month}>{month}</li>
         ))}
-      </div>
+      </ol>
 
       <div className="absolute right-3 top-5 w-[158px] rounded-lg bg-[#080808] px-3 py-2.5 text-white shadow-xl">
-        <div className="mb-2 text-[10px] font-medium">July 2026</div>
-        <div className="space-y-1">
+        <p className="mb-2 text-[10px] font-medium">July 2026</p>
+        <ul className="space-y-1">
           {brands.map((brand) => (
-            <div key={brand.name} className="flex items-center text-[8px]">
-              <span className="mr-2 size-1.5 rounded-[1px]" style={{ backgroundColor: brand.color }} />
-              <BrandLogo src={brand.logo} alt={brand.name} size={12} />
+            <li key={brand.name} className="flex items-center text-[8px]">
+              <i className="mr-2 size-1.5 rounded-[1px]" style={{ backgroundColor: brand.color }} />
+              <BrandLogo src={brand.logo} alt="" size={12} />
               <span className="ml-1.5 text-zinc-400">{brand.name}</span>
               <span className="ml-auto text-[9px]">{brand.visibility}</span>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </div>
   );
@@ -176,49 +192,67 @@ function Chart() {
 
 function CompetitorTable() {
   return (
-    <section className="h-full overflow-hidden rounded-xl border border-zinc-200 bg-white">
+    <div className="h-full overflow-hidden rounded-xl border border-zinc-200 bg-white">
       <div className="flex h-[54px] items-center justify-between px-3">
         <div>
-          <h3 className="text-[11px] font-semibold text-zinc-700">Attio&apos;s competitors</h3>
+          <p className="text-[11px] font-semibold text-zinc-700">Attio&apos;s competitors</p>
           <p className="mt-0.5 text-[9px] text-zinc-400">Compare Attio with it&apos;s competitors</p>
         </div>
-        <button aria-label="Open competitors" className="grid size-7 place-items-center rounded-md border border-zinc-200 text-zinc-600 shadow-sm">
+        <span className="grid size-7 place-items-center rounded-md border border-zinc-200 text-zinc-600 shadow-sm">
           <ArrowUpRight size={13} />
-        </button>
+        </span>
       </div>
-      <div className="grid h-7 grid-cols-[24px_1.25fr_.78fr_.77fr_.7fr] border-y border-zinc-200 bg-[#fafafa] text-[8px] text-zinc-500">
-        {["#", "Brand", "Visibility", "Sentiment", "Position"].map((label) => (
-          <div key={label} className="flex items-center border-r border-zinc-200 px-2 last:border-r-0">
-            {label}
-          </div>
-        ))}
-      </div>
-      {competitors.map((brand, index) => (
-        <div key={brand.name} className="grid h-[28px] grid-cols-[24px_1.25fr_.78fr_.77fr_.7fr] border-b border-zinc-100 text-[9px] last:border-0">
-          <div className="flex items-center border-r border-zinc-100 px-2 text-zinc-400">{index + 1}</div>
-          <div className="flex items-center gap-2 border-r border-zinc-100 px-2 font-medium text-zinc-700">
-            <BrandLogo src={brand.logo} alt={brand.name} size={12} />
-            {brand.name}
-          </div>
-          <div className="flex items-center gap-1 border-r border-zinc-100 px-2 font-medium text-zinc-600">
-            {brand.visibility}
-            {brand.visibilityDelta && <span className="ml-auto text-emerald-500">↗ {brand.visibilityDelta}</span>}
-            {brand.visibilityLoss && <span className="ml-auto text-rose-400">↘ {brand.visibilityLoss}</span>}
-          </div>
-          <div className="flex items-center gap-1 border-r border-zinc-100 px-2">
-            <span className="h-3 w-0.5 rounded bg-emerald-500" />
-            <span className="rounded border border-zinc-200 px-1 text-zinc-600">{brand.sentiment}</span>
-            {brand.sentimentDelta && <span className="ml-auto text-rose-400">↘ {brand.sentimentDelta}</span>}
-            {brand.sentimentGain && <span className="ml-auto text-emerald-500">↗ {brand.sentimentGain}</span>}
-          </div>
-          <div className="flex items-center gap-1 px-2">
-            <span className="rounded border border-zinc-200 px-1 text-zinc-600"># {brand.position}</span>
-            {brand.positionDelta && <span className="ml-auto text-rose-400">↘ {brand.positionDelta}</span>}
-            {brand.positionGain && <span className="ml-auto text-emerald-500">↗ {brand.positionGain}</span>}
-          </div>
-        </div>
-      ))}
-    </section>
+      <table className="w-full border-collapse text-[9px]">
+        <thead>
+          <tr className="h-7 border-y border-zinc-200 bg-[#fafafa] text-[8px] text-zinc-500">
+            {["#", "Brand", "Visibility", "Sentiment", "Position"].map((label) => (
+              <th
+                key={label}
+                scope="col"
+                className="border-r border-zinc-200 px-2 text-left font-normal last:border-r-0"
+              >
+                {label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {competitors.map((brand, index) => (
+            <tr key={brand.name} className="h-[28px] border-b border-zinc-100 last:border-0">
+              <td className="border-r border-zinc-100 px-2 text-zinc-400">{index + 1}</td>
+              <td className="border-r border-zinc-100 px-2 font-medium text-zinc-700">
+                <span className="inline-flex items-center gap-2">
+                  <BrandLogo src={brand.logo} alt="" size={12} />
+                  {brand.name}
+                </span>
+              </td>
+              <td className="border-r border-zinc-100 px-2 font-medium text-zinc-600">
+                <span className="inline-flex w-full items-center gap-1">
+                  {brand.visibility}
+                  {brand.visibilityDelta && <span className="ml-auto text-emerald-500">↗ {brand.visibilityDelta}</span>}
+                  {brand.visibilityLoss && <span className="ml-auto text-rose-400">↘ {brand.visibilityLoss}</span>}
+                </span>
+              </td>
+              <td className="border-r border-zinc-100 px-2">
+                <span className="inline-flex w-full items-center gap-1">
+                  <i className="h-3 w-0.5 rounded bg-emerald-500" />
+                  <span className="rounded border border-zinc-200 px-1 text-zinc-600">{brand.sentiment}</span>
+                  {brand.sentimentDelta && <span className="ml-auto text-rose-400">↘ {brand.sentimentDelta}</span>}
+                  {brand.sentimentGain && <span className="ml-auto text-emerald-500">↗ {brand.sentimentGain}</span>}
+                </span>
+              </td>
+              <td className="px-2">
+                <span className="inline-flex w-full items-center gap-1">
+                  <span className="rounded border border-zinc-200 px-1 text-zinc-600"># {brand.position}</span>
+                  {brand.positionDelta && <span className="ml-auto text-rose-400">↘ {brand.positionDelta}</span>}
+                  {brand.positionGain && <span className="ml-auto text-emerald-500">↗ {brand.positionGain}</span>}
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -231,47 +265,59 @@ function DomainTable() {
   };
 
   return (
-    <section className="h-[194px] overflow-hidden rounded-xl border border-zinc-200 bg-white">
-      <div className="flex h-[38px] items-center px-3">
+    <div className="h-[194px] overflow-hidden rounded-xl border border-zinc-200 bg-white">
+      <p className="flex h-[38px] items-center px-3">
         <span className="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-[10px] font-medium text-zinc-600 shadow-sm">Domains</span>
         <span className="px-2.5 py-1 text-[10px] text-zinc-500">URLs</span>
-      </div>
-      <div className="grid h-7 grid-cols-[27px_1.65fr_.7fr_.55fr_.7fr] border-y border-zinc-200 bg-[#fafafa] text-[8px] text-zinc-500">
-        {["#", "Domain", "Type", "Used", "Avg. Citations"].map((label) => (
-          <div key={label} className="flex items-center border-r border-zinc-200 px-2 last:border-r-0">
-            {label}
-          </div>
-        ))}
-      </div>
-      {domains.map((domain, index) => (
-        <div key={domain.domain} className="grid h-[31px] grid-cols-[27px_1.65fr_.7fr_.55fr_.7fr] border-b border-zinc-100 text-[10px]">
-          <div className="flex items-center border-r border-zinc-100 px-2 text-zinc-400">{index + 1}</div>
-          <div className="flex items-center gap-2 border-r border-zinc-100 px-2 text-zinc-600">
-            <BrandLogo src={domain.logo} alt={domain.domain} size={12} />
-            {domain.domain}
-          </div>
-          <div className="flex items-center border-r border-zinc-100 px-2">
-            <span className={`rounded px-1.5 py-0.5 text-[8px] ${typeClasses[domain.type]}`}>{domain.type}</span>
-          </div>
-          <div className="flex items-center border-r border-zinc-100 px-2 text-zinc-600">{domain.used}</div>
-          <div className="flex items-center px-2 text-zinc-600">{domain.citations}</div>
-        </div>
-      ))}
-    </section>
+      </p>
+      <table className="w-full border-collapse text-[10px]">
+        <thead>
+          <tr className="h-7 border-y border-zinc-200 bg-[#fafafa] text-[8px] text-zinc-500">
+            {["#", "Domain", "Type", "Used", "Avg. Citations"].map((label) => (
+              <th
+                key={label}
+                scope="col"
+                className="border-r border-zinc-200 px-2 text-left font-normal last:border-r-0"
+              >
+                {label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {domains.map((domain, index) => (
+            <tr key={domain.domain} className="h-[31px] border-b border-zinc-100">
+              <td className="border-r border-zinc-100 px-2 text-zinc-400">{index + 1}</td>
+              <td className="border-r border-zinc-100 px-2 text-zinc-600">
+                <span className="inline-flex items-center gap-2">
+                  <BrandLogo src={domain.logo} alt="" size={12} />
+                  {domain.domain}
+                </span>
+              </td>
+              <td className="border-r border-zinc-100 px-2">
+                <span className={`rounded px-1.5 py-0.5 text-[8px] ${typeClasses[domain.type]}`}>{domain.type}</span>
+              </td>
+              <td className="border-r border-zinc-100 px-2 text-zinc-600">{domain.used}</td>
+              <td className="px-2 text-zinc-600">{domain.citations}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
 function DonutPanel() {
   return (
-    <section className="relative h-[194px] rounded-xl border border-zinc-200 bg-white">
+    <div className="relative h-[194px] rounded-xl border border-zinc-200 bg-white">
       <div className="flex items-start justify-between px-3 pt-3">
         <div>
-          <h3 className="text-[11px] font-semibold text-zinc-700">Domains by Type</h3>
+          <p className="text-[11px] font-semibold text-zinc-700">Domains by Type</p>
           <p className="mt-0.5 text-[9px] text-zinc-400">Most used domains categorized by type</p>
         </div>
-        <button aria-label="Open domains by type" className="grid size-7 place-items-center rounded-md border border-zinc-200 text-zinc-600 shadow-sm">
+        <span className="grid size-7 place-items-center rounded-md border border-zinc-200 text-zinc-600 shadow-sm">
           <ArrowUpRight size={13} />
-        </button>
+        </span>
       </div>
       <div className="flex h-[130px] items-center justify-center gap-8">
         <div className="relative size-[88px]">
@@ -281,29 +327,23 @@ function DonutPanel() {
               background: "conic-gradient(#4c7ce5 0 22%, transparent 22% 24%, #765ad9 24% 42%, transparent 42% 44%, #b080df 44% 63%, transparent 63% 65%, #e4a2bc 65% 82%, transparent 82% 84%, #e5e5e5 84% 100%)",
             }}
           />
-          <div className="absolute inset-[7px] grid place-items-center rounded-full bg-white text-center">
-            <div>
-              <div className="text-[15px] text-zinc-500">12%</div>
-              <div className="text-[9px] text-blue-400">UGC</div>
-            </div>
-          </div>
+          <p className="absolute inset-[7px] grid place-items-center rounded-full bg-white text-center">
+            <span>
+              <span className="block text-[15px] text-zinc-500">12%</span>
+              <span className="block text-[9px] text-blue-400">UGC</span>
+            </span>
+          </p>
         </div>
-        <div className="grid grid-cols-3 gap-x-4 gap-y-3 text-[8px]">
-          {[
-            ["UGC", "#5d82dc"],
-            ["Editorial", "#7765d6"],
-            ["Corporate", "#aa77d7"],
-            ["Competitor", "#df98b7"],
-            ["Others", "#e5e5e5"],
-          ].map(([label, color]) => (
-            <span key={label} className="inline-flex items-center gap-1.5 text-zinc-500">
+        <ul className="grid list-none grid-cols-3 gap-x-4 gap-y-3 text-[8px]">
+          {domainTypeLegend.map(([label, color]) => (
+            <li key={label} className="inline-flex items-center gap-1.5 text-zinc-500">
               <i className="size-2 rounded-[2px]" style={{ backgroundColor: color }} />
               {label}
-            </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -345,6 +385,7 @@ export default function Demo({ variant = "full" }: DemoProps) {
           cited domains, and domain types for Attio
         </figcaption>
         <div
+          aria-hidden="true"
           className={cn(
             "relative bg-[#f8f8f8] text-zinc-700",
             isEmbed
@@ -352,43 +393,34 @@ export default function Demo({ variant = "full" }: DemoProps) {
               : "min-h-[360px] w-[640px] md:aspect-[2/1] md:min-h-[500px] md:w-full",
           )}
         >
-          <aside className="absolute inset-y-0 left-0 hidden w-[145px] border-r border-zinc-200 bg-[#f7f7f7] p-3 md:block">
-            <div className="flex h-7 items-center gap-2 text-[10px] font-semibold text-zinc-800">
-              <BrandLogo src="/brand-logos/attio.svg" alt="Attio" size={22} />
+          <div className="absolute inset-y-0 left-0 hidden w-[145px] border-r border-zinc-200 bg-[#f7f7f7] p-3 md:block">
+            <p className="flex h-7 items-center gap-2 text-[10px] font-semibold text-zinc-800">
+              <BrandLogo src="/brand-logos/attio.svg" alt="" size={22} />
               Attio&apos;s Dashboard
-            </div>
-            <div className="mt-3 flex h-7 items-center gap-2 rounded-lg border border-zinc-200 bg-white px-2 text-[9px] text-zinc-400">
+            </p>
+            <p className="mt-3 flex h-7 items-center gap-2 rounded-lg border border-zinc-200 bg-white px-2 text-[9px] text-zinc-400">
               <Search size={12} />
               Quick Actions
-            </div>
+            </p>
             <p className="mb-1 mt-3 text-[8px] text-zinc-400">Pages</p>
-            <nav className="space-y-0.5 text-[10px]">
-              {[
-                [House, "Overview", true],
-                [Scan, "Prompts", false],
-                [Circle, "Sources", false],
-                [Box, "Models", false],
-                [Settings, "Settings", false],
-              ].map(([Icon, label, active]) => {
-                const NavIcon = Icon as typeof House;
-                return (
-                  <div
-                    key={label as string}
-                    className={`flex h-7 items-center gap-2 rounded-md px-2 ${active ? "bg-[#e9e9e9] font-medium" : ""}`}
-                  >
-                    <NavIcon size={13} strokeWidth={1.5} />
-                    {label as string}
-                  </div>
-                );
-              })}
-            </nav>
-          </aside>
+            <ul className="space-y-0.5 text-[10px]">
+              {sidebarPages.map(([Icon, label, active]) => (
+                <li
+                  key={label}
+                  className={`flex h-7 items-center gap-2 rounded-md px-2 ${active ? "bg-[#e9e9e9] font-medium" : ""}`}
+                >
+                  <Icon size={13} strokeWidth={1.5} />
+                  {label}
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <div className="min-w-0 md:ml-[145px]">
-            <header className="flex h-10 items-center justify-between border-b border-zinc-200 px-2">
-              <div className="flex gap-2">
+            <div className="flex h-10 items-center justify-between border-b border-zinc-200 px-2">
+              <p className="flex gap-2">
                 <Chip>
-                  <BrandLogo src="/brand-logos/attio.svg" alt="Attio" size={14} />{" "}
+                  <BrandLogo src="/brand-logos/attio.svg" alt="" size={14} />{" "}
                   Attio
                 </Chip>
                 <Chip>
@@ -400,21 +432,18 @@ export default function Demo({ variant = "full" }: DemoProps) {
                 <Chip className="hidden sm:inline-flex">
                   <Layers size={12} /> All Models
                 </Chip>
-              </div>
-              <div className="flex gap-2">
-                <button
-                  aria-label="Help"
-                  className="grid size-7 place-items-center rounded-full bg-[#f1f1f1] text-zinc-500"
-                >
+              </p>
+              <p className="flex gap-2">
+                <span className="grid size-7 place-items-center rounded-full bg-[#f1f1f1] text-zinc-500">
                   <CircleHelp size={13} />
-                </button>
-                <button className="inline-flex h-7 items-center gap-2 rounded-md border border-zinc-200 bg-white px-2.5 text-[9px] text-zinc-500">
+                </span>
+                <span className="inline-flex h-7 items-center gap-2 rounded-md border border-zinc-200 bg-white px-2.5 text-[9px] text-zinc-500">
                   <Download size={12} /> Export
-                </button>
-              </div>
-            </header>
+                </span>
+              </p>
+            </div>
 
-            <div className="flex h-9 items-center justify-between gap-2 overflow-hidden border-b border-zinc-200 px-3 text-[9px]">
+            <p className="flex h-9 items-center justify-between gap-2 overflow-hidden border-b border-zinc-200 px-3 text-[9px]">
               <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
                 <House size={12} className="shrink-0" /> Overview • Attio&apos;s
                 Visibility trending up by 5.2% this month
@@ -428,17 +457,17 @@ export default function Demo({ variant = "full" }: DemoProps) {
                 Position: <b className="font-medium text-zinc-600">5/14</b>{" "}
                 <ChevronUp size={10} className="text-emerald-500" />
               </span>
-            </div>
+            </p>
 
             <div className={cn("p-1", isEmbed ? "" : "grid grid-cols-[1.4fr_1fr] gap-1")}>
-              <section
+              <div
                 className={cn(
                   "overflow-hidden rounded-xl border border-zinc-200 bg-white",
                   isEmbed ? undefined : "h-[218px]",
                 )}
               >
                 <div className="flex h-[43px] items-center justify-between px-3">
-                  <div className="flex items-center gap-3 text-[9px] text-zinc-500">
+                  <p className="flex items-center gap-3 text-[9px] text-zinc-500">
                     <span className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2 py-1 shadow-sm">
                       <Eye size={12} /> Visibility
                     </span>
@@ -448,18 +477,18 @@ export default function Demo({ variant = "full" }: DemoProps) {
                     <span className="inline-flex items-center gap-1">
                       <Scan size={12} /> Position
                     </span>
-                  </div>
-                  <div className="flex rounded-md bg-[#fafafa] p-1 text-zinc-500">
+                  </p>
+                  <p className="flex rounded-md bg-[#fafafa] p-1 text-zinc-500">
                     <span className="grid size-6 place-items-center rounded-md border border-zinc-200 bg-white shadow-sm">
                       <Waves size={12} />
                     </span>
                     <span className="grid size-6 place-items-center">
                       <BarChart3 size={12} />
                     </span>
-                  </div>
+                  </p>
                 </div>
                 <Chart />
-              </section>
+              </div>
               {!isEmbed && (
                 <>
                   <CompetitorTable />

@@ -38,6 +38,7 @@ export const auditFixStory = [
     kind: "image" as const,
     src: "/audits/sprentzo/01-best-pickleball-paddle-india.png",
     label: "Example ChatGPT shortlist naming competitors",
+    caption: "Example ChatGPT shortlist naming competitors instead of the audited brand.",
   },
   {
     step: "02",
@@ -46,6 +47,7 @@ export const auditFixStory = [
     kind: "video" as const,
     src: "/services/videos/comparison.webm",
     label: "Competitor share of voice across AI engines",
+    caption: "Competitor share of voice across AI engines.",
   },
   {
     step: "03",
@@ -53,7 +55,10 @@ export const auditFixStory = [
     body: "Why they win, why you don't, and the next pages and sources that move you onto the list.",
     kind: "image" as const,
     src: "/partnership/agencies/feature-action-plans.webp",
-    label: "Prioritized change backlog from the Audit",
+    label:
+      "GEO action plan table with High-impact rows for a G2 product profile, a verified review program targeting 10 or more reviews in 60–90 days, a best-for-agencies landing page, and a public methodology hub",
+    caption:
+      "High-impact plan: publish a G2 profile, collect at least 10 verified reviews in 60–90 days, ship a “best for agencies” landing page, and document how visibility scores are computed.",
   },
 ] as const;
 
@@ -163,19 +168,28 @@ export const auditFixSurfaces = [
     title: "Site",
     body: "Crawl, schema, entity clarity so models can learn clean facts about you.",
     src: "/metrics/aiCrawl.webp",
-    label: "AI crawl and readiness signals",
+    label:
+      "AI crawler visit list: ChatGPT-User fetched 3 pages including /blog/get-mentioned-in-ai twice and /features/ai-bot-tracking once; PerplexityBot and Claude-User each fetched /blog/get-mentioned-in-ai once",
+    caption:
+      "ChatGPT-User hit 3 pages, including /blog/get-mentioned-in-ai and /features/ai-bot-tracking. PerplexityBot and Claude-User each hit 1.",
   },
   {
     title: "Content",
     body: "Why current pages miss citations, which competitor angles win, and the next pieces that fill the gap.",
     src: "/features/chatgpt/mention-frequency.webp",
-    label: "Mention and content gap view",
+    label:
+      "Visibility bars for the percentage of chats mentioning each brand, beside a ranking of BMW, Mercedes, Tesla, Hyundai, Audi, and Toyota",
+    caption:
+      "Mention-rate bars sit next to a ranking of BMW, Mercedes, Tesla, Hyundai, Audi, and Toyota.",
   },
   {
     title: "Authority",
     body: "Third-party sources models already cite, and which trust signals to capture next.",
     src: "/metrics/aiSources.webp",
-    label: "Authority and citation footprint",
+    label:
+      "Citation source cards: runnersworld.com is marked Mentions You; simpleanalytics.com and remote3.co are marked Not Mentioned",
+    caption:
+      "runnersworld.com mentions the brand. simpleanalytics.com and remote3.co do not.",
   },
 ] as const;
 
