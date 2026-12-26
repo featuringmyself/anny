@@ -21,6 +21,11 @@ export type CompareFaq = {
   answer: string;
 };
 
+export type ComparePrice = {
+  amount: string;
+  note: string;
+};
+
 export type CompareContent = {
   slug: string;
   competitor: string;
@@ -29,6 +34,10 @@ export type CompareContent = {
   description: string;
   headline: string;
   shortAnswer: string;
+  prices: {
+    dodox: ComparePrice;
+    competitor: ComparePrice;
+  };
   method: string;
   products: readonly { name: string; body: string }[];
   glance: readonly CompareRow[];

@@ -1,24 +1,55 @@
 import { brand } from "@/components/Home/brand";
 
-import type { CompareSection } from "./types";
+import type { ComparePrice, CompareSection } from "./types";
+
+export function CompareHeading({
+  id,
+  title,
+  intro,
+}: {
+  id: string;
+  title: string;
+  intro?: string;
+}) {
+  return (
+    <div className="mx-auto max-w-3xl px-6 pt-16 text-center sm:pt-20">
+      <h2
+        id={id}
+        className="text-[1.75rem] leading-tight font-bold tracking-tight sm:text-3xl"
+        style={{ color: brand.tertiary }}
+      >
+        {title}
+      </h2>
+      {intro ? (
+        <p
+          className="mx-auto mt-4 max-w-2xl text-base leading-relaxed font-medium sm:text-lg"
+          style={{ color: brand.body }}
+        >
+          {intro}
+        </p>
+      ) : null}
+    </div>
+  );
+}
 
 export function CompareMethod({ method }: { method: string }) {
   return (
     <section
-      className="w-full rounded-2xl bg-white"
+      className="w-full rounded-2xl"
+      style={{ backgroundColor: brand.cream }}
       aria-labelledby="compare-method-heading"
     >
-      <div className="mx-auto max-w-3xl px-6 py-14 sm:py-16">
+      <div className="mx-auto max-w-3xl px-6 py-8 sm:py-10">
         <h2
           id="compare-method-heading"
-          className="text-[1.75rem] leading-tight font-bold tracking-tight sm:text-3xl"
+          className="text-sm font-bold tracking-[0.08em] uppercase"
           style={{ color: brand.tertiary }}
         >
           How this comparison was checked
         </h2>
         <p
-          className="mt-4 text-base leading-relaxed font-medium sm:text-lg"
-          style={{ color: brand.body }}
+          className="mt-3 text-sm leading-relaxed font-medium sm:text-base"
+          style={{ color: brand.bodyStrong }}
         >
           {method}
         </p>
@@ -30,50 +61,69 @@ export function CompareMethod({ method }: { method: string }) {
 export function CompareProducts({
   competitor,
   products,
+  prices,
 }: {
   competitor: string;
   products: readonly { name: string; body: string }[];
+  prices: { dodox: ComparePrice; competitor: ComparePrice };
 }) {
   return (
     <section
-      className="w-full rounded-2xl bg-white"
+      id="compare-products"
+      className="w-full scroll-mt-24 rounded-2xl bg-white"
       aria-labelledby="compare-products-heading"
     >
-      <div className="mx-auto max-w-5xl px-6 py-16 sm:py-20">
-        <h2
-          id="compare-products-heading"
-          className="text-center text-[1.75rem] leading-tight font-bold tracking-tight sm:text-3xl"
-          style={{ color: brand.tertiary }}
-        >
-          What each product is
-        </h2>
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          {products.map((product, index) => (
+      <CompareHeading
+        id="compare-products-heading"
+        title="What each product is"
+        intro="The competitor is described from its own public pages. Dodox is described from the pricing page."
+      />
+      <div className="mx-auto grid max-w-5xl gap-4 px-6 pt-10 pb-16 sm:gap-5 sm:pb-20 md:grid-cols-2">
+        {products.map((product, index) => {
+          const featured = index === 0;
+          const price = featured ? prices.dodox : prices.competitor;
+          return (
             <article
               key={product.name}
-              className="rounded-2xl border p-7 sm:p-8"
+              className="flex flex-col rounded-2xl border p-7 sm:p-8"
               style={{
-                backgroundColor: index === 0 ? brand.cream : brand.peach,
+                backgroundColor: featured ? brand.cream : brand.peach,
                 borderColor: brand.ink,
+                outline: featured ? `2px solid ${brand.lime}` : undefined,
               }}
             >
+              <p
+                className="text-[11px] font-bold tracking-[0.08em] uppercase"
+                style={{ color: brand.tertiary }}
+              >
+                {featured ? "Dodox" : "Competitor"}
+              </p>
               <h3
-                className="text-xl font-bold tracking-tight"
+                className="mt-2 text-xl font-bold tracking-tight sm:text-2xl"
                 style={{ color: brand.tertiary }}
               >
                 {product.name}
               </h3>
+              <p className="mt-4 text-3xl font-bold tracking-tight text-zinc-900">
+                {price.amount}
+              </p>
               <p
-                className="mt-4 text-base leading-relaxed font-medium"
+                className="mt-1 text-sm leading-relaxed font-medium"
+                style={{ color: brand.body }}
+              >
+                {price.note}
+              </p>
+              <p
+                className="mt-5 text-base leading-relaxed font-medium"
                 style={{ color: brand.bodyStrong }}
               >
                 {product.body}
               </p>
             </article>
-          ))}
-        </div>
-        <p className="sr-only">Comparison of Dodox and {competitor}</p>
+          );
+        })}
       </div>
+      <p className="sr-only">Comparison of Dodox and {competitor}</p>
     </section>
   );
 }
@@ -84,24 +134,44 @@ export function CompareNarrative({
   sections: readonly CompareSection[];
 }) {
   return (
-    <>
-      {sections.map((section) => (
-        <section
-          key={section.id}
-          className="w-full rounded-2xl bg-white"
-          aria-labelledby={section.id}
-        >
-          <div className="mx-auto max-w-3xl px-6 py-14 sm:py-16">
+    <section
+      className="w-full rounded-2xl bg-white"
+      aria-labelledby="compare-reading-heading"
+    >
+      <CompareHeading
+        id="compare-reading-heading"
+        title="The questions buyers actually ask"
+        intro="Each answer is taken from the vendor pages checked for this comparison."
+      />
+      <div className="mx-auto grid max-w-5xl gap-4 px-6 pt-10 pb-16 sm:pb-20">
+        {sections.map((section, index) => (
+          <article
+            key={section.id}
+            className="rounded-2xl border p-6 sm:p-8"
+            style={{
+              borderColor: `${brand.ink}22`,
+              backgroundColor: index % 2 === 0 ? "#fff" : brand.sticker,
+            }}
+          >
+            <p
+              className="text-[11px] font-bold tracking-[0.08em] uppercase"
+              style={{ color: brand.tertiary }}
+            >
+              {String(index + 1).padStart(2, "0")}
+            </p>
             <h2
               id={section.id}
-              className="text-[1.75rem] leading-tight font-bold tracking-tight sm:text-3xl"
+              className="mt-2 text-2xl leading-tight font-bold tracking-tight"
               style={{ color: brand.tertiary }}
             >
               {section.heading}
             </h2>
             <p
-              className="mt-4 text-base leading-relaxed font-semibold sm:text-lg"
-              style={{ color: brand.bodyStrong }}
+              className="mt-4 rounded-xl px-4 py-3 text-base leading-relaxed font-semibold sm:text-lg"
+              style={{
+                backgroundColor: brand.cream,
+                color: brand.bodyStrong,
+              }}
             >
               {section.answer}
             </p>
@@ -114,10 +184,10 @@ export function CompareNarrative({
                 {paragraph}
               </p>
             ))}
-          </div>
-        </section>
-      ))}
-    </>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -130,28 +200,28 @@ export function CompareCompetitorBetter({
 }) {
   return (
     <section
-      className="w-full rounded-2xl"
-      style={{ backgroundColor: brand.dark }}
+      className="w-full rounded-2xl bg-white"
       aria-labelledby="compare-competitor-better-heading"
     >
-      <div className="mx-auto max-w-3xl px-6 py-14 sm:py-16">
-        <h2
-          id="compare-competitor-better-heading"
-          className="text-[1.75rem] leading-tight font-bold tracking-tight text-white sm:text-3xl"
-        >
-          Where {competitor} is the better buy
-        </h2>
-        <ul className="mt-8 space-y-4">
-          {points.map((point) => (
-            <li
-              key={point}
-              className="border-b border-white/10 pb-4 text-base leading-relaxed font-medium text-neutral-200/90 last:border-b-0 last:pb-0"
-            >
-              {point}
-            </li>
-          ))}
-        </ul>
-      </div>
+      <CompareHeading
+        id="compare-competitor-better-heading"
+        title={`Where ${competitor} is the better buy`}
+      />
+      <ul className="mx-auto mt-10 grid max-w-5xl gap-3 px-6 pb-16 sm:pb-20 md:grid-cols-2">
+        {points.map((point) => (
+          <li
+            key={point}
+            className="rounded-2xl border px-5 py-4 text-base leading-relaxed font-medium"
+            style={{
+              backgroundColor: brand.peach,
+              borderColor: `${brand.ink}22`,
+              color: brand.bodyStrong,
+            }}
+          >
+            {point}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
