@@ -212,8 +212,12 @@ function buildSeoCategory(ctx: FullScanContext): ReadinessCategory {
     body = "Homepage lacks a clear title tag, models struggle to name what the page is about.";
   } else if (!hasDescription) {
     body = `Title is present (${titleLen} chars), but the meta description is missing or too short for models to summarize the page.`;
-  } else if (titleLong || descLong) {
+  } else if (titleLong && descLong) {
     body = `Title and description say what ${ctx.company} sells, but both run long (${titleLen}-char title, ${descLen}-char description), the line AI would quote gets cut.`;
+  } else if (titleLong) {
+    body = `The title says what ${ctx.company} sells, but it runs long (${titleLen} chars), so the line AI would quote gets cut.`;
+  } else if (descLong) {
+    body = `The meta description says what ${ctx.company} sells, but it runs long (${descLen} chars), so the line AI would quote gets cut.`;
   } else {
     body = `Title (${titleLen} chars) and meta description (${descLen} chars) are in range, solid foundations for search and AI summarization.`;
   }

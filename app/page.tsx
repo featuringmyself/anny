@@ -11,9 +11,9 @@ import Faq from "@/components/faq";
 import JsonLd from "@/components/JsonLd";
 import { faqs } from "@/lib/faqs";
 import { faqJsonLd, pageMetadata, webpageJsonLd } from "@/lib/seo";
-import { SITE_DESCRIPTION } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 
-const title = "Dodox - SEO & GEO Agent + AI Monitoring";
+const title = SITE_TITLE;
 
 export const metadata = pageMetadata({
   path: "/",

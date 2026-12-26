@@ -5,9 +5,10 @@ export const PRODUCT_REGISTER_URL =
   `${PRODUCT_APP_URL}/register` as const;
 export const PRODUCT_LOGIN_URL = `${PRODUCT_APP_URL}/login` as const;
 export const SITE_NAME = "Dodox";
+export const SITE_TITLE = "Dodox - SEO & GEO Agent + AI Monitoring";
 
 export const SITE_DESCRIPTION =
-  "Dodox is an SEO & GEO Agent with AI Monitoring included. Track how ChatGPT, Claude, Gemini, and Perplexity mention your brand, then earn citations on your site, Reddit, LinkedIn, and wherever else AI looks.";
+  "Dodox is an SEO & GEO Agent with AI Monitoring. Track how ChatGPT, Claude, Gemini, and Perplexity mention your brand, then earn citations wherever AI looks.";
 
 /** Brand mark served from /public/logo.png */
 export const SITE_LOGO_URL = `${SITE_URL}/logo.png`;
@@ -32,4 +33,4 @@ export const SITE_SAME_AS = [SITE_X_URL, SITE_LINKEDIN_URL] as const;
 /** ISO dates for WebPage / SoftwareApplication freshness signals */
 export const SITE_DATE_PUBLISHED = "2026-07-24";
 /** Bump only when substantive public content or entity facts change. */
-export const SITE_DATE_MODIFIED = "2026-10-13";
+export const SITE_DATE_MODIFIED = "2026-12-26";

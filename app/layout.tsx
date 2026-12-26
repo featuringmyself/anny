@@ -16,6 +16,7 @@ import {
   SITE_DESCRIPTION,
   SITE_LOGO_URL,
   SITE_NAME,
+  SITE_TITLE,
   SITE_SAME_AS,
   SITE_SCREENSHOT_ALT,
   SITE_SCREENSHOT_HEIGHT,
@@ -34,10 +35,10 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Dodox - SEO & GEO Agent + AI Monitoring",
+  title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   openGraph: {
-    title: "Dodox - SEO & GEO Agent + AI Monitoring",
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     siteName: SITE_NAME,
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     site: SITE_X_HANDLE,
-    title: "Dodox - SEO & GEO Agent + AI Monitoring",
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
 };
