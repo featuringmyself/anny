@@ -1,0 +1,168 @@
+{
+  "static": {
+    "/": [
+      "app/page.tsx",
+      "app/opengraph-image.tsx",
+      "components/Home",
+      "components/faq.tsx",
+      "lib/faqs.ts",
+      "lib/site.ts"
+    ],
+    "/pricing": [
+      "app/pricing",
+      "components/pages/product/PricingAgency.tsx",
+      "components/pages/product/PricingFeatures.tsx",
+      "components/pages/product/PricingHero.tsx",
+      "components/pages/product/PricingTiers.tsx",
+      "components/pages/product/PricingTierMotion.tsx",
+      "lib/pricing.ts"
+    ],
+    "/services": ["app/services", "components/pages/services"],
+    "/aeo-audit": [
+      "app/aeo-audit/page.tsx",
+      "app/aeo-audit/opengraph-image.tsx",
+      "app/aeo-audit/twitter-image.tsx",
+      "components/pages/audits/offer",
+      "lib/audit-fix-pricing.ts"
+    ],
+    "/register": [
+      "app/register",
+      "components/pages/register",
+      "lib/plans.ts"
+    ],
+    "/faq": ["app/faq", "components/faq.tsx", "lib/faqs.ts"],
+    "/contact": [
+      "app/contact",
+      "app/actions/contact.ts",
+      "components/pages/contact"
+    ],
+    "/docs": [
+      "app/docs",
+      "components/pages/product/DocsHero.tsx",
+      "components/pages/product/DocsIndex.tsx",
+      "components/pages/product/docs"
+    ],
+    "/blog": [
+      "app/blog/page.tsx",
+      "components/pages/product/BlogHero.tsx",
+      "components/pages/product/BlogIndex.tsx",
+      "components/pages/product/BlogRowMotion.tsx"
+    ],
+    "/changelog": [
+      "app/changelog",
+      "components/pages/product/ChangelogHero.tsx",
+      "components/pages/product/ChangelogTimeline.tsx",
+      "components/pages/product/ChangelogEntryMotion.tsx"
+    ],
+    "/careers": ["app/careers/page.tsx", "components/pages/careers"],
+    "/ai-instructions": ["app/ai-instructions", "components/pages/ai-instructions"],
+    "/tools": ["app/tools/page.tsx"],
+    "/tools/domain-rating-checker": [
+      "app/tools/domain-rating-checker",
+      "components/pages/tools/domain-rating"
+    ],
+    "/tools/ai-crawlability-checker": [
+      "app/tools/ai-crawlability-checker",
+      "components/pages/tools/ai-crawlability"
+    ],
+    "/tools/ai-readiness-checker": [
+      "app/tools/ai-readiness-checker/page.tsx",
+      "app/tools/ai-readiness-checker/opengraph-image.tsx",
+      "components/pages/tools/ai-readiness"
+    ],
+    "/features/agencies": [
+      "app/features/agencies",
+      "app/features/layout.tsx",
+      "components/pages/features/agencies",
+      "components/pages/features/FeaturePageLayout.tsx"
+    ],
+    "/agencies/offerings": [
+      "app/agencies/offerings",
+      "components/pages/agencies/offerings"
+    ],
+    "/standings": ["app/standings", "components/pages/standings"],
+    "/features/chatgpt": [
+      "app/features/chatgpt",
+      "app/features/layout.tsx",
+      "components/pages/features/chatgpt",
+      "components/pages/features/FeaturePageLayout.tsx"
+    ],
+    "/features/gemini": [
+      "app/features/gemini",
+      "app/features/layout.tsx",
+      "components/pages/features/gemini",
+      "components/pages/features/FeaturePageLayout.tsx"
+    ],
+    "/features/ai-mode": [
+      "app/features/ai-mode",
+      "app/features/layout.tsx",
+      "components/pages/features/ai-mode",
+      "components/pages/features/FeaturePageLayout.tsx"
+    ],
+    "/compare/ahrefs": [
+      "app/compare/ahrefs",
+      "components/pages/compare/data/ahrefs.ts",
+      "components/pages/compare/data/shared.ts",
+      "components/pages/compare/types.ts",
+      "components/pages/compare/ComparePage.tsx",
+      "components/pages/compare/CompareHero.tsx",
+      "components/pages/compare/CompareFaq.tsx",
+      "components/pages/compare/CompareProof.tsx",
+      "components/pages/compare/CompareSections.tsx",
+      "components/pages/compare/CompareSources.tsx",
+      "components/pages/compare/VsMatrix.tsx",
+      "components/pages/compare/VsVerdict.tsx"
+    ],
+    "/compare/semrush": [
+      "app/compare/semrush",
+      "components/pages/compare/data/semrush.ts",
+      "components/pages/compare/data/shared.ts",
+      "components/pages/compare/types.ts",
+      "components/pages/compare/ComparePage.tsx",
+      "components/pages/compare/CompareHero.tsx",
+      "components/pages/compare/CompareFaq.tsx",
+      "components/pages/compare/CompareProof.tsx",
+      "components/pages/compare/CompareSections.tsx",
+      "components/pages/compare/CompareSources.tsx",
+      "components/pages/compare/VsMatrix.tsx",
+      "components/pages/compare/VsVerdict.tsx"
+    ],
+    "/compare/profound": [
+      "app/compare/profound",
+      "components/pages/compare/data/profound.ts",
+      "components/pages/compare/data/shared.ts",
+      "components/pages/compare/types.ts",
+      "components/pages/compare/ComparePage.tsx",
+      "components/pages/compare/CompareHero.tsx",
+      "components/pages/compare/CompareFaq.tsx",
+      "components/pages/compare/CompareProof.tsx",
+      "components/pages/compare/CompareSections.tsx",
+      "components/pages/compare/CompareSources.tsx",
+      "components/pages/compare/VsMatrix.tsx",
+      "components/pages/compare/VsVerdict.tsx"
+    ],
+    "/partnership/agencies": [
+      "app/partnership/agencies",
+      "components/pages/partnership/agencies"
+    ],
+    "/partnership/creators": [
+      "app/partnership/creators",
+      "components/pages/partnership/creators"
+    ],
+    "/partnership/media": [
+      "app/partnership/media",
+      "components/pages/partnership/media"
+    ],
+    "/privacy": ["app/privacy/page.tsx", "components/pages/LegalProse.tsx"],
+    "/terms": ["app/terms/page.tsx", "components/pages/LegalProse.tsx"],
+    "/cookies": ["app/cookies/page.tsx", "components/pages/LegalProse.tsx"],
+    "/imprint": ["app/imprint/page.tsx", "components/pages/LegalProse.tsx"]
+  },
+  "careerRole": ["app/careers/[slug]", "components/pages/careers"],
+  "caseStudy": [
+    "app/case-studies/[slug]",
+    "components/pages/case-studies/CaseStudyView.tsx",
+    "components/pages/case-studies/types.ts",
+    "components/pages/case-studies/data/index.ts"
+  ]
+}

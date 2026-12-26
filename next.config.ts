@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   serverExternalPackages: ["@react-pdf/renderer"],
+  outputFileTracingIncludes: {
+    "/sitemap.xml": ["./lib/sitemap-git-dates.json"],
+  },
   images: {
     remotePatterns: [
       {
