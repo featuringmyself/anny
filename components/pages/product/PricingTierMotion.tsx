@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import posthog from "posthog-js";
 
 import { Button } from "@/components/ui/button";
+import { recordCtaClick } from "@/lib/attribution";
 import { PRODUCT_REGISTER_URL } from "@/lib/site";
 
 export default function PricingTierMotion({
@@ -40,13 +41,14 @@ export default function PricingTierMotion({
         render={
           <Link
             href={destination}
-            onClick={() =>
+            onClick={() => {
               posthog.capture("pricing_tier_cta_clicked", {
                 tier,
                 cta,
                 featured: Boolean(featured),
-              })
-            }
+              });
+              recordCtaClick("pricing-tier", tier);
+            }}
           />
         }
       >

@@ -1,6 +1,11 @@
 import posthog from "posthog-js";
 
+import { ATTRIBUTION_PROP_KEYS, syncAttribution } from "@/lib/attribution";
+
 const token = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
+
+// Runs on every host (incl. dev) so first/last touch stay accurate.
+const attribution = syncAttribution();
 
 // Only initialize in production builds, never on localhost / `next dev`.
 if (process.env.NODE_ENV === "production" && token) {
@@ -31,6 +36,10 @@ if (process.env.NODE_ENV === "production" && token) {
       if (host === "localhost" || host === "127.0.0.1") {
         ph.opt_out_capturing();
       }
+      for (const key of ATTRIBUTION_PROP_KEYS) {
+        if (!(key in attribution)) ph.unregister(key);
+      }
+      ph.register(attribution);
     },
   });
 } else if (process.env.NODE_ENV === "development" && !token) {

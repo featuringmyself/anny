@@ -19,7 +19,7 @@ PostHog analytics is initialized for the Next.js App Router app across browser a
 | `contact_submission_failed` | Primary sales-lead submission fails after validation succeeds. | `app/actions/contact.ts` |
 | `contact_api_submitted` | Validated sales lead is persisted through the programmatic contact API. | `app/api/v1/contact/route.tsx` |
 | `pricing_tier_cta_clicked` | Visitor selects a pricing-tier call to action. | `components/pages/product/PricingTierMotion.tsx` |
-| `register_cta_clicked` | Visitor clicks Register / Get started (Navbar, home hero/CTA, home plans). | `components/register-cta-link.tsx` (+ Navbar/Home) |
+| `register_cta_clicked` | Visitor clicks Register / Get started (Navbar, home, compare, AI Mode, blog post footer, agency OS features). | `components/register-cta-link.tsx` |
 | `register_submitted` / `register_submission_failed` | `/register` signup persisted or failed. | `app/actions/register.ts` |
 | `faq_item_expanded` | Visitor expands an FAQ answer while evaluating the product. | `components/faq.tsx` |
 | `press_email_clicked` | Media visitor starts an email quote request. | `components/pages/partnership/media/QuoteRequest.tsx` |
@@ -31,10 +31,19 @@ Removed / not instrumented: `agency_partner_email_clicked` (dead event from an e
 
 ## Identification and attribution
 
-- Contact / register server actions merge the browser anonymous id via `$anon_distinct_id` when `ph_distinct_id` is present (`PostHogDistinctIdField` polls until ready).
-- Audit checkout passes `ph_distinct_id` through Dodo session metadata so `payment.succeeded` identify can merge the browser journey.
-- Tool API routes capture even when `X-POSTHOG-DISTINCT-ID` is missing (generated UUID + `personlessProperties`).
-- **Deferred:** do not unify `lead.id` / `signup.id` / `paymentId` distinct IDs across funnels in this pass.
+UTM and naming rules, plus the funnels to build, are in `docs/utm-conventions.md`.
+
+- **Attribution:** `lib/attribution.ts` records first and last non-direct touch (UTMs, click IDs, referrer, landing page, channel) in the `dx_attr` cookie on `.dodoxhq.com`. It is shared with `app.dodoxhq.com`.
+  - `instrumentation-client.ts` registers these as `first_*` / `last_*` super properties.
+  - Server conversions add them via `lib/attribution-server.ts`, with `$set_once` for first touch and `$set` for last touch.
+- **Register CTAs:** `RegisterCtaLink` and `PricingTierMotion` store the clicked CTA in `dx_attr.cta`. The product app reports it on `user_signed_up` as `signup_cta`.
+- **Lead, report-unlock and paid-audit conversions** go through `captureMarketingConversion` (`lib/posthog-identity.ts`).
+  - With a browser anonymous ID (`ph_distinct_id`), they capture on that ID with `$set` person properties and do **not** call `identify`. The product app's signup identify can then merge the journey; PostHog won't merge an already-identified person.
+  - Without an anonymous ID, they fall back to identifying the record ID (lead, signup or payment).
+- **Audit checkout:** `ph_distinct_id` and compact `attr_*` attribution keys travel through Dodo session metadata, so `audit_checkout_paid` is attributed in the webhook.
+- **Tool API routes** capture even when `X-POSTHOG-DISTINCT-ID` is missing, using a generated UUID with `personlessProperties`. The AI-readiness report actions no longer fall back to a shared `"anonymous"` distinct ID.
+- `ai_readiness_full_report_started` is captured client-side only. The server duplicate was removed.
+- `/register` is redirected to the product app and is no longer in the sitemap.
 
 ## Error tracking
 

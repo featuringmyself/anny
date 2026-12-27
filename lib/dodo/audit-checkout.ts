@@ -17,6 +17,8 @@ export type CreateAuditCheckoutInput = {
   source: string;
   /** Browser PostHog distinct id for webhook anon merge */
   phDistinctId?: string;
+  /** Compact `attr_*` first/last-touch fields from `attributionMetadata` */
+  attribution?: Record<string, string>;
 };
 
 export type AuditCheckoutSession = Awaited<
@@ -53,6 +55,7 @@ export async function createAuditCheckoutSession(
       ...(input.phDistinctId
         ? { ph_distinct_id: input.phDistinctId }
         : {}),
+      ...input.attribution,
     },
     custom_fields: [
       {

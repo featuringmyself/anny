@@ -1,10 +1,11 @@
-import { Document, Page, Text, View } from "@react-pdf/renderer";
+import { Document, Link, Page, Text, View } from "@react-pdf/renderer";
 
 import type {
   ReadinessReport,
   ReadinessStatus,
 } from "@/components/pages/audits/types";
 import { readinessStatusLabel } from "@/components/pages/audits/readiness-status";
+import { withUtmIfOwnSite } from "@/lib/utm";
 
 import { PdfFooter, PdfHeader } from "./PdfChrome";
 import {
@@ -642,18 +643,32 @@ function SprintPage({ report }: { report: ReadinessReport }) {
           {report.ctaBody ??
             "Book a call to include on-site readiness fixes in the same AI Visibility Sprint as citation work."}
         </Text>
-        <Text
+        <Link
+          src={withUtmIfOwnSite(
+            report.ctaUrl
+              ? report.ctaUrl.startsWith("/")
+                ? `https://dodoxhq.com${report.ctaUrl}`
+                : report.ctaUrl
+              : "https://dodoxhq.com/contact",
+            {
+              source: "readiness_report",
+              medium: "pdf",
+              campaign: report.slug,
+              content: "cta_page",
+            },
+          )}
           style={{
             marginTop: 14,
             fontSize: 10,
             fontWeight: 500,
             color: BRAND,
+            textDecoration: "none",
           }}
         >
           {report.ctaUrl
             ? report.ctaUrl.replace(/^https?:\/\//, "")
             : "dodoxhq.com · talk to sales"}
-        </Text>
+        </Link>
       </View>
 
       <PdfFooter privateReport={report.private} />

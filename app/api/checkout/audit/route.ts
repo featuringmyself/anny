@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
+import { attributionMetadata } from "@/lib/attribution";
+import { readAttribution } from "@/lib/attribution-server";
 import { createAuditCheckoutSession } from "@/lib/dodo/audit-checkout";
 import {
   allowAuditCheckoutRequest,
@@ -106,6 +108,7 @@ export async function POST(request: Request) {
       market: parsed.data.market,
       source: parsed.data.source,
       phDistinctId,
+      attribution: attributionMetadata(await readAttribution()),
     });
 
     if (!session.checkout_url) {

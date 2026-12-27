@@ -4,6 +4,7 @@ import Link from "next/link";
 import posthog from "posthog-js";
 import type { ComponentProps } from "react";
 
+import { recordCtaClick } from "@/lib/attribution";
 import { PRODUCT_REGISTER_URL } from "@/lib/site";
 
 type RegisterCtaLinkProps = Omit<ComponentProps<typeof Link>, "href"> & {
@@ -40,6 +41,7 @@ export function RegisterCtaLink({
           source,
           ...(plan ? { plan } : {}),
         });
+        recordCtaClick(source, plan);
         onClick?.(event);
       }}
     />
