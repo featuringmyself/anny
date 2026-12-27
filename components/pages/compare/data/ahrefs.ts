@@ -16,7 +16,7 @@ export const ahrefsCompare: CompareContent = {
   products: [
     {
       name: "Dodox",
-      body: "Dodox is an AI search visibility product for marketing teams. It tracks whether answer engines name a brand, which sources those answers cite, and how that compares with competitors on the same prompts. AI Monitoring is $80/mo after a $25 first month. The SEO & GEO Agent is $300/mo and includes Monitoring. Dodox is not a classic SEO crawler.",
+      body: "Dodox is an AI search visibility product for marketing teams. It tracks whether answer engines name a brand, which sources those answers cite, and how that compares with competitors on the same prompts. AI Monitoring is free for the first month, then $50/mo. No credit card required. The SEO & GEO Agent is $300/mo and includes Monitoring. Dodox is not a classic SEO crawler.",
     },
     {
       name: "Ahrefs Brand Radar",
@@ -141,7 +141,7 @@ export const ahrefsCompare: CompareContent = {
   pricing: [
     {
       label: "Entry AI tracking",
-      dodox: "AI Monitoring, $80/mo after a $25 first month.",
+      dodox: "AI Monitoring, first month free, then $50/mo. No credit card required.",
       competitor: "Custom prompts, $50/mo for 2,500 checks. One check is one prompt, one platform, one location.",
     },
     {

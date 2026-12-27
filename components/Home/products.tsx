@@ -32,7 +32,8 @@ export default function Products() {
         Two plans. Clear jobs.
       </h2>
       <p className="mx-auto mt-4 max-w-lg px-6 text-center text-base font-medium leading-relaxed text-neutral-200/90 sm:text-lg">
-        Monitoring alone, or the SEO &amp; GEO Agent with Monitoring included.
+        Monitoring alone is free for the first month, then $50/mo. No credit
+        card required. Or take the SEO &amp; GEO Agent with Monitoring included.
       </p>
 
       <div className="mx-auto grid max-w-5xl gap-4 px-6 pt-10 pb-16 sm:gap-5 sm:pb-20 md:grid-cols-2 lg:pt-12 lg:pb-24">
@@ -91,7 +92,7 @@ export default function Products() {
                 </p>
                 <p className="mt-1 text-sm font-medium text-zinc-500">
                   Then {plan.price}
-                  {plan.period}
+                  {plan.period} · no credit card required
                 </p>
               </>
             ) : (

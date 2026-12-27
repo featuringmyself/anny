@@ -261,7 +261,7 @@ export default function RegisterForm({ plan }: { plan?: string }) {
             {pending ? "Creating account…" : "Create account"}
           </Button>
           <p className="mt-2.5 text-center text-[12px] text-zinc-400">
-            No credit card required
+            AI Monitoring first month free. No credit card required.
           </p>
         </div>
 

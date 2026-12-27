@@ -8,7 +8,7 @@ import { absoluteUrl, pageMetadata, webpageJsonLd } from "@/lib/seo";
 
 const title = "Pricing · Dodox";
 const description =
-  "AI agents from $25 first month: AI Monitoring at $80/mo ($25 first month), SEO & GEO Agent + Monitoring at $300 (includes Monitoring). Managed services start at $250/mo.";
+  "AI Monitoring first month free, then $50/mo. No credit card required. SEO & GEO Agent + Monitoring at $300 (includes Monitoring). Managed services start at $250/mo.";
 
 export const metadata = pageMetadata({
   path: "/pricing",

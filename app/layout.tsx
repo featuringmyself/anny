@@ -4,6 +4,7 @@ import { draftMode } from "next/headers";
 import { VisualEditing } from "next-sanity/visual-editing";
 import "./globals.css";
 import Navbar from "../components/Navbar";
+import OfferBar from "@/components/OfferBar";
 import Footer from "@/components/Footer";
 import { MarketingChrome } from "@/components/MarketingChrome";
 import JsonLd from "@/components/JsonLd";
@@ -133,6 +134,7 @@ export default async function RootLayout({
         <JsonLd data={softwareJsonLd} />
         <MarketingChrome>
           <header>
+            <OfferBar />
             <Navbar />
           </header>
         </MarketingChrome>

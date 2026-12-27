@@ -21,6 +21,9 @@ export default function HomeCta() {
         Start with Monitoring or the Agent — or let our team run citation
         work across your site, Reddit, LinkedIn, and beyond.
       </p>
+      <p className="mt-3 max-w-md text-sm font-medium text-neutral-200/80">
+        AI Monitoring is free for the first month. No credit card required.
+      </p>
 
       <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
         <Button

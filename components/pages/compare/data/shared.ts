@@ -9,5 +9,5 @@ export const dodoxGlance = {
   limitations:
     "Not a backlink index, keyword database, or technical SEO crawler. Prompt and engine caps are not published on the pricing page. No public SOC 2 or SSO claim on the marketing site.",
   price:
-    "AI Monitoring $80/mo after a $25 first month. SEO & GEO Agent $300/mo, including Monitoring.",
+    "AI Monitoring first month free, then $50/mo. No credit card required. SEO & GEO Agent $300/mo, including Monitoring.",
 } as const;

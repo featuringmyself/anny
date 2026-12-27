@@ -43,9 +43,9 @@ export default function PricingTiers() {
         </h2>
 
         <p className="mt-7 max-w-xl text-base font-medium leading-snug text-neutral-200/90 sm:text-lg">
-          SEO &amp; GEO Agent + Monitoring at $300/mo. Monitoring alone at
-          $80/mo — $25 first month. The Agent plan includes everything in
-          Monitoring.
+          SEO &amp; GEO Agent + Monitoring at $300/mo. Monitoring alone is free
+          for the first month, then $50/mo. No credit card required. The Agent
+          plan includes everything in Monitoring.
         </p>
       </div>
 
@@ -115,7 +115,7 @@ function AgentCard({ plan }: { plan: PricingPlan }) {
           </div>
           <p className="mt-1 text-sm font-medium text-zinc-500">
             Then {plan.price}
-            {plan.period} · cancel anytime
+            {plan.period} · no credit card required
           </p>
         </>
       ) : (

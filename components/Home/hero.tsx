@@ -80,6 +80,13 @@ export default function Hero() {
           </Button>
         </div>
 
+        <p
+          className="mt-4 text-sm font-medium"
+          style={{ color: brand.body }}
+        >
+          AI Monitoring is free for the first month. No credit card required.
+        </p>
+
         <ul
           className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3"
           aria-label="Works across AI platforms"

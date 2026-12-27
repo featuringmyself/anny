@@ -17,7 +17,12 @@ export const faqs: FaqItem[] = [
   {
     question: "Does the Agent include Monitoring?",
     answer:
-      "Yes. The SEO & GEO Agent plan at $300/mo includes everything in AI Monitoring, plus the agent that ships SEO and GEO work. AI Monitoring alone is $80/mo ($25 for the first month) if you only need tracking and alerts.",
+      "Yes. The SEO & GEO Agent plan at $300/mo includes everything in AI Monitoring, plus the agent that ships SEO and GEO work. AI Monitoring alone is free for the first month, then $50/mo, if you only need tracking and alerts. No credit card is required to start.",
+  },
+  {
+    question: "Is the first month of AI Monitoring free?",
+    answer:
+      "Yes. AI Monitoring is free for the first month, and no credit card is required to start. After that, Monitoring is $50/mo. The SEO & GEO Agent stays $300/mo and includes Monitoring.",
   },
   {
     question: "Do I need to install anything or change my website?",
