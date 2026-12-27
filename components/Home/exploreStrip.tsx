@@ -33,6 +33,12 @@ const links = [
     group: "Tools",
   },
   {
+    href: "/tools/llms-txt-generator",
+    name: "llms.txt generator",
+    framing: "Free. Build llms.txt from your sitemap.",
+    group: "Tools",
+  },
+  {
     href: "/compare/ahrefs",
     name: "Dodox vs Ahrefs",
     framing: "Brand Radar already tracks AI mentions. Compare the jobs.",

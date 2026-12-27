@@ -32,6 +32,7 @@ const routes: {
   { path: "/tools", changeFrequency: "monthly", priority: 0.7 },
   { path: "/tools/domain-rating-checker", changeFrequency: "monthly", priority: 0.7 },
   { path: "/tools/ai-crawlability-checker", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/tools/llms-txt-generator", changeFrequency: "monthly", priority: 0.7 },
   { path: "/tools/ai-readiness-checker", changeFrequency: "monthly", priority: 0.7 },
   { path: "/features/agencies", changeFrequency: "monthly", priority: 0.8 },
   { path: "/agencies/offerings", changeFrequency: "monthly", priority: 0.8 },

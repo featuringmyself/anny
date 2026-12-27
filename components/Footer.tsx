@@ -50,6 +50,7 @@ const columns = [
       { label: "All free tools", href: "/tools" },
       { label: "Domain Rating checker", href: "/tools/domain-rating-checker" },
       { label: "AI crawlability checker", href: "/tools/ai-crawlability-checker" },
+      { label: "llms.txt generator", href: "/tools/llms-txt-generator" },
       { label: "AI readiness checker", href: "/tools/ai-readiness-checker" },
     ],
   },

@@ -65,6 +65,10 @@
       "app/tools/ai-crawlability-checker",
       "components/pages/tools/ai-crawlability"
     ],
+    "/tools/llms-txt-generator": [
+      "app/tools/llms-txt-generator",
+      "components/pages/tools/llms-txt"
+    ],
     "/tools/ai-readiness-checker": [
       "app/tools/ai-readiness-checker/page.tsx",
       "app/tools/ai-readiness-checker/opengraph-image.tsx",

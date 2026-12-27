@@ -5,11 +5,17 @@ import { after } from "next/server";
 
 import { bandForScore } from "@/components/pages/tools/ai-crawlability/bands";
 import { AI_CRAWL_BOTS } from "@/components/pages/tools/ai-crawlability/bots";
+import { LLMS_TXT_PATH } from "@/components/pages/tools/llms-txt/seo";
 import {
   recordAiCrawlabilityLookup,
   type AiCrawlabilityLookupWrite,
 } from "@/lib/ai-crawlability-lookups";
 import { domainInputSchema, parseDomainParam } from "@/lib/domain-input";
+import {
+  isBlockedHost,
+  isRealDocument,
+  probe as probeUrl,
+} from "@/lib/safe-fetch";
 
 export { parseDomainParam, AI_CRAWL_BOTS };
 
@@ -33,6 +39,7 @@ export type CrawlAction = {
   why: string;
   impact: "High" | "Medium";
   snippet?: { filename: string; code: string };
+  link?: { href: string; label: string };
 };
 
 export type AiCrawlabilityReport = {
@@ -54,158 +61,20 @@ export type AiCrawlabilityReport = {
 const USER_AGENT =
   "DodoxAICrawlabilityChecker/1.0 (+https://www.dodoxhq.com/tools/ai-crawlability-checker)";
 
-const FETCH_MS = 8_000;
 const MAX_HTML_BYTES = 120_000;
 const MAX_TEXT_BYTES = 80_000;
-const MAX_REDIRECTS = 4;
 
-type Probe = {
-  url: string;
-  ok: boolean;
-  status: number;
-  contentType: string;
-  body: string;
-  html: boolean;
-};
+function probe(url: string, maxBytes: number) {
+  return probeUrl(url, maxBytes, {
+    userAgent: USER_AGENT,
+    tag: "ai-crawlability",
+  });
+}
 
 type RobotsGroup = {
   agents: string[];
   rules: { allow: boolean; path: string }[];
 };
-
-function isBlockedHost(hostname: string) {
-  const host = hostname.toLowerCase();
-  if (
-    host === "localhost" ||
-    host.endsWith(".localhost") ||
-    host.endsWith(".local") ||
-    host.endsWith(".internal")
-  ) {
-    return true;
-  }
-  return /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host);
-}
-
-function looksLikeHtml(contentType: string, body: string) {
-  const ct = contentType.toLowerCase();
-  if (ct.includes("text/html") || ct.includes("application/xhtml")) return true;
-  const head = body.slice(0, 240).trim().toLowerCase();
-  return head.startsWith("<!doctype") || head.startsWith("<html");
-}
-
-async function readLimited(response: Response, maxBytes: number) {
-  const reader = response.body?.getReader();
-  if (!reader) {
-    const text = await response.text();
-    return text.slice(0, maxBytes);
-  }
-
-  const chunks: Uint8Array[] = [];
-  let received = 0;
-
-  while (received < maxBytes) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    if (!value) continue;
-    chunks.push(value);
-    received += value.byteLength;
-  }
-
-  try {
-    await reader.cancel();
-  } catch {
-    // ignore
-  }
-
-  const merged = new Uint8Array(Math.min(received, maxBytes));
-  let offset = 0;
-  for (const chunk of chunks) {
-    const slice = chunk.subarray(0, merged.length - offset);
-    merged.set(slice, offset);
-    offset += slice.length;
-    if (offset >= merged.length) break;
-  }
-
-  return new TextDecoder("utf-8", { fatal: false }).decode(merged);
-}
-
-async function probe(url: string, maxBytes: number): Promise<Probe> {
-  const empty: Probe = {
-    url,
-    ok: false,
-    status: 0,
-    contentType: "",
-    body: "",
-    html: false,
-  };
-
-  try {
-    let current = url;
-
-    for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-      const response = await fetch(current, {
-        method: "GET",
-        redirect: "manual",
-        headers: {
-          Accept: "text/html, text/plain, text/markdown, application/xml, */*",
-          "User-Agent": USER_AGENT,
-        },
-        cache: "force-cache",
-        signal: AbortSignal.timeout(FETCH_MS),
-        next: {
-          revalidate: 3600,
-          tags: ["ai-crawlability"],
-        },
-      });
-
-      if ([301, 302, 303, 307, 308].includes(response.status)) {
-        const location = response.headers.get("location");
-        if (!location || hop === MAX_REDIRECTS) {
-          return { ...empty, url: current, status: response.status };
-        }
-
-        const nextUrl = new URL(location, current);
-        if (nextUrl.protocol !== "https:" && nextUrl.protocol !== "http:") {
-          return { ...empty, url: current, status: response.status };
-        }
-        if (isBlockedHost(nextUrl.hostname)) {
-          return { ...empty, url: current, status: response.status };
-        }
-        current = nextUrl.toString();
-        continue;
-      }
-
-      const contentType = response.headers.get("content-type") ?? "";
-      const body = await readLimited(response, maxBytes);
-      const html = looksLikeHtml(contentType, body);
-      const ok = response.ok && body.trim().length > 0;
-
-      return {
-        url: current,
-        ok,
-        status: response.status,
-        contentType,
-        body,
-        html,
-      };
-    }
-  } catch {
-    return empty;
-  }
-
-  return empty;
-}
-
-function isRealDocument(probeResult: Probe, kind: "text" | "xml") {
-  if (!probeResult.ok || probeResult.html) return false;
-  if (kind === "xml") {
-    return (
-      /<urlset|<sitemapindex/i.test(probeResult.body) ||
-      probeResult.contentType.toLowerCase().includes("xml")
-    );
-  }
-  return probeResult.body.trim().length >= 20;
-}
 
 function parseRobots(text: string): RobotsGroup[] {
   const groups: RobotsGroup[] = [];
@@ -375,6 +244,10 @@ function buildActions({
       snippet: {
         filename: "llms.txt",
         code: `# ${domain}\n\n> Add a one-sentence description of what the company does.\n\n## Site\n\n- [Home](${origin}/): Overview\n`,
+      },
+      link: {
+        href: `${LLMS_TXT_PATH}?domain=${encodeURIComponent(domain)}`,
+        label: "Generate a full llms.txt with the free generator",
       },
     });
   }

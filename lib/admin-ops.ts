@@ -6,6 +6,7 @@ import type { AiCrawlabilityLookupDocument } from "@/lib/ai-crawlability-lookups
 import type { AiReadinessLookupDocument } from "@/lib/ai-readiness-lookups";
 import { auditOrdersCollection, type AuditOrderStatus } from "@/lib/audit-orders";
 import type { DomainRatingLookupDocument } from "@/lib/domain-rating-lookups";
+import type { LlmsTxtLookupDocument } from "@/lib/llms-txt-lookups";
 import { getDb } from "@/lib/mongodb";
 import { salesLeadsCollection, type SalesLeadDocument } from "@/lib/sales-leads";
 import { signupsCollection, type SignupDocument } from "@/lib/signups";
@@ -37,6 +38,7 @@ export async function marketingOverview() {
     readinessLookups,
     crawlLookups,
     ratingLookups,
+    llmsLookups,
     reports,
   ] = await Promise.all([
     db.collection("signups").countDocuments({ status: "new" }),
@@ -47,6 +49,7 @@ export async function marketingOverview() {
     db.collection("ai_readiness_lookups").countDocuments(),
     db.collection("ai_crawlability_lookups").countDocuments(),
     db.collection("domain_rating_lookups").countDocuments(),
+    db.collection("llms_txt_lookups").countDocuments(),
     db.collection("ai_readiness_reports").countDocuments(),
   ]);
   return {
@@ -56,6 +59,7 @@ export async function marketingOverview() {
     readiness_lookups: readinessLookups,
     crawlability_lookups: crawlLookups,
     domain_rating_lookups: ratingLookups,
+    llms_txt_lookups: llmsLookups,
     readiness_reports: reports,
   };
 }
@@ -176,7 +180,7 @@ export async function updateAuditOrderStatus(id: string, status: unknown) {
 
 export async function listToolActivity() {
   const db = await getDb();
-  const [readiness, crawl, rating, reports] = await Promise.all([
+  const [readiness, crawl, rating, llms, reports] = await Promise.all([
     db
       .collection<AiReadinessLookupDocument>("ai_readiness_lookups")
       .find({})
@@ -191,6 +195,12 @@ export async function listToolActivity() {
       .toArray(),
     db
       .collection<DomainRatingLookupDocument>("domain_rating_lookups")
+      .find({})
+      .sort({ lastSeenAt: -1 })
+      .limit(LIST_LIMIT)
+      .toArray(),
+    db
+      .collection<LlmsTxtLookupDocument>("llms_txt_lookups")
       .find({})
       .sort({ lastSeenAt: -1 })
       .limit(LIST_LIMIT)
@@ -239,6 +249,16 @@ export async function listToolActivity() {
         domain: row.domain,
         lastStatus: row.lastStatus,
         lastDomainRating: row.lastDomainRating ?? null,
+        lookupCount: row.lookupCount,
+        lastSeenAt: row.lastSeenAt,
+      }),
+    ),
+    llms_txt_lookups: llms.map((row) =>
+      serializeDates({
+        id: row._id.toHexString(),
+        domain: row.domain,
+        lastStatus: row.lastStatus,
+        lastPagesIncluded: row.lastPagesIncluded ?? null,
         lookupCount: row.lookupCount,
         lastSeenAt: row.lastSeenAt,
       }),
