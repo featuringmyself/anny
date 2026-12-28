@@ -60,8 +60,8 @@ export const agentPlans: PricingPlan[] = [
   {
     id: "ai-monitoring",
     name: "AI Monitoring",
-    price: "$10",
-    priceAmount: 10,
+    price: "$19",
+    priceAmount: 19,
     period: "/mo",
     introPrice: "Free",
     introPriceAmount: 0,
