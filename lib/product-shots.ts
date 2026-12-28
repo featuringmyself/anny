@@ -8,6 +8,16 @@ export const productShots = {
     caption:
       "Visibility over time, with ChatGPT, Claude, Gemini, Grok, Perplexity, and peer engines marked on the trend.",
   },
+  platformComparison: {
+    alt: "AI Platform Comparison card for the last 6 months: ChatGPT 3.77, Google AI Overviews 3.56, and Perplexity 3.35, with bars for each engine across five prompts",
+    caption:
+      "Last 6 months: ChatGPT scores 3.77, Google AI Overviews 3.56, and Perplexity 3.35 across five tracked prompts.",
+  },
+  engineAnswers: {
+    alt: "The prompt “Best Generative Engine Optimization Course” answered in full by Claude, ChatGPT, DeepSeek, Copilot, and Grok, one tablet screen after another",
+    caption:
+      "One prompt, “Best Generative Engine Optimization Course,” answered in full by Claude, ChatGPT, DeepSeek, Copilot, and Grok.",
+  },
   aiSources: {
     alt: "Citation source cards: runnersworld.com is marked Mentions You; simpleanalytics.com and remote3.co are marked Not Mentioned",
     caption:

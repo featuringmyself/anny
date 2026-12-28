@@ -2,11 +2,12 @@ import Image from "next/image";
 
 import { brand } from "@/components/Home/brand";
 import { cn } from "@/lib/utils";
+import LazyVideo from "@/components/lazy-video";
 import ProductShotFigure from "@/components/product-shot-figure";
 import { productShots } from "@/lib/product-shots";
-import allAiGraph from "@/public/metrics/allAIGraph.webp";
 import aiSources from "@/public/metrics/aiSources.webp";
-import brandMonitor from "@/public/metrics/brandMonitor.webp";
+import brandVisibilityPoster from "@/public/services/videos/posters/brand-visibility.webp";
+import comparisonPoster from "@/public/services/videos/posters/comparison.webp";
 
 /**
  * One job: show what the product does.
@@ -17,8 +18,9 @@ const features = [
   {
     title: "See your AI visibility",
     body: "One view of how often ChatGPT, Claude, Gemini, and Perplexity mention you. Tracked daily so shifts are obvious.",
-    image: allAiGraph,
-    shot: productShots.allAIGraph,
+    video: "/services/videos/comparison.webm",
+    poster: comparisonPoster,
+    shot: productShots.platformComparison,
     mediaFirst: false,
   },
   {
@@ -31,8 +33,9 @@ const features = [
   {
     title: "Read every word AI says",
     body: "Full responses, sentiment, and mention history. Know the narrative before it hardens.",
-    image: brandMonitor,
-    shot: productShots.brandMonitor,
+    video: "/services/videos/brand-visibility.webm",
+    poster: brandVisibilityPoster,
+    shot: productShots.engineAnswers,
     mediaFirst: false,
   },
 ] as const;
@@ -72,13 +75,22 @@ export default function Metric() {
               mediaClassName="aspect-16/10"
               style={{ backgroundColor: brand.cream }}
             >
-              <Image
-                src={feature.image}
-                alt={feature.shot.alt}
-                fill
-                className="object-cover object-top"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
+              {"video" in feature ? (
+                <LazyVideo
+                  src={feature.video}
+                  poster={feature.poster}
+                  alt={feature.shot.alt}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+              ) : (
+                <Image
+                  src={feature.image}
+                  alt={feature.shot.alt}
+                  fill
+                  className="object-cover object-top"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+              )}
             </ProductShotFigure>
             <header
               className={
