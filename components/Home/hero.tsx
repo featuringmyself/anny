@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { brand } from "@/components/Home/brand";
+import CustomerLogos from "@/components/Home/customerLogos";
 import Demo from "@/components/Home/demo";
 import DemoReveal from "@/components/Home/demoReveal";
 import HomeHeroHeadline from "@/components/Home/home-hero-headline";
@@ -121,6 +122,8 @@ export default function Hero() {
           aria-hidden
         />
       </DemoReveal>
+
+      <CustomerLogos />
     </header>
   );
 }
