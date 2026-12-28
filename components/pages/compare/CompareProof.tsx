@@ -31,7 +31,7 @@ const screens = [
     src: actions,
     alt: "Recommended action card with an impact score and Todo, Skip, and Done controls",
     title: "A next step after the report",
-    body: "AI Monitoring is free for the first month, then $10/mo. No credit card required. The SEO & GEO Agent at $150/mo includes Monitoring and ships the work. Teams that want a person on it can buy the $100 audit or managed services from $250/mo.",
+    body: "AI Monitoring is free for the first month, then $19/mo. No credit card required. The SEO & GEO Agent at $150/mo includes Monitoring and ships the work. Teams that want a person on it can buy the $100 audit or managed services from $250/mo.",
   },
 ] as const;
 
@@ -39,7 +39,7 @@ const offers = [
   {
     href: "/pricing",
     name: "AI Monitoring",
-    detail: "First month free, then $10/mo. Mentions, citations, sentiment, and alerts.",
+    detail: "First month free, then $19/mo. Mentions, citations, sentiment, and alerts.",
   },
   {
     href: "/pricing",

@@ -32,7 +32,7 @@ export default function Products() {
         Two plans. Clear jobs.
       </h2>
       <p className="mx-auto mt-4 max-w-lg px-6 text-center text-base font-medium leading-relaxed text-neutral-200/90 sm:text-lg">
-        Monitoring alone is free for the first month, then $10/mo. No credit
+        Monitoring alone is free for the first month, then $19/mo. No credit
         card required. Or take the SEO &amp; GEO Agent with Monitoring included.
       </p>
 
