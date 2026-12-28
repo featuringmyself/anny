@@ -3,22 +3,31 @@ import Image, { type StaticImageData } from "next/image";
 import { brand } from "@/components/Home/brand";
 import { cn } from "@/lib/utils";
 
+import arrowsLogo from "@/public/customers/customer-arrows.png";
+import asteriskLogo from "@/public/customers/customer-asterisk.png";
+import gullakLogo from "@/public/customers/gullak.png";
 import healthifyLogo from "@/public/customers/healthify.png";
 import lifeproLogo from "@/public/customers/lifepro.png";
 import omniLogo from "@/public/customers/omni.png";
+import uphireLogo from "@/public/customers/uphire.png";
 import winnDixieLogo from "@/public/customers/winn-dixie.png";
 import zipfreshLogo from "@/public/customers/zipfresh.png";
 import zippservLogo from "@/public/customers/zippserv.png";
 
+/** An empty `name` renders the mark as decorative (alt=""). */
 type Logo = { name: string; src: StaticImageData; className: string };
 
 /** Heights are tuned per mark so wordmarks and icons carry similar visual weight. */
 const LOGOS: Logo[] = [
   { name: "Winn-Dixie", src: winnDixieLogo, className: "h-5 sm:h-6" },
   { name: "Healthify", src: healthifyLogo, className: "h-6 sm:h-7" },
+  { name: "", src: arrowsLogo, className: "h-7 sm:h-8" },
   { name: "Zippserv", src: zippservLogo, className: "h-6 sm:h-7" },
+  { name: "UpHire", src: uphireLogo, className: "h-6 sm:h-7" },
   { name: "Lifepro", src: lifeproLogo, className: "h-6 sm:h-7" },
+  { name: "", src: asteriskLogo, className: "h-7 sm:h-8" },
   { name: "Omni", src: omniLogo, className: "h-5 sm:h-6" },
+  { name: "Gullak", src: gullakLogo, className: "h-6 sm:h-7" },
   { name: "Zipfresh", src: zipfreshLogo, className: "h-8 sm:h-9" },
 ];
 
@@ -45,7 +54,7 @@ function LogoGroup({ hidden }: { hidden?: boolean }) {
       aria-hidden={hidden || undefined}
     >
       {items.map((logo, i) => (
-        <li key={`${logo.name}-${i}`} className="flex items-center">
+        <li key={`${logo.src.src}-${i}`} className="flex items-center">
           <LogoMark logo={logo} decorative={hidden || i >= LOGOS.length} />
         </li>
       ))}
@@ -78,7 +87,7 @@ export default function CustomerLogos() {
 
       <ul className="mx-auto mt-7 hidden max-w-4xl flex-wrap items-center justify-center gap-x-12 gap-y-6 motion-reduce:flex">
         {LOGOS.map((logo) => (
-          <li key={logo.name} className="flex items-center">
+          <li key={logo.src.src} className="flex items-center">
             <LogoMark logo={logo} />
           </li>
         ))}
