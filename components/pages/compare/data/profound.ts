@@ -11,12 +11,12 @@ export const profoundCompare: CompareContent = {
     "Dodox vs Profound, checked 20 December 2026. Profound is enterprise-only with up to 11 engines. Dodox publishes monthly prices, an audit, and agency Snapshots.",
   headline: "Both track AI answers. The purchase is an enterprise contract, or a published price.",
   shortAnswer:
-    "Profound now sells custom Enterprise plans, with up to 11 answer engines, SSO, SOC 2, an API, and Agents. Dodox publishes Monitoring at $50/mo after a free first month and the Agent at $300/mo, plus a $100 audit and $10 agency Snapshots. Choose Profound for enterprise controls and engine breadth. Choose Dodox for a self-serve start and a published monthly price.",
+    "Profound now sells custom Enterprise plans, with up to 11 answer engines, SSO, SOC 2, an API, and Agents. Dodox publishes Monitoring at $10/mo after a free first month and the Agent at $150/mo, plus a $100 audit and $10 agency Snapshots. Choose Profound for enterprise controls and engine breadth. Choose Dodox for a self-serve start and a published monthly price.",
   method: compareMethod,
   products: [
     {
       name: "Dodox",
-      body: "Dodox is AI search visibility for marketing teams and agencies. It tracks mentions, citations, and competitor gaps, then points to the next step. Public prices are Monitoring free for the first month, then $50/mo, and the SEO & GEO Agent at $300/mo. No credit card is required to start Monitoring. The audit is $100 or ₹5,000. Snapshots are $10 or ₹500.",
+      body: "Dodox is AI search visibility for marketing teams and agencies. It tracks mentions, citations, and competitor gaps, then points to the next step. Public prices are Monitoring free for the first month, then $10/mo, and the SEO & GEO Agent at $150/mo. No credit card is required to start Monitoring. The audit is $100 or ₹5,000. Snapshots are $10 or ₹500.",
     },
     {
       name: "Profound",
@@ -120,7 +120,7 @@ export const profoundCompare: CompareContent = {
       answer:
         "Dodox is the better fit when the team wants a public price, a self-serve start, a $100 audit, $10 agency Snapshots, and India pricing.",
       paragraphs: [
-        "A marketing team can start Monitoring free for the first month, then $50/mo, or buy the Agent at $300/mo with Monitoring included. No credit card is required to start Monitoring. A founder who wants a diagnosis first can buy the audit: 49 prompts, about 5 days, $100 worldwide or ₹5,000 in India. An agency can open a client conversation with a Snapshot at $10 or ₹500.",
+        "A marketing team can start Monitoring free for the first month, then $10/mo, or buy the Agent at $150/mo with Monitoring included. No credit card is required to start Monitoring. A founder who wants a diagnosis first can buy the audit: 49 prompts, about 5 days, $100 worldwide or ₹5,000 in India. An agency can open a client conversation with a Snapshot at $10 or ₹500.",
         "That is a different purchase from an enterprise contract. It is not a claim that Dodox covers more engines, or that Dodox is the deeper enterprise platform.",
       ],
     },
@@ -141,7 +141,7 @@ export const profoundCompare: CompareContent = {
     },
     {
       label: "Self-serve start",
-      dodox: "Monitoring first month free, then $50/mo. Agent $300/mo.",
+      dodox: "Monitoring first month free, then $10/mo. Agent $150/mo.",
       competitor: "Starter and Growth retired in September 2026. New plans go through sales.",
     },
     {

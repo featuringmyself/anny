@@ -13,7 +13,7 @@ export type PricingCtaHref =
 export type PricingPlan = {
   id: string;
   name: string;
-  /** Display string, e.g. "$300". */
+  /** Display string, e.g. "$150". */
   price: string;
   /** Numeric USD for Schema.org Offer.price */
   priceAmount: number;
@@ -39,8 +39,8 @@ export const agentPlans: PricingPlan[] = [
   {
     id: "seo-geo-agent",
     name: "SEO & GEO Agent",
-    price: "$300",
-    priceAmount: 300,
+    price: "$150",
+    priceAmount: 150,
     period: "/mo",
     description:
       "SEO & GEO agent that ships the work, and full AI Monitoring included.",
@@ -60,8 +60,8 @@ export const agentPlans: PricingPlan[] = [
   {
     id: "ai-monitoring",
     name: "AI Monitoring",
-    price: "$50",
-    priceAmount: 50,
+    price: "$10",
+    priceAmount: 10,
     period: "/mo",
     introPrice: "Free",
     introPriceAmount: 0,

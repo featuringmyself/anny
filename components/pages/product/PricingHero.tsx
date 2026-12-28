@@ -52,8 +52,8 @@ export default function PricingHero() {
           className="mt-8 max-w-2xl text-base leading-normal font-medium tracking-tight sm:mt-10 sm:text-lg"
           style={{ color: BODY }}
         >
-          SEO &amp; GEO Agent + Monitoring at $300/mo. AI Monitoring alone is
-          free for the first month, then $50/mo. No credit card required.
+          SEO &amp; GEO Agent + Monitoring at $150/mo. AI Monitoring alone is
+          free for the first month, then $10/mo. No credit card required.
           Managed services from $250 if you want hands-on help.
         </p>
 
