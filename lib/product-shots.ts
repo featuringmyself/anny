@@ -54,9 +54,9 @@ export const productShots = {
       "High-impact plan: publish a G2 profile, collect at least 10 verified reviews in 60–90 days, ship a “best for agencies” landing page, and document how visibility scores are computed.",
   },
   chatgptHero: {
-    alt: "Attio dashboard in Dodox: visibility trending up 5.2% this month, Visibility 3/14, Sentiment 2/14, Position 5/14, with competitors Attio 85%, HubSpot 76%, Zero 63%, Salesforce 54%, Pipedrive 33%",
+    alt: "Dodox overview dashboard: visibility score 47.5% (+22.9%) across ChatGPT and AI Overview, ranked #2 of 11 against Profound 50%, Semrush 37.5%, Peec AI 35%, Writesonic 15%, Ahrefs Brand Radar 10%, and others, with top cited sources and source mix",
     caption:
-      "Attio visibility is up 5.2% this month. Competitor visibility: Attio 85%, HubSpot 76%, Zero 63%, Salesforce 54%, Pipedrive 33%.",
+      "Dodox ranks #2 of 11 on visibility with a 47.5% score, up 22.9%. Competitor visibility: Profound 50%, Dodox 47.5%, Semrush 37.5%, Peec AI 35%, Writesonic 15%, Ahrefs Brand Radar 10%.",
   },
   recommendedActions: {
     alt: "High-impact recommended action: get featured in techradar.com by contacting the author of their Best CRM for startups listicle, with Todo, Skip, and Done controls",
