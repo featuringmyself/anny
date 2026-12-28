@@ -103,13 +103,13 @@ export default function PricingFeatures() {
               <p className="text-center text-sm font-bold" style={{ color: TERTIARY }}>
                 Agent + Monitoring
                 <span className="mt-0.5 block text-xs font-semibold text-zinc-500">
-                  $300/mo
+                  $150/mo
                 </span>
               </p>
               <p className="text-center text-sm font-bold" style={{ color: TERTIARY }}>
                 Monitoring
                 <span className="mt-0.5 block text-xs font-semibold text-zinc-500">
-                  $25 first mo · then $80/mo
+                  First month free · then $10/mo
                 </span>
               </p>
             </div>
@@ -139,12 +139,12 @@ export default function PricingFeatures() {
               <PricingTierMotion
                 featured
                 href={PRODUCT_REGISTER_URL}
-                cta="Get Agent + Monitoring · $300"
+                cta="Get Agent + Monitoring · $150"
                 tier="SEO & GEO Agent"
               />
               <PricingTierMotion
                 href={PRODUCT_REGISTER_URL}
-                cta="Get Monitoring · $25 first mo"
+                cta="Get Monitoring · first month free"
                 tier="AI Monitoring"
               />
             </div>

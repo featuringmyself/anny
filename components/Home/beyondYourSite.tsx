@@ -47,7 +47,7 @@ export default function BeyondYourSite() {
       aria-labelledby="beyond-site-heading"
     >
       <div className="mx-auto grid max-w-5xl gap-10 px-6 py-16 md:grid-cols-2 md:items-center md:gap-14 md:py-20 lg:py-24">
-        <div>
+        <header>
           <h2
             id="beyond-site-heading"
             className="text-3xl leading-[1.12] font-bold tracking-tight text-white sm:text-4xl"
@@ -62,7 +62,7 @@ export default function BeyondYourSite() {
             reviews, and press — not only your domain. We work those surfaces
             too, and anything else needed to get you named in the answer.
           </p>
-        </div>
+        </header>
 
         <ul
           className="overflow-hidden rounded-2xl ring-1 ring-white/10"
@@ -86,17 +86,17 @@ export default function BeyondYourSite() {
                   className="size-7 object-contain"
                 />
               </span>
-              <div className="min-w-0 pt-0.5">
-                <p className="text-[15px] font-bold tracking-tight text-zinc-900 sm:text-base">
+              <p className="min-w-0 pt-0.5">
+                <strong className="block text-[15px] font-bold tracking-tight text-zinc-900 sm:text-base">
                   {surface.name}
-                </p>
-                <p
-                  className="mt-0.5 text-sm font-medium leading-snug"
+                </strong>
+                <span
+                  className="mt-0.5 block text-sm font-medium leading-snug"
                   style={{ color: brand.body }}
                 >
                   {surface.detail}
-                </p>
-              </div>
+                </span>
+              </p>
             </li>
           ))}
         </ul>

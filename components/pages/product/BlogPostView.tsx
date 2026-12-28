@@ -8,10 +8,39 @@ import {
   headingsFromBody,
 } from "@/components/blog/BlogPortableText";
 import SanityImage from "@/components/blog/SanityImage";
+import { RegisterCtaLink } from "@/components/register-cta-link";
 import { TalkToSalesButton } from "@/components/talk-to-sales";
 import type { BlogPostArticle } from "@/lib/blog/types";
 import { formatBlogDate, readingTimeMinutes } from "@/lib/blog/types";
-import { PRODUCT_REGISTER_URL } from "@/lib/site";
+
+const AI_MODE_TRACKER_POSTS: Record<string, string> = {
+  "google-ai-overview-citation-rank-study":
+    "The day-one comparison in this study already splits AI Mode from AI Overviews. Use the",
+  "youtube-citations-google-ai-overviews":
+    "Citation sources on Google are only half the picture. Pair this Overview finding with the",
+  "generative-engine-optimization-frameworks":
+    "If Google is in the engine set, measure AI Mode separately from AI Overviews with the",
+  "google-dec-2026-ai-optimization-guide-what-to-change":
+    "Google's December guide covers both AI Overviews and AI Mode. Track those surfaces side by side with the",
+};
+
+function AiModeTrackerNote({ slug }: { slug: string }) {
+  const lead = AI_MODE_TRACKER_POSTS[slug];
+  if (!lead) return null;
+
+  return (
+    <p className="text-[15px] leading-relaxed wrap-break-word text-zinc-500">
+      {lead}{" "}
+      <Link
+        href="/features/ai-mode"
+        className="font-medium text-[#2462ff] underline-offset-4 hover:underline"
+      >
+        Google AI Mode tracker
+      </Link>
+      .
+    </p>
+  );
+}
 
 export default function BlogPostView({ post }: { post: BlogPostArticle }) {
   const { date, year, long } = formatBlogDate(post.publishedAt);
@@ -83,6 +112,8 @@ export default function BlogPostView({ post }: { post: BlogPostArticle }) {
           <div className="mx-auto w-full min-w-0 max-w-2xl space-y-5 wrap-break-word lg:col-start-1 lg:row-start-1">
             <BlogPortableText value={post.body} />
 
+            <AiModeTrackerNote slug={post.slug} />
+
             <BlogFaqs faqs={faqs} />
 
             {post.author?.bio ? (
@@ -109,12 +140,12 @@ export default function BlogPostView({ post }: { post: BlogPostArticle }) {
                 gaps that cost you recommendations.
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Link
-                  href={PRODUCT_REGISTER_URL}
+                <RegisterCtaLink
+                  source={`blog-${post.slug}`}
                   className="inline-flex h-11 w-full items-center justify-center rounded-md bg-[#2462ff] px-4 text-sm font-medium text-white hover:bg-[#1d4ed8] sm:h-10 sm:w-auto"
                 >
                   Start free trial
-                </Link>
+                </RegisterCtaLink>
                 <TalkToSalesButton
                   source={`blog-${post.slug}`}
                   variant="outline"

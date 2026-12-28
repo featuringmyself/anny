@@ -1,12 +1,16 @@
 "use server";
 
+import {
+  attributionCaptureProperties,
+  readAttribution,
+} from "@/lib/attribution-server";
 import type { ContactFieldErrors } from "@/lib/contact";
 import {
   createSalesLeadFromInput,
   validateContactInput,
 } from "@/lib/contact";
 import {
-  identifyProperties,
+  captureMarketingConversion,
   personlessProperties,
   readAnonymousDistinctId,
 } from "@/lib/posthog-identity";
@@ -42,24 +46,22 @@ export async function submitContact(
 
     const posthog = getPostHogClient();
     if (posthog) {
-      posthog.identify({
-        distinctId: lead.id,
-        properties: identifyProperties(
-          {
-            email: validated.data.email,
-            name: validated.data.name,
-            company: validated.data.company,
-          },
-          anonymousDistinctId,
-        ),
-      });
-      posthog.capture({
-        distinctId: lead.id,
+      const attribution = await readAttribution();
+      captureMarketingConversion(posthog, {
         event: "sales_demo_requested",
+        anonymousDistinctId,
+        fallbackDistinctId: lead.id,
+        person: {
+          email: validated.data.email,
+          name: validated.data.name,
+          company: validated.data.company,
+        },
         properties: {
+          lead_id: lead.id,
           source: validated.data.source,
           has_website: Boolean(validated.data.website),
           has_message: Boolean(validated.data.message),
+          ...attributionCaptureProperties(attribution),
         },
       });
       await posthog.flush();

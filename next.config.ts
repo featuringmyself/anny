@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   serverExternalPackages: ["@react-pdf/renderer"],
+  outputFileTracingIncludes: {
+    "/sitemap.xml": ["./lib/sitemap-git-dates.json"],
+  },
   images: {
     remotePatterns: [
       {
@@ -69,6 +72,11 @@ const nextConfig: NextConfig = {
       {
         source: "/generative-engine-optimization-audit",
         destination: "/aeo-audit",
+        permanent: true,
+      },
+      {
+        source: "/case-studies/zippserv-ai-visibility",
+        destination: "/case-studies/zippserv",
         permanent: true,
       },
     ];

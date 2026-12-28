@@ -3,6 +3,7 @@ import { existsSync } from "fs";
 import { Document, Image, Link, Page, Text, View } from "@react-pdf/renderer";
 
 import { publicAssetPath } from "@/lib/audits/pdf/assets";
+import { withUtmIfOwnSite } from "@/lib/utm";
 import {
   toYouTubeThumbnailUrl,
   toYouTubeWatchUrl,
@@ -612,11 +613,19 @@ function SprintPage({ report }: { report: VisibilityReport }) {
 /** Closing CTA always starts on its own page so the pitch never splits mid-block. */
 function CtaPage({ report }: { report: VisibilityReport }) {
   const checklist = report.ctaChecklist ?? [];
-  const href = report.ctaUrl
-    ? report.ctaUrl.startsWith("/")
-      ? `https://dodoxhq.com${report.ctaUrl}`
-      : report.ctaUrl
-    : "https://dodoxhq.com/aeo-audit";
+  const href = withUtmIfOwnSite(
+    report.ctaUrl
+      ? report.ctaUrl.startsWith("/")
+        ? `https://dodoxhq.com${report.ctaUrl}`
+        : report.ctaUrl
+      : "https://dodoxhq.com/aeo-audit",
+    {
+      source: "audit_report",
+      medium: "pdf",
+      campaign: report.slug,
+      content: "cta_page",
+    },
+  );
   const hrefLabel = report.ctaUrl
     ? report.ctaUrl.startsWith("/")
       ? `dodoxhq.com${report.ctaUrl}`

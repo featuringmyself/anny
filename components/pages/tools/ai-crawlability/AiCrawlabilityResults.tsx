@@ -171,6 +171,14 @@ export async function AiCrawlabilityResults({ domain }: { domain: string }) {
                       code={action.snippet.code}
                     />
                   ) : null}
+                  {action.link ? (
+                    <Link
+                      href={action.link.href}
+                      className="mt-4 inline-block text-sm font-medium text-[#2462ff] underline-offset-4 hover:underline"
+                    >
+                      {action.link.label} →
+                    </Link>
+                  ) : null}
                 </li>
               ))}
             </ol>

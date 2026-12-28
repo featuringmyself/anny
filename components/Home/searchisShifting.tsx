@@ -126,73 +126,81 @@ Sensor
             <figcaption className="border-b border-black/5 px-4 py-2.5 text-left text-[11px] font-semibold tracking-wide text-zinc-500 uppercase">
               Est. monthly users · same methodology
             </figcaption>
-            {mauData.map((item) => {
-              const width = `${Math.max((item.mauMillions / maxMau) * 100, 8)}%`;
-              return (
-                <div
-                  key={item.name}
-                  className="grid grid-cols-[2.5rem_minmax(0,1fr)_5.5rem] items-center border-b border-black/5 last:border-b-0 sm:grid-cols-[2.5rem_minmax(0,1fr)_6.5rem]"
-                >
-                  <div
-                    className="grid h-12 place-items-center"
-                    style={{ backgroundColor: item.color, ...stripeStyle }}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={item.logo}
-                      alt=""
-                      width={14}
-                      height={14}
-                      className={`size-3.5 object-contain ${item.invert ? "brightness-0 invert" : ""}`}
-                      draggable={false}
-                    />
-                  </div>
-                  <div className="min-w-0 self-stretch">
-                    <div
-                      className="h-full min-h-12"
-                      style={{
-                        width,
-                        backgroundColor: item.color,
-                        ...stripeStyle,
-                      }}
-                    />
-                  </div>
-                  <div className="pr-3 text-right leading-tight">
-                    <p className="text-sm font-semibold text-zinc-800 tabular-nums">
-                      {item.value}
-                    </p>
-                    <p className="text-[10px] font-medium text-zinc-500">
-                      {item.note}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
+            <table className="w-full border-collapse">
+              <tbody>
+                {mauData.map((item) => {
+                  const width = `${Math.max((item.mauMillions / maxMau) * 100, 8)}%`;
+                  return (
+                    <tr
+                      key={item.name}
+                      className="border-b border-black/5 last:border-b-0"
+                    >
+                      <th
+                        scope="row"
+                        className="h-12 w-10 p-0"
+                        style={{ backgroundColor: item.color, ...stripeStyle }}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={item.logo}
+                          alt={item.name}
+                          width={14}
+                          height={14}
+                          className={`mx-auto size-3.5 object-contain ${item.invert ? "brightness-0 invert" : ""}`}
+                          draggable={false}
+                        />
+                      </th>
+                      <td className="min-w-0 p-0 align-middle">
+                        <div
+                          className="h-12"
+                          style={{
+                            width,
+                            backgroundColor: item.color,
+                            ...stripeStyle,
+                          }}
+                        />
+                      </td>
+                      <td className="w-[5.5rem] pr-3 text-right leading-tight sm:w-[6.5rem]">
+                        <p className="text-sm font-semibold text-zinc-800 tabular-nums">
+                          {item.value}
+                        </p>
+                        <p className="text-[10px] font-medium text-zinc-500">
+                          {item.note}
+                        </p>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </figure>
         </div>
 
-        <aside className="relative flex min-h-80 flex-col overflow-hidden rounded-2xl bg-[#0c242b] p-5 ring-1 ring-white/10 sm:p-6">
+        <figure className="relative flex min-h-80 flex-col overflow-hidden rounded-2xl bg-[#0c242b] p-5 ring-1 ring-white/10 sm:p-6">
+          <figcaption className="sr-only">
+            Example AI answer recommending Attio for growing B2B teams
+          </figcaption>
           <p
             className="ml-auto max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-snug font-semibold text-[#11333c]"
             style={{ backgroundColor: brand.lime }}
           >
             best CRM for growing B2B teams
           </p>
-          <div className="mt-6 space-y-2 text-[13px] leading-relaxed text-white/55">
+          <blockquote className="mt-6 space-y-2 text-[13px] leading-relaxed text-white/55">
             <p>Here are the top CRMs teams recommend:</p>
             <p>
               1. Attio is a modern CRM built for startups and sales teams that
               need flexible pipelines without the complexity.
             </p>
             <p className="text-white/35">…</p>
-          </div>
-          <div className="mt-auto flex items-center gap-2 rounded-xl bg-white/5 px-4 py-3 ring-1 ring-white/10">
+          </blockquote>
+          <p className="mt-auto flex items-center gap-2 rounded-xl bg-white/5 px-4 py-3 ring-1 ring-white/10">
             <span className="flex-1 text-sm text-white/40">Ask anything...</span>
             <span className="grid size-7 place-items-center rounded-full bg-white/10 text-white/60">
               <ArrowUp className="size-3.5" strokeWidth={2.5} />
             </span>
-          </div>
-        </aside>
+          </p>
+        </figure>
       </div>
     </section>
   );

@@ -4,6 +4,7 @@ import Image, { type StaticImageData } from "next/image";
 import dataEarned from "@/public/features/chatgpt/data-earned.webp";
 import dataImpact from "@/public/features/chatgpt/data-impact.webp";
 import dataOwned from "@/public/features/chatgpt/data-owned.webp";
+import { productShots } from "@/lib/product-shots";
 import { cn } from "@/lib/utils";
 
 import { SectionEyebrow, SectionIntro } from "./shared";
@@ -18,7 +19,8 @@ const tabs = [
     description:
       "Brand visibility in ChatGPT is heavily driven by external sources, review sites, Reddit conversations, Wikipedia pages, and more. Dodox's Earned Media module tracks these opportunities, showing you which sources are already shaping ChatGPT's answers so you can get mentioned where it matters most.",
     image: dataEarned,
-    alt: "Earned media source cards for Reference, UGC, and Editorial with recommended outreach actions",
+    alt: productShots.dataEarned.alt,
+    caption: productShots.dataEarned.caption,
     // Full class names required so Tailwind can detect them at build time.
     panelClassName: "hidden group-has-[#dta-earned:checked]/dta:block",
   },
@@ -30,7 +32,8 @@ const tabs = [
     description:
       "Your own pages still matter. Dodox surfaces the owned content types ChatGPT already grounds on, listicles, product pages, how-to guides, and more, so you can close gaps competitors already fill on your domain.",
     image: dataOwned,
-    alt: "Owned content type list and recommended action for product pages cited by LLMs",
+    alt: productShots.dataOwned.alt,
+    caption: productShots.dataOwned.caption,
     panelClassName: "hidden group-has-[#dta-owned:checked]/dta:block",
   },
   {
@@ -41,7 +44,8 @@ const tabs = [
     description:
       "Every recommendation is ranked by expected impact, action type, and category so your team knows what to ship first, from earned outreach to owned content refreshes.",
     image: dataImpact,
-    alt: "Recommended actions table with action type, domain type, category, and status controls",
+    alt: productShots.dataImpact.alt,
+    caption: productShots.dataImpact.caption,
     panelClassName: "hidden group-has-[#dta-impact:checked]/dta:block",
   },
 ] as const satisfies ReadonlyArray<{
@@ -52,6 +56,7 @@ const tabs = [
   description: string;
   image: StaticImageData;
   alt: string;
+  caption: string;
   panelClassName: string;
 }>;
 
@@ -126,6 +131,9 @@ export default function ChatGptDataToAction() {
                   sizes="(max-width: 1024px) 100vw, 60vw"
                   placeholder="blur"
                 />
+                <figcaption className="border-t border-border px-4 py-3 text-sm leading-relaxed text-zinc-500">
+                  {tab.caption}
+                </figcaption>
               </figure>
               <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-pretty text-zinc-500">
                 {tab.description}

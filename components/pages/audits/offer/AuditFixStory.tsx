@@ -14,32 +14,37 @@ function StoryMedia({
     <figure
       className={
         compact
-          ? "relative aspect-16/10 overflow-hidden rounded-xl"
-          : "relative aspect-16/10 overflow-hidden rounded-2xl"
+          ? "overflow-hidden rounded-xl"
+          : "overflow-hidden rounded-2xl"
       }
       style={{ backgroundColor: "#0c242b" }}
     >
-      {item.kind === "video" ? (
-        <video
-          className="h-full w-full object-cover object-top"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-label={item.label}
-        >
-          <source src={item.src} type="video/webm" />
-        </video>
-      ) : (
-        <Image
-          src={item.src}
-          alt={item.label}
-          fill
-          className="object-cover object-top"
-          sizes={compact ? "85vw" : "(max-width: 768px) 100vw, 33vw"}
-        />
-      )}
+      <div className="relative aspect-16/10">
+        {item.kind === "video" ? (
+          <video
+            className="h-full w-full object-cover object-top"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label={item.label}
+          >
+            <source src={item.src} type="video/webm" />
+          </video>
+        ) : (
+          <Image
+            src={item.src}
+            alt={item.label}
+            fill
+            className="object-cover object-top"
+            sizes={compact ? "85vw" : "(max-width: 768px) 100vw, 33vw"}
+          />
+        )}
+      </div>
+      <figcaption className="border-t border-white/10 px-3 py-2.5 text-left text-xs font-medium leading-snug text-white/80 sm:text-sm">
+        {item.caption}
+      </figcaption>
     </figure>
   );
 }

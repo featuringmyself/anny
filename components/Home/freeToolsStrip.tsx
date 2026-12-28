@@ -20,6 +20,11 @@ const tools = [
     framing: "Which AI bots are allowed or blocked?",
   },
   {
+    href: "/tools/llms-txt-generator",
+    name: "llms.txt generator",
+    framing: "Build a ready-to-upload llms.txt from your sitemap",
+  },
+  {
     href: "/tools/domain-rating-checker",
     name: "Domain Rating checker",
     framing: "Free 0-100 Ahrefs Domain Rating lookup",
@@ -58,7 +63,8 @@ export default function FreeToolsStrip() {
           className="mt-5 max-w-md text-base font-medium leading-relaxed"
           style={{ color: BODY }}
         >
-          Check on-site AI access and Domain Rating in a few seconds.
+          Check on-site AI access, generate llms.txt, and look up Domain
+          Rating in a few seconds.
         </p>
       </div>
 

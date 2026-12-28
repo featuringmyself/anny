@@ -1,5 +1,6 @@
 "use server";
 
+import { randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
 import { after } from "next/server";
 import { redirect } from "next/navigation";
@@ -13,9 +14,13 @@ import {
   getAiReadinessReportById,
   unlockAiReadinessReport,
 } from "@/lib/ai-readiness-reports";
+import {
+  attributionCaptureProperties,
+  readAttribution,
+} from "@/lib/attribution-server";
 import { domainInputSchema } from "@/lib/domain-input";
 import {
-  identifyProperties,
+  captureMarketingConversion,
   personlessProperties,
   readAnonymousDistinctId,
 } from "@/lib/posthog-identity";
@@ -50,10 +55,10 @@ function asStringFields(fields: Record<string, unknown>) {
   return out;
 }
 
+/** Failure events: personless, on the browser anon id when we have one. */
 function captureReportEvent(
   event: string,
   properties: Record<string, string | number | boolean | null | undefined>,
-  distinctId?: string,
   anonymousDistinctId?: string,
 ) {
   after(async () => {
@@ -62,12 +67,9 @@ function captureReportEvent(
       if (!posthog) return;
 
       posthog.capture({
-        distinctId: distinctId ?? anonymousDistinctId ?? "anonymous",
+        distinctId: anonymousDistinctId ?? randomUUID(),
         event,
-        properties:
-          distinctId || !anonymousDistinctId
-            ? properties
-            : personlessProperties(properties),
+        properties: personlessProperties(properties),
       });
       await posthog.flush();
     } catch (error) {
@@ -89,18 +91,12 @@ export async function createReport(formData: FormData) {
     redirect("/tools/ai-readiness-checker");
   }
 
+  // `ai_readiness_full_report_started` is captured client-side on click.
   const report = await createAiReadinessReport({
     domain: domainResult.data,
     origin,
     quickScore,
     quickBand,
-  });
-
-  captureReportEvent("ai_readiness_full_report_started", {
-    report_id: report.id,
-    domain: report.domain,
-    quick_score: quickScore ?? null,
-    quick_band: quickBand ?? null,
   });
 
   redirect(`/tools/ai-readiness-checker/report/${report.id}`);
@@ -124,7 +120,6 @@ export async function unlockReport(
         report_id: strings.reportId ?? null,
         error_type: "validation",
       }),
-      undefined,
       anonymousDistinctId,
     );
 
@@ -157,7 +152,6 @@ export async function unlockReport(
         report_id: reportId,
         error_type: "not_found",
       }),
-      undefined,
       anonymousDistinctId,
     );
 
@@ -179,7 +173,6 @@ export async function unlockReport(
           domain: existing.domain,
           error_type: unlocked.reason,
         }),
-        undefined,
         anonymousDistinctId,
       );
 
@@ -210,29 +203,24 @@ export async function unlockReport(
       console.error("[ai-readiness-report] signup upsert failed", error);
     }
 
+    // Request cookies are not readable inside after().
+    const attribution = await readAttribution();
     after(async () => {
       try {
         const posthog = getPostHogClient();
         if (!posthog) return;
 
-        if (signupId) {
-          posthog.identify({
-            distinctId: signupId,
-            properties: identifyProperties(
-              { email, company: existing.domain },
-              anonymousDistinctId,
-            ),
-          });
-        }
-
-        posthog.capture({
-          distinctId: signupId ?? anonymousDistinctId ?? "anonymous",
+        captureMarketingConversion(posthog, {
           event: "ai_readiness_full_report_unlocked",
+          anonymousDistinctId,
+          fallbackDistinctId: signupId ?? `ar_report_${reportId}`,
+          person: { email, company: existing.domain },
           properties: {
             report_id: reportId,
             domain: existing.domain,
             quick_score: existing.quickScore ?? null,
             quick_band: existing.quickBand ?? null,
+            ...attributionCaptureProperties(attribution),
           },
         });
         await posthog.flush();
@@ -257,7 +245,6 @@ export async function unlockReport(
         domain: existing.domain,
         error_type: error instanceof Error ? error.name : "UnknownError",
       }),
-      undefined,
       anonymousDistinctId,
     );
 

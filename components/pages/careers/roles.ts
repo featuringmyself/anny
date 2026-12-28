@@ -38,7 +38,7 @@ export const roles: CareerRole[] = [
   {
     slug: "product-designer",
     role: "Product Designer",
-    location: "Remote / NYC",
+    location: "Remote / IND",
     type: "Full-time",
     team: "Design",
     summary:

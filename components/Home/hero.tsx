@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { brand } from "@/components/Home/brand";
+import CustomerLogos from "@/components/Home/customerLogos";
 import Demo from "@/components/Home/demo";
 import DemoReveal from "@/components/Home/demoReveal";
 import HomeHeroHeadline from "@/components/Home/home-hero-headline";
@@ -80,6 +81,13 @@ export default function Hero() {
           </Button>
         </div>
 
+        <p
+          className="mt-4 text-sm font-medium"
+          style={{ color: brand.body }}
+        >
+          AI Monitoring is free for the first month. No credit card required.
+        </p>
+
         <ul
           className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3"
           aria-label="Works across AI platforms"
@@ -103,19 +111,19 @@ export default function Hero() {
       </div>
 
       <DemoReveal>
-        <div className="relative">
-          <Demo />
-          {/* Soft fade from the bottom-right of the demo into the hero ground */}
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 sm:h-36"
-            style={{
-              background:
-                "radial-gradient(120% 100% at 100% 100%, #f6f7f4 0%, rgba(246,247,244,0.85) 35%, rgba(246,247,244,0) 70%), linear-gradient(to top, #f6f7f4 0%, rgba(246,247,244,0.55) 45%, rgba(246,247,244,0) 100%)",
-            }}
-            aria-hidden
-          />
-        </div>
+        <Demo />
+        {/* Soft fade from the bottom-right of the demo into the hero ground */}
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 sm:h-36"
+          style={{
+            background:
+              "radial-gradient(120% 100% at 100% 100%, #f6f7f4 0%, rgba(246,247,244,0.85) 35%, rgba(246,247,244,0) 70%), linear-gradient(to top, #f6f7f4 0%, rgba(246,247,244,0.55) 45%, rgba(246,247,244,0) 100%)",
+          }}
+          aria-hidden
+        />
       </DemoReveal>
+
+      <CustomerLogos />
     </header>
   );
 }

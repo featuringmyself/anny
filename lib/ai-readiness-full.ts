@@ -437,12 +437,15 @@ function analyzeImages(html: string) {
   let genericAlt = 0;
 
   for (const tag of tags) {
-    const altMatch = tag.match(/\balt\s*=\s*["']([^"']*)["']/i);
-    const alt = altMatch?.[1]?.trim() ?? "";
-    if (!alt) {
+    const hasAltAttr = /\balt\s*=/i.test(tag);
+    if (!hasAltAttr) {
       missingAlt += 1;
       continue;
     }
+    const altMatch = tag.match(/\balt\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+    const alt = (altMatch?.[1] ?? altMatch?.[2] ?? altMatch?.[3] ?? "").trim();
+    // Present empty alt is decorative. Missing means the attribute is absent.
+    if (!alt) continue;
     if (
       /^(image|img|photo|picture|hero\s*\d|logo)$/i.test(alt) ||
       alt.length < 4
@@ -488,11 +491,25 @@ function analyzeSemantics(html: string) {
   return { landmarks, divs, spans };
 }
 
+function siteHost(hostname: string) {
+  return hostname.replace(/^www\./i, "").toLowerCase();
+}
+
+function sameSite(url: string, origin: string) {
+  try {
+    return siteHost(new URL(url).hostname) === siteHost(new URL(origin).hostname);
+  } catch {
+    return false;
+  }
+}
+
 function isHomepageUrl(url: string, origin: string) {
   try {
     const parsed = new URL(url);
-    const base = new URL(origin);
-    return parsed.origin === base.origin && (parsed.pathname === "/" || parsed.pathname === "");
+    return (
+      sameSite(url, origin) &&
+      (parsed.pathname === "/" || parsed.pathname === "")
+    );
   } catch {
     return false;
   }
@@ -527,7 +544,7 @@ function parseSitemapUrls(xml: string, origin: string, limit: number) {
       try {
         const parsed = new URL(url);
         return (
-          parsed.origin === origin &&
+          sameSite(url, origin) &&
           !/\.(jpg|jpeg|png|gif|webp|pdf|zip|xml)$/i.test(parsed.pathname)
         );
       } catch {
@@ -768,6 +785,13 @@ function aggregatePageMetrics(ctx: FullScanContext) {
 async function runCrawlPhase(ctx: FullScanContext): Promise<string> {
   const homepageProbe = await probe(`${ctx.origin}/`, MAX_HTML_BYTES);
   ctx.probes.set("homepage", homepageProbe);
+  if (homepageProbe.url) {
+    try {
+      ctx.origin = new URL(homepageProbe.url).origin;
+    } catch {
+      // Keep the entered origin if the final URL cannot be parsed.
+    }
+  }
 
   const sitemapProbe = await probe(`${ctx.origin}/sitemap.xml`, MAX_TEXT_BYTES);
   ctx.probes.set("sitemap", sitemapProbe);
@@ -788,7 +812,11 @@ async function runCrawlPhase(ctx: FullScanContext): Promise<string> {
   }
 
   const fetched = await mapPool(urls, CRAWL_CONCURRENCY, async (url) => {
-    if (url === homepageProbe.url && homepageProbe.ok && homepageProbe.html) {
+    if (
+      homepageProbe.ok &&
+      homepageProbe.html &&
+      (url === homepageProbe.url || isHomepageUrl(url, ctx.origin))
+    ) {
       return { url: homepageProbe.url, ok: true, html: homepageProbe.body };
     }
     const result = await probe(url, MAX_HTML_BYTES);

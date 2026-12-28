@@ -18,8 +18,8 @@ export default function CompareCta() {
           Start with a published monthly price
         </h2>
         <p className="mt-5 max-w-md text-base leading-relaxed font-medium text-neutral-200/90 sm:text-lg">
-          AI Monitoring is $80/mo after a $25 first month. The SEO &amp; GEO
-          Agent is $300/mo and includes Monitoring.
+          AI Monitoring is $10/mo after a free first month. The SEO &amp; GEO
+          Agent is $150/mo and includes Monitoring.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Button

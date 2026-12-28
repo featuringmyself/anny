@@ -1,11 +1,15 @@
 import { NextResponse } from "next/server";
 
 import {
+  attributionCaptureProperties,
+  readAttribution,
+} from "@/lib/attribution-server";
+import {
   createSalesLeadFromInput,
   validateContactInput,
 } from "@/lib/contact";
 import {
-  identifyProperties,
+  captureMarketingConversion,
   personlessProperties,
   readAnonymousDistinctId,
 } from "@/lib/posthog-identity";
@@ -48,24 +52,21 @@ export async function POST(request: Request) {
 
     const posthog = getPostHogClient();
     if (posthog) {
-      posthog.identify({
-        distinctId: lead.id,
-        properties: identifyProperties(
-          {
-            email: validated.data.email,
-            name: validated.data.name,
-            company: validated.data.company,
-          },
-          anonymousDistinctId,
-        ),
-      });
-      posthog.capture({
-        distinctId: lead.id,
+      captureMarketingConversion(posthog, {
         event: "contact_api_submitted",
+        anonymousDistinctId,
+        fallbackDistinctId: lead.id,
+        person: {
+          email: validated.data.email,
+          name: validated.data.name,
+          company: validated.data.company,
+        },
         properties: {
+          lead_id: lead.id,
           source: validated.data.source,
           has_website: Boolean(validated.data.website),
           has_message: Boolean(validated.data.message),
+          ...attributionCaptureProperties(await readAttribution()),
         },
       });
       await posthog.flush();

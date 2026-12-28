@@ -14,8 +14,8 @@ export const ahrefsCompare: CompareContent = {
     "Ahrefs Brand Radar tracks brand mentions and citations in AI answers, with a large prompt index and custom prompt packs from $50/mo. Dodox is the fit when the team wants a published monthly workflow on its own buyer prompts, then an audit, a Snapshot, or managed work. Keep Ahrefs when backlinks, keywords, and crawl history are still the main job.",
   prices: {
     dodox: {
-      amount: "$80/mo",
-      note: "AI Monitoring, after a $25 first month. The Agent is $300/mo and includes Monitoring.",
+      amount: "$10/mo",
+      note: "AI Monitoring, after a free first month. The Agent is $150/mo and includes Monitoring.",
     },
     competitor: {
       amount: "From $50/mo",
@@ -26,7 +26,7 @@ export const ahrefsCompare: CompareContent = {
   products: [
     {
       name: "Dodox",
-      body: "Dodox is an AI search visibility product for marketing teams. It tracks whether answer engines name a brand, which sources those answers cite, and how that compares with competitors on the same prompts. AI Monitoring is $80/mo after a $25 first month. The SEO & GEO Agent is $300/mo and includes Monitoring. Dodox is not a classic SEO crawler.",
+      body: "Dodox is an AI search visibility product for marketing teams. It tracks whether answer engines name a brand, which sources those answers cite, and how that compares with competitors on the same prompts. AI Monitoring is free for the first month, then $10/mo. No credit card required. The SEO & GEO Agent is $150/mo and includes Monitoring. Dodox is not a classic SEO crawler.",
     },
     {
       name: "Ahrefs Brand Radar",
@@ -93,7 +93,7 @@ export const ahrefsCompare: CompareContent = {
     {
       label: "After the report",
       dodox:
-        "Recommended actions, the $300 Agent, a $100 audit, $10 Snapshots, or managed services from $250/mo.",
+        "Recommended actions, the $150 Agent, a $100 audit, $10 Snapshots, or managed services from $250/mo.",
       competitor:
         "Gap and cited-source reports inside Brand Radar. Ahrefs also sells content and agent tools beside the SEO suite.",
     },
@@ -151,12 +151,12 @@ export const ahrefsCompare: CompareContent = {
   pricing: [
     {
       label: "Entry AI tracking",
-      dodox: "AI Monitoring, $80/mo after a $25 first month.",
+      dodox: "AI Monitoring, first month free, then $10/mo. No credit card required.",
       competitor: "Custom prompts, $50/mo for 2,500 checks. One check is one prompt, one platform, one location.",
     },
     {
       label: "Broader AI research",
-      dodox: "SEO & GEO Agent, $300/mo, including Monitoring.",
+      dodox: "SEO & GEO Agent, $150/mo, including Monitoring.",
       competitor: "One AI index $199/mo. All platforms $699/mo, including 2,500 custom checks.",
     },
     {

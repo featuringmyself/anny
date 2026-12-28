@@ -11,8 +11,9 @@ import {
 } from "@/lib/dodo/audit-catalog";
 import { isKnownAuditProductId } from "@/lib/dodo/config";
 import { insertSalesLead } from "@/lib/sales-leads";
+import { attributionFromMetadata } from "@/lib/attribution";
 import {
-  identifyProperties,
+  captureMarketingConversion,
   personlessProperties,
   readAnonymousDistinctId,
 } from "@/lib/posthog-identity";
@@ -172,28 +173,24 @@ export async function fulfillAuditPaymentSucceeded(
 
     const posthog = getPostHogClient();
     if (posthog) {
-      const anonymousDistinctId = readAnonymousDistinctId(metadata);
-      posthog.identify({
-        distinctId: order.paymentId,
-        properties: identifyProperties(
-          {
-            email: order.email,
-            name: order.customerName,
-            company: order.company,
-          },
-          anonymousDistinctId,
-        ),
-      });
-      posthog.capture({
-        distinctId: order.paymentId,
+      captureMarketingConversion(posthog, {
         event: "audit_checkout_paid",
+        anonymousDistinctId: readAnonymousDistinctId(metadata),
+        fallbackDistinctId: order.paymentId,
+        person: {
+          email: order.email,
+          name: order.customerName,
+          company: order.company,
+        },
         properties: {
+          payment_id: order.paymentId,
           market: order.market,
           source: order.source,
           currency: order.currency,
           total_amount: order.totalAmount,
           has_website: Boolean(order.website),
           has_company: Boolean(order.company),
+          ...attributionFromMetadata(metadata),
         },
       });
       await posthog.flush();

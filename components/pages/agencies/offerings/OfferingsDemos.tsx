@@ -1,6 +1,8 @@
 import Image, { type StaticImageData } from "next/image";
 
 import { brand } from "@/components/Home/brand";
+import ProductShotFigure from "@/components/product-shot-figure";
+import { productShots } from "@/lib/product-shots";
 
 import brandMonitor from "@/public/metrics/brandMonitor.webp";
 import actionPlans from "@/public/partnership/agencies/feature-action-plans.webp";
@@ -13,6 +15,8 @@ type Demo = {
   image?: StaticImageData;
   video?: string;
   videoLabel?: string;
+  alt?: string;
+  caption?: string;
 };
 
 const demos: readonly Demo[] = [
@@ -23,6 +27,7 @@ const demos: readonly Demo[] = [
     kind: "video",
     video: "/services/videos/brand-visibility.webm",
     videoLabel: "Brand visibility across AI answers",
+    caption: "Brand visibility across AI answers.",
   },
   {
     title: "See who owns the answer",
@@ -31,6 +36,7 @@ const demos: readonly Demo[] = [
     kind: "video",
     video: "/services/videos/comparison.webm",
     videoLabel: "AI platform comparison dashboard",
+    caption: "AI platform comparison dashboard.",
   },
   {
     title: "Weekly proof without slide rebuilds",
@@ -38,6 +44,8 @@ const demos: readonly Demo[] = [
     mediaFirst: false,
     kind: "image",
     image: brandMonitor,
+    alt: productShots.brandMonitor.alt,
+    caption: productShots.brandMonitor.caption,
   },
   {
     title: "Pitch with their gap, not a strategy deck",
@@ -45,14 +53,18 @@ const demos: readonly Demo[] = [
     mediaFirst: true,
     kind: "image",
     image: actionPlans,
+    alt: productShots.actionPlans.alt,
+    caption: productShots.actionPlans.caption,
   },
 ] as const;
 
 function Media({ demo }: { demo: Demo }) {
   if (demo.kind === "video" && demo.video) {
     return (
-      <figure
-        className="relative aspect-16/10 overflow-hidden rounded-2xl"
+      <ProductShotFigure
+        caption={demo.caption ?? demo.videoLabel ?? demo.title}
+        className="rounded-2xl"
+        mediaClassName="aspect-16/10"
         style={{ backgroundColor: brand.cream }}
       >
         <video
@@ -66,25 +78,27 @@ function Media({ demo }: { demo: Demo }) {
         >
           <source src={demo.video} type="video/webm" />
         </video>
-      </figure>
+      </ProductShotFigure>
     );
   }
 
   return (
-    <figure
-      className="relative aspect-16/10 overflow-hidden rounded-2xl"
+    <ProductShotFigure
+      caption={demo.caption ?? demo.title}
+      className="rounded-2xl"
+      mediaClassName="aspect-16/10"
       style={{ backgroundColor: brand.cream }}
     >
       {demo.image ? (
         <Image
           src={demo.image}
-          alt=""
+          alt={demo.alt ?? demo.title}
           fill
           className="object-cover object-top"
           sizes="(max-width: 768px) 100vw, 50vw"
         />
       ) : null}
-    </figure>
+    </ProductShotFigure>
   );
 }
 

@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { brand } from "@/components/Home/brand";
+import ProductShotFigure from "@/components/product-shot-figure";
 import { snapshotCapabilities } from "./content";
 
 function Media({
@@ -8,9 +9,13 @@ function Media({
 }: {
   item: (typeof snapshotCapabilities)[number];
 }) {
+  const caption = item.kind === "image" ? item.caption : item.label;
+
   return (
-    <figure
-      className="relative aspect-16/10 overflow-hidden rounded-xl sm:rounded-2xl"
+    <ProductShotFigure
+      caption={caption}
+      className="rounded-xl sm:rounded-2xl"
+      mediaClassName="aspect-16/10"
       style={{ backgroundColor: "#eef0eb" }}
     >
       {item.kind === "video" ? (
@@ -21,20 +26,20 @@ function Media({
           loop
           playsInline
           preload="metadata"
-          aria-label={item.kind === "video" ? item.label : undefined}
+          aria-label={item.label}
         >
           <source src={item.src} type="video/webm" />
         </video>
       ) : (
         <Image
           src={item.src}
-          alt=""
+          alt={item.label}
           fill
           className="object-cover object-top"
           sizes="(max-width: 768px) 100vw, 50vw"
         />
       )}
-    </figure>
+    </ProductShotFigure>
   );
 }
 

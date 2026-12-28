@@ -9,10 +9,10 @@ import { absoluteUrl, breadcrumbJsonLd, pageMetadata, webpageJsonLd } from "@/li
 export const TOOLS_PATH = "/tools";
 export const TOOLS_TITLE = "Free SEO and AI tools";
 export const TOOLS_DESCRIPTION =
-  "Free public tools from Dodox: AI readiness checker, AI crawlability checker, and Domain Rating lookup. No signup.";
+  "Free public tools from Dodox: AI readiness checker, AI crawlability checker, llms.txt generator, and Domain Rating lookup. No signup.";
 
 const TOOLS_DATE_PUBLISHED = "2026-08-20";
-const TOOLS_DATE_MODIFIED = "2026-09-13";
+const TOOLS_DATE_MODIFIED = "2026-12-28";
 
 const tools = [
   {
@@ -24,6 +24,11 @@ const tools = [
     href: "/tools/ai-crawlability-checker",
     name: "AI crawlability checker",
     body: "Check which AI crawlers (GPTBot, ClaudeBot, PerplexityBot, and more) can fetch a site, with robots.txt fixes.",
+  },
+  {
+    href: "/tools/llms-txt-generator",
+    name: "llms.txt generator",
+    body: "Build an llms.txt from a site’s sitemap and key pages. Edit it in the browser, then download as .txt or .md.",
   },
   {
     href: "/tools/domain-rating-checker",

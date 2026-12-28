@@ -120,6 +120,10 @@ export const snapshotCapabilities = [
     body: "Models often cite a page without naming the brand. Snapshots separate mention from citation and map the domains shaping answers, the brief your content and PR teams can actually work.",
     kind: "image" as const,
     src: "/metrics/aiSources.webp",
+    label:
+      "Citation source cards: runnersworld.com is marked Mentions You; simpleanalytics.com and remote3.co are marked Not Mentioned",
+    caption:
+      "runnersworld.com mentions the brand. simpleanalytics.com and remote3.co do not.",
     mediaFirst: false,
   },
   {

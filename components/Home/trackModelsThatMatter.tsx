@@ -29,31 +29,29 @@ export default function TrackModelsThatMatter() {
       style={{ backgroundColor: brand.cream }}
       aria-labelledby="track-models-heading"
     >
-      <div className="mx-auto max-w-4xl text-center">
-        <h2
-          id="track-models-heading"
-          className="text-sm font-semibold tracking-[0.06em] uppercase"
-          style={{ color: brand.tertiary }}
-        >
-          Tracks the models buyers use
-        </h2>
-        <ul className="mt-6 grid grid-cols-4 gap-y-5 sm:grid-cols-8 sm:gap-y-0">
-          {modelData.map((item) => (
-            <li
-              key={item.name}
-              className="flex h-10 items-center justify-center px-1"
-            >
-              <Image
-                src={item.logo}
-                alt={item.name}
-                width={88}
-                height={28}
-                className="h-6 w-auto max-w-full object-contain opacity-90"
-              />
-            </li>
-          ))}
-        </ul>
-      </div>
+      <h2
+        id="track-models-heading"
+        className="mx-auto max-w-4xl text-center text-sm font-semibold tracking-[0.06em] uppercase"
+        style={{ color: brand.tertiary }}
+      >
+        Tracks the models buyers use
+      </h2>
+      <ul className="mx-auto mt-6 grid max-w-4xl grid-cols-4 gap-y-5 sm:grid-cols-8 sm:gap-y-0">
+        {modelData.map((item) => (
+          <li
+            key={item.name}
+            className="flex h-10 items-center justify-center px-1"
+          >
+            <Image
+              src={item.logo}
+              alt={item.name}
+              width={88}
+              height={28}
+              className="h-6 w-auto max-w-full object-contain opacity-90"
+            />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

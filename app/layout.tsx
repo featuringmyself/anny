@@ -4,6 +4,7 @@ import { draftMode } from "next/headers";
 import { VisualEditing } from "next-sanity/visual-editing";
 import "./globals.css";
 import Navbar from "../components/Navbar";
+import OfferBar from "@/components/OfferBar";
 import Footer from "@/components/Footer";
 import { MarketingChrome } from "@/components/MarketingChrome";
 import JsonLd from "@/components/JsonLd";
@@ -16,6 +17,7 @@ import {
   SITE_DESCRIPTION,
   SITE_LOGO_URL,
   SITE_NAME,
+  SITE_TITLE,
   SITE_SAME_AS,
   SITE_SCREENSHOT_ALT,
   SITE_SCREENSHOT_HEIGHT,
@@ -34,10 +36,10 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Dodox - SEO & GEO Agent + AI Monitoring",
+  title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   openGraph: {
-    title: "Dodox - SEO & GEO Agent + AI Monitoring",
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     siteName: SITE_NAME,
@@ -47,7 +49,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     site: SITE_X_HANDLE,
-    title: "Dodox - SEO & GEO Agent + AI Monitoring",
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
 };
@@ -126,19 +128,20 @@ export default async function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} h-full antialiased`}
     >
-      <body className="min-h-full  font-sans">
+      <body className="mx-auto flex min-h-full max-w-7xl flex-col border-l border-r font-sans">
         <JsonLd data={organizationJsonLd} />
         <JsonLd data={websiteJsonLd} />
         <JsonLd data={softwareJsonLd} />
-        <div className="flex flex-col max-w-7xl mx-auto border-l border-r">
-          <MarketingChrome>
+        <MarketingChrome>
+          <header>
+            <OfferBar />
             <Navbar />
-          </MarketingChrome>
-          {children}
-          <MarketingChrome>
-            <Footer />
-          </MarketingChrome>
-        </div>
+          </header>
+        </MarketingChrome>
+        {children}
+        <MarketingChrome>
+          <Footer />
+        </MarketingChrome>
         <SanityLive />
         {isDraftMode ? <VisualEditing /> : null}
       </body>

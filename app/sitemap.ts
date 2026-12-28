@@ -3,8 +3,14 @@ import type { MetadataRoute } from "next";
 export const revalidate = 60;
 
 import { getRoleSlugs } from "@/components/pages/careers/roles";
+import { getIndexableCaseStudies } from "@/components/pages/case-studies/data";
 import { getBlogSitemapEntries } from "@/lib/blog/content";
-import { SITE_DATE_MODIFIED, SITE_URL } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
+import {
+  getSitemapLastModifiedLookup,
+  latestDate,
+  parseSitemapDate,
+} from "@/lib/sitemap-lastmod";
 
 const routes: {
   path: string;
@@ -15,8 +21,8 @@ const routes: {
   { path: "/pricing", changeFrequency: "weekly", priority: 0.9 },
   { path: "/services", changeFrequency: "weekly", priority: 0.9 },
   { path: "/aeo-audit", changeFrequency: "weekly", priority: 0.85 },
-  { path: "/register", changeFrequency: "monthly", priority: 0.8 },
   { path: "/faq", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/contact", changeFrequency: "monthly", priority: 0.6 },
   { path: "/docs", changeFrequency: "monthly", priority: 0.7 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
   { path: "/changelog", changeFrequency: "weekly", priority: 0.6 },
@@ -25,6 +31,7 @@ const routes: {
   { path: "/tools", changeFrequency: "monthly", priority: 0.7 },
   { path: "/tools/domain-rating-checker", changeFrequency: "monthly", priority: 0.7 },
   { path: "/tools/ai-crawlability-checker", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/tools/llms-txt-generator", changeFrequency: "monthly", priority: 0.7 },
   { path: "/tools/ai-readiness-checker", changeFrequency: "monthly", priority: 0.7 },
   { path: "/features/agencies", changeFrequency: "monthly", priority: 0.8 },
   { path: "/agencies/offerings", changeFrequency: "monthly", priority: 0.8 },
@@ -44,29 +51,49 @@ const routes: {
   { path: "/imprint", changeFrequency: "yearly", priority: 0.3 },
 ];
 
+function sitemapUrl(path: string) {
+  return path === "/" ? SITE_URL : `${SITE_URL}${path}`;
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const lastModified = new Date(SITE_DATE_MODIFIED);
+  const lastModifiedFor = getSitemapLastModifiedLookup();
+  const blogPosts = await getBlogSitemapEntries();
+  const blogPostDates = blogPosts.map((entry) =>
+    parseSitemapDate(entry.updatedAt || entry._updatedAt || entry.publishedAt),
+  );
 
   const staticEntries = routes.map(({ path, changeFrequency, priority }) => ({
-    url: path === "/" ? SITE_URL : `${SITE_URL}${path}`,
-    lastModified,
+    url: sitemapUrl(path),
+    lastModified:
+      path === "/blog"
+        ? latestDate([lastModifiedFor("/blog"), ...blogPostDates])
+        : lastModifiedFor(path),
     changeFrequency,
     priority,
   }));
 
-  const blogEntries = (await getBlogSitemapEntries()).map((entry) => ({
+  const blogEntries = blogPosts.map((entry) => ({
     url: `${SITE_URL}${entry.href}`,
-    lastModified: new Date(entry._updatedAt || entry.publishedAt || SITE_DATE_MODIFIED),
+    lastModified: parseSitemapDate(
+      entry.updatedAt || entry._updatedAt || entry.publishedAt,
+    ),
     changeFrequency: "weekly" as const,
     priority: 0.7,
   }));
 
   const careerEntries = getRoleSlugs().map((slug) => ({
     url: `${SITE_URL}/careers/${slug}`,
-    lastModified,
+    lastModified: lastModifiedFor(`/careers/${slug}`),
     changeFrequency: "monthly" as const,
     priority: 0.4,
   }));
 
-  return [...staticEntries, ...blogEntries, ...careerEntries];
+  const caseStudyEntries = getIndexableCaseStudies().map((study) => ({
+    url: `${SITE_URL}/case-studies/${study.slug}`,
+    lastModified: lastModifiedFor(`/case-studies/${study.slug}`),
+    changeFrequency: "monthly" as const,
+    priority: 0.75,
+  }));
+
+  return [...staticEntries, ...blogEntries, ...careerEntries, ...caseStudyEntries];
 }

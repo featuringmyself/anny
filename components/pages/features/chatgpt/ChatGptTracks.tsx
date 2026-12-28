@@ -9,6 +9,7 @@ import {
 import Image, { type StaticImageData } from "next/image";
 
 import { TalkToSalesButton } from "@/components/talk-to-sales";
+import { productShots } from "@/lib/product-shots";
 import mentionFrequency from "@/public/features/chatgpt/mention-frequency.webp";
 import recommendedActions from "@/public/features/chatgpt/recommended-actions.webp";
 
@@ -21,7 +22,8 @@ const visualFeatures = [
     description:
       "Track how often ChatGPT mentions your brand across AI search responses.",
     image: mentionFrequency,
-    alt: "Visibility bar chart and rankings table for brand mention frequency in ChatGPT",
+    alt: productShots.mentionFrequency.alt,
+    caption: productShots.mentionFrequency.caption,
     imageClassName: "h-auto w-full origin-top scale-[1.02]",
     wrapClassName: "mt-6 -mb-2 overflow-hidden",
   },
@@ -31,7 +33,8 @@ const visualFeatures = [
     description:
       "Dodox ranks each recommendation by expected impact, letting you know exactly what content to create or optimize.",
     image: recommendedActions,
-    alt: "Recommended action card with impact score and Todo, Skip, Done controls",
+    alt: productShots.recommendedActions.alt,
+    caption: productShots.recommendedActions.caption,
     imageClassName: "mx-auto h-auto w-[92%] max-w-md",
     wrapClassName: "mt-6 overflow-hidden",
   },
@@ -41,6 +44,7 @@ const visualFeatures = [
   description: string;
   image: StaticImageData;
   alt: string;
+  caption: string;
   imageClassName: string;
   wrapClassName: string;
 }>;
@@ -115,7 +119,9 @@ export default function ChatGptTracks() {
                 sizes="(max-width: 768px) 100vw, 45vw"
                 placeholder="blur"
               />
-              <figcaption className="sr-only">{feature.alt}</figcaption>
+              <figcaption className="mt-3 px-1 text-sm leading-relaxed text-zinc-500">
+                {feature.caption}
+              </figcaption>
             </figure>
           </FeatureCell>
         ))}

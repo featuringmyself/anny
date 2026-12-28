@@ -193,20 +193,32 @@ export async function getBlogPostSlugs(): Promise<string[]> {
 }
 
 export async function getBlogSitemapEntries(): Promise<
-  { href: string; _updatedAt?: string; publishedAt?: string }[]
+  {
+    href: string;
+    updatedAt?: string;
+    _updatedAt?: string;
+    publishedAt?: string;
+  }[]
 > {
   try {
     const data = await fetchPublished<
       {
         href?: string | null;
+        updatedAt?: string;
         _updatedAt?: string;
         publishedAt?: string;
       }[]
     >(SITEMAP_QUERY, {}, ["post"]);
     const entries = data ?? [];
     return entries.filter(
-      (entry): entry is { href: string; _updatedAt?: string; publishedAt?: string } =>
-        Boolean(entry.href),
+      (
+        entry,
+      ): entry is {
+        href: string;
+        updatedAt?: string;
+        _updatedAt?: string;
+        publishedAt?: string;
+      } => Boolean(entry.href),
     );
   } catch (error) {
     console.error("Failed to fetch blog sitemap entries from Sanity", error);
