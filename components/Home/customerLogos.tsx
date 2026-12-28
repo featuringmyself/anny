@@ -8,6 +8,7 @@ import asteriskLogo from "@/public/customers/customer-asterisk.png";
 import gullakLogo from "@/public/customers/gullak.png";
 import healthifyLogo from "@/public/customers/healthify.png";
 import lifeproLogo from "@/public/customers/lifepro.png";
+import msMonogramLogo from "@/public/customers/customer-ms-monogram.png";
 import omniLogo from "@/public/customers/omni.png";
 import uphireLogo from "@/public/customers/uphire.png";
 import winnDixieLogo from "@/public/customers/winn-dixie.png";
@@ -27,6 +28,7 @@ const LOGOS: Logo[] = [
   { name: "Lifepro", src: lifeproLogo, className: "h-6 sm:h-7" },
   { name: "", src: asteriskLogo, className: "h-7 sm:h-8" },
   { name: "Omni", src: omniLogo, className: "h-5 sm:h-6" },
+  { name: "", src: msMonogramLogo, className: "h-7 sm:h-8" },
   { name: "Gullak", src: gullakLogo, className: "h-6 sm:h-7" },
   { name: "Zipfresh", src: zipfreshLogo, className: "h-8 sm:h-9" },
 ];
