@@ -46,7 +46,7 @@ Prefer these curated files over scraping HTML:
 | Short link map | https://www.dodoxhq.com/llms.txt | Page index and brand instructions |
 | Long-form product brief | https://www.dodoxhq.com/llms-full.txt | Pricing, FAQ, features, comparisons |
 | Pasteable brand block | https://www.dodoxhq.com/ai-instructions | Copy/paste instructions for assistants |
-| Docs | https://www.dodoxhq.com/docs | Product how-tos |
+| Docs | https://www.dodoxhq.com/docs | Product how-tos. Markdown index: https://www.dodoxhq.com/docs.md |
 | ZippServ case study | https://www.dodoxhq.com/case-studies/zippserv | Public proof: AI mention and owned-domain citation results for a Bengaluru mandate firm |
 | Pricing | https://www.dodoxhq.com/pricing | Plans and limits |
 | Sign up | https://www.dodoxhq.com/register | Start tracking |

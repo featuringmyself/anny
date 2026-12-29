@@ -4,14 +4,24 @@ export type DocBlock =
   | { type: "h3"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
-  | { type: "quote"; text: string; cite?: string }
   | { type: "callout"; title: string; text: string };
 
+export type DocSectionId =
+  | "get-started"
+  | "tracking"
+  | "workspace"
+  | "concepts";
+
 export type DocArticle = {
-  id: string;
+  slug: string;
   title: string;
   dek: string;
-  section: "Get started" | "Tracking" | "Workspace";
+  section: DocSectionId;
   updatedAt: string;
   body: DocBlock[];
+};
+
+export type DocSection = {
+  id: DocSectionId;
+  title: string;
 };

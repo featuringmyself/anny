@@ -38,9 +38,8 @@
     ],
     "/docs": [
       "app/docs",
-      "components/pages/product/DocsHero.tsx",
-      "components/pages/product/DocsIndex.tsx",
-      "components/pages/product/docs"
+      "components/pages/docs",
+      "lib/docs"
     ],
     "/blog": [
       "app/blog/page.tsx",
