@@ -23,7 +23,7 @@ const columns = [
     links: [
       { label: "Docs", href: "/docs" },
       { label: "Blog", href: "/blog" },
-      { label: "ZippServ case study", href: "/case-studies/zippserv" },
+      { label: "Case studies", href: "/case-studies" },
       { label: "Pricing", href: "/pricing" },
       { label: "Changelog", href: "/changelog" },
     ],
@@ -102,7 +102,7 @@ export default function Footer() {
 
           <nav
             aria-label="Footer"
-            className="grid flex-1 grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-6"
+            className="grid flex-1 grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-10"
           >
             {columns.map((column) => (
               <div key={column.title}>
