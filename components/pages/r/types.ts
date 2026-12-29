@@ -70,8 +70,9 @@ export type ProspectReport = {
   preparedFor: string;
   role: string;
   dateLabel: string;
+  /** Public share / view URL opened by the walkthrough card. */
   videoEmbedUrl: string | null;
-  /** Public share / view URL shown as a fallback under the embed. */
+  /** Preferred destination when set; falls back to videoEmbedUrl. */
   videoFallbackUrl?: string | null;
   videoCaption?: string;
   videoHeading?: string;
