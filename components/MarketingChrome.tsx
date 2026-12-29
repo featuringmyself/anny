@@ -13,8 +13,6 @@ export function MarketingChrome({
   if (
     pathname.startsWith("/audits/") ||
     pathname.startsWith("/r/") ||
-    pathname.startsWith("/index/") ||
-    pathname === "/agencies" ||
     pathname === "/register"
   ) {
     return null;
