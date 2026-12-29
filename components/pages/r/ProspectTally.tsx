@@ -29,7 +29,7 @@ export default function ProspectTally({ report }: ProspectTallyProps) {
     <section aria-labelledby="tally-heading">
       <div className="px-6 py-10 md:px-12 md:py-14">
         <p className="mb-2 font-mono text-[11px] font-medium tracking-wide text-[#225864]/55 uppercase">
-          Block 1
+          Executive tally
         </p>
         <h2
           id="tally-heading"
@@ -53,7 +53,8 @@ export default function ProspectTally({ report }: ProspectTallyProps) {
               "px-6 py-6 md:px-8",
               index % 2 === 0 && "border-r border-[#225864]/12",
               index < 2 && "border-b border-[#225864]/12 md:border-b-0",
-              index < tally.stats.length - 1 && "md:border-r md:border-[#225864]/12",
+              index < tally.stats.length - 1 &&
+                "md:border-r md:border-[#225864]/12",
             )}
           >
             <p
@@ -69,7 +70,7 @@ export default function ProspectTally({ report }: ProspectTallyProps) {
         ))}
       </div>
 
-      <div className="grid gap-px bg-[#225864]/12 sm:grid-cols-3">
+      <div className="grid gap-px bg-[#225864]/12 sm:grid-cols-2 lg:grid-cols-3">
         {tally.peers.map((peer) => (
           <div key={peer.name} className="bg-white px-6 py-5 md:px-8">
             <p className="text-xs text-[#225864]/55">Peer frequency</p>

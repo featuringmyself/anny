@@ -35,15 +35,17 @@ export default function ProspectHero({ report }: ProspectHeroProps) {
 
       <div className="px-6 pb-10 pt-6 md:px-12 md:pb-14 md:pt-8">
         <p className="mb-3 font-mono text-[11px] font-medium tracking-wide text-[#225864]/70 uppercase">
-          Prepared for {report.preparedFor} · {report.role}
+          {report.hero.eyebrow}
         </p>
-        <h1 className="max-w-3xl text-3xl font-medium tracking-tight text-[#11333c] text-balance md:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
-          {report.company}
+        <p className="mb-4 text-sm text-[#5c6b73]">
+          Prepared for {report.preparedFor}, {report.role} · Live audit{" "}
+          {report.dateLabel}
+        </p>
+        <h1 className="max-w-4xl text-3xl font-medium tracking-tight text-[#11333c] text-balance md:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
+          {report.hero.headline}
         </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#5c6b73] text-balance md:text-lg">
-          Live AI shortlist audit across ChatGPT and Bing. How often buyer
-          prompts name {report.company}, and which third party sources own the
-          answers instead.
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#5c6b73] text-balance md:text-lg">
+          {report.hero.subheadline}
         </p>
         <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 text-sm sm:grid-cols-3">
           <div>

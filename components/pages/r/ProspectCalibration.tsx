@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
 import { rt } from "@/components/pages/audits/report-theme";
+import { Button } from "@/components/ui/button";
 
 import { captureProspectEvent } from "./capture";
 import type { ProspectReport } from "./types";
@@ -21,9 +21,6 @@ export default function ProspectCalibration({
     <section aria-labelledby="calibration-heading">
       <div className="px-6 py-10 md:px-12 md:py-14">
         <p className="mb-2 font-mono text-[11px] font-medium tracking-wide text-[#225864]/55 uppercase">
-          Block 5
-        </p>
-        <p className="text-sm font-medium text-[#225864]">
           {calibration.eyebrow}
         </p>
         <h2
@@ -45,7 +42,7 @@ export default function ProspectCalibration({
               <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#11333c] font-mono text-xs font-medium text-white">
                 {index + 1}
               </span>
-              <div>
+              <div className="min-w-0">
                 <p className="font-medium text-[#11333c]">{input.title}</p>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#5c6b73]">
                   {input.body}
@@ -107,13 +104,13 @@ export default function ProspectCalibration({
                 <span className="text-brand" aria-hidden>
                   ✓
                 </span>
-                Decide live on Dodox&apos;s ₹5k full AI visibility audit
+                Walk through closing the shortlist gaps
               </li>
               <li className="flex gap-2">
                 <span className="text-brand" aria-hidden>
                   ✓
                 </span>
-                No pressure either way
+                No deck and no obligation
               </li>
             </ul>
           </aside>

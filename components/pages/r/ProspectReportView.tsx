@@ -1,9 +1,13 @@
 import PatternStrip from "@/components/PatternStrip";
 
 import ProspectCalibration from "./ProspectCalibration";
-import ProspectDissected from "./ProspectDissected";
+import ProspectCitations from "./ProspectCitations";
+import ProspectDiy from "./ProspectDiy";
 import ProspectHero from "./ProspectHero";
-import ProspectOnSiteSeo from "./ProspectOnSiteSeo";
+import ProspectLanes from "./ProspectLanes";
+import ProspectOutreach from "./ProspectOutreach";
+import ProspectPeerMatrix from "./ProspectPeerMatrix";
+import ProspectSiteFindings from "./ProspectSiteFindings";
 import ProspectTally from "./ProspectTally";
 import ProspectTracking from "./ProspectTracking";
 import ProspectVideo from "./ProspectVideo";
@@ -25,11 +29,15 @@ export default function ProspectReportView({
         </p>
       </aside>
       <ProspectHero report={report} />
+      <ProspectOutreach report={report} />
       <ProspectTally report={report} />
       <ProspectVideo report={report} />
+      <ProspectLanes report={report} />
       <PatternStrip />
-      <ProspectDissected report={report} />
-      <ProspectOnSiteSeo report={report} />
+      <ProspectPeerMatrix report={report} />
+      <ProspectSiteFindings report={report} />
+      <ProspectCitations report={report} />
+      <ProspectDiy report={report} />
       <ProspectCalibration report={report} />
     </main>
   );

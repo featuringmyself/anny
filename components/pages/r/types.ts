@@ -6,7 +6,6 @@ export type ProspectPrompt = {
   prompt: string;
   engine: "chatgpt" | "bing";
   status: ProspectPromptStatus;
-  /** Firms named in the answer (for drawer context). */
   namedFirms: string[];
   note?: string;
 };
@@ -17,6 +16,12 @@ export type PeerFrequency = {
   total: number;
 };
 
+export type ScreenshotAsset = {
+  src: string;
+  alt: string;
+  caption?: string;
+};
+
 export type CitationCard = {
   source: string;
   title: string;
@@ -25,10 +30,34 @@ export type CitationCard = {
   diagnosis: string;
 };
 
-export type ScreenshotAsset = {
-  src: string;
-  alt: string;
-  caption?: string;
+export type CommercialLane = {
+  id: string;
+  name: string;
+  promptsTested: number;
+  cxsearchAppearances: number;
+  appearanceLabel: string;
+  peers: { firm: string; count: number; outOf: number }[];
+  takeaway: string;
+  winnability: string;
+  highlight?: "winnable" | "proven" | "priority";
+};
+
+export type PeerMatrixRow = {
+  dimension: string;
+  cxsearch: string;
+  stantonChase: string;
+  emaPartners: string;
+  boyden: string;
+};
+
+export type SiteFinding = {
+  title: string;
+  detail: string;
+};
+
+export type DiyLoophole = {
+  title: string;
+  body: string;
 };
 
 export type InternalInput = {
@@ -44,35 +73,77 @@ export type ProspectReport = {
   preparedFor: string;
   role: string;
   dateLabel: string;
-  /** Optional Loom / YouTube / native embed URL. Null omits the video block. */
   videoEmbedUrl: string | null;
   videoCaption?: string;
   metaTitle: string;
   metaDescription: string;
-  tally: {
+  hero: {
+    eyebrow: string;
     headline: string;
-    summary: string[];
-    stats: { label: string; value: string; tone?: "critical" | "warning" | "neutral" | "info" }[];
-    peers: PeerFrequency[];
-    bingNote: string;
+    subheadline: string;
   };
-  dissected: {
+  outreach: {
     eyebrow: string;
     headline: string;
     prompt: string;
-    whySelected: string;
-    whoWon: string;
-    whoWonFirms: string[];
-    outcome: string;
+    status: string;
+    firmsShown: string[];
+    bingNote: string;
+    whatHappened: string;
     screenshot: ScreenshotAsset;
-    outreachNote?: string;
-    outreachScreenshot?: ScreenshotAsset;
-    citations: CitationCard[];
   };
-  onSiteSeo: {
+  tally: {
+    headline: string;
+    summary: string[];
+    stats: {
+      label: string;
+      value: string;
+      tone?: "critical" | "warning" | "neutral" | "info";
+    }[];
+    peers: PeerFrequency[];
+    bingNote: string;
+  };
+  lanes: {
     eyebrow: string;
     headline: string;
-    paragraphs: string[];
+    intro: string;
+    items: CommercialLane[];
+  };
+  peerMatrix: {
+    eyebrow: string;
+    headline: string;
+    intro: string;
+    firms: string[];
+    rows: PeerMatrixRow[];
+    paradox: {
+      headline: string;
+      body: string;
+      left: { value: string; label: string };
+      right: { value: string; label: string };
+    };
+  };
+  siteFindings: {
+    eyebrow: string;
+    headline: string;
+    intro: string;
+    items: SiteFinding[];
+  };
+  citations: {
+    eyebrow: string;
+    headline: string;
+    intro: string;
+    prompt: string;
+    screenshot: ScreenshotAsset;
+    cards: CitationCard[];
+  };
+  diy: {
+    eyebrow: string;
+    headline: string;
+    loopholes: DiyLoophole[];
+  };
+  winnable: {
+    headline: string;
+    body: string;
   };
   calibration: {
     eyebrow: string;
