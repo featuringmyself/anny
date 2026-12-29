@@ -1,18 +1,12 @@
-import type { ProspectReport } from "../types";
-import { cxsearchProspectReport } from "./cxsearch";
-
-const reports: ProspectReport[] = [cxsearchProspectReport];
-
-export function getAllProspectReports(): ProspectReport[] {
-  return reports;
-}
-
-export function getProspectReportBySlug(
-  slug: string,
-): ProspectReport | undefined {
-  return reports.find((report) => report.slug === slug);
-}
-
-export function getProspectReportSlugs(): string[] {
-  return reports.map((report) => report.slug);
-}
+/**
+ * Compatibility shim. Canonical registry: `data/briefs/index.ts`.
+ */
+export {
+  getAllBriefs,
+  getBriefBySlug,
+  getBriefSlugs,
+  getAllProspectReports,
+  getProspectReportBySlug,
+  getProspectReportSlugs,
+} from "@/data/briefs";
+export type { BriefConfig } from "@/data/briefs";

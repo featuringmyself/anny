@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import ProspectReportView from "@/components/pages/r/ProspectReportView";
-import {
-  getProspectReportBySlug,
-  getProspectReportSlugs,
-} from "@/components/pages/r/data";
+import { getBriefBySlug, getBriefSlugs } from "@/data/briefs";
 import { SITE_NAME } from "@/lib/site";
 
 type PageProps = {
@@ -13,14 +10,14 @@ type PageProps = {
 };
 
 export function generateStaticParams() {
-  return getProspectReportSlugs().map((slug) => ({ slug }));
+  return getBriefSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const report = getProspectReportBySlug(slug);
+  const report = getBriefBySlug(slug);
 
   if (!report) {
     return {
@@ -41,7 +38,7 @@ export async function generateMetadata({
 
 export default async function ProspectReportPage({ params }: PageProps) {
   const { slug } = await params;
-  const report = getProspectReportBySlug(slug);
+  const report = getBriefBySlug(slug);
 
   if (!report) {
     notFound();
