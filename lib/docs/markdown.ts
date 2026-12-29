@@ -18,6 +18,8 @@ function blockToMarkdown(block: DocBlock): string {
       return block.items.map((item) => `- ${item}`).join("\n");
     case "ol":
       return block.items.map((item, index) => `${index + 1}. ${item}`).join("\n");
+    case "image":
+      return `![${block.alt}](${SITE_URL}${block.src})\n\n${block.caption}`;
     case "callout":
       return `> **${block.title}.** ${block.text}`;
     default:

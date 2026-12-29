@@ -84,19 +84,19 @@ export default async function DocArticlePage({ params }: PageProps) {
       <p className="text-sm font-medium tracking-wide text-[#025864]">
         {section?.title ?? "Docs"}
       </p>
-      <h1 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-balance text-[#025864] sm:text-4xl">
+      <h1 className="mt-3 max-w-4xl text-3xl font-semibold tracking-tight text-balance text-[#025864] sm:text-4xl">
         {article.title}
       </h1>
-      <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#2a3f44]">
+      <p className="mt-3 max-w-4xl text-base leading-relaxed text-[#2a3f44]">
         {article.dek}
       </p>
       <p className="mt-3 text-xs text-zinc-400">Updated {article.updatedAt}</p>
-      <div className="mt-8 max-w-2xl">
+      <div className="mt-8 max-w-4xl">
         <DocBody blocks={article.body} />
       </div>
       <nav
         aria-label="Adjacent docs"
-        className="mt-12 flex max-w-2xl flex-col gap-3 border-t border-zinc-100 pt-6 sm:flex-row sm:justify-between"
+        className="mt-12 flex max-w-4xl flex-col gap-3 border-t border-zinc-100 pt-6 sm:flex-row sm:justify-between"
       >
         {previous ? (
           <Link

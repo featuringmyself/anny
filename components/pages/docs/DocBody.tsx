@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import type { DocBlock } from "@/lib/docs/types";
 
 export default function DocBody({ blocks }: { blocks: DocBlock[] }) {
@@ -53,6 +55,25 @@ export default function DocBody({ blocks }: { blocks: DocBlock[] }) {
                   <li key={item}>{item}</li>
                 ))}
               </ol>
+            );
+          case "image":
+            return (
+              <figure
+                key={index}
+                className="overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50"
+              >
+                <Image
+                  src={block.src}
+                  alt={block.alt}
+                  width={block.width}
+                  height={block.height}
+                  className="h-auto w-full"
+                  sizes="(min-width: 1024px) 52rem, 100vw"
+                />
+                <figcaption className="border-t border-zinc-100 bg-white px-4 py-2.5 text-sm leading-relaxed text-zinc-500">
+                  {block.caption}
+                </figcaption>
+              </figure>
             );
           case "callout":
             return (
