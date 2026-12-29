@@ -1,5 +1,7 @@
 import { TalkToSalesButton } from "@/components/talk-to-sales";
 
+import { StartTrackingButton } from "./StartTrackingButton";
+
 export default function ChatGptCta() {
   return (
     <section className="border-b bg-zinc-950 px-6 py-14 text-white md:px-12 md:py-20">
@@ -10,10 +12,15 @@ export default function ChatGptCta() {
         Track visibility, sentiment, and citations, then act on ranked
         recommendations that improve how ChatGPT talks about you.
       </p>
-      <div className="mt-8">
+      <div className="mt-8 flex flex-wrap gap-3">
+        <StartTrackingButton
+          source="chatgpt-footer-cta"
+          className="px-5 text-white"
+        />
         <TalkToSalesButton
           size="lg"
-          className="bg-[#10A37F] px-5 text-white hover:bg-[#10A37F]/90"
+          variant="outline"
+          className="border-zinc-700 bg-transparent px-5 text-white hover:bg-zinc-900 hover:text-white"
           source="chatgpt-footer-cta"
         />
       </div>

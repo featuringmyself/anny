@@ -14,6 +14,7 @@ import mentionFrequency from "@/public/features/chatgpt/mention-frequency.webp";
 import recommendedActions from "@/public/features/chatgpt/recommended-actions.webp";
 
 import { FeatureCell, SectionEyebrow, SectionIntro } from "./shared";
+import { StartTrackingButton } from "./StartTrackingButton";
 
 const visualFeatures = [
   {
@@ -138,14 +139,14 @@ export default function ChatGptTracks() {
         ))}
       </div>
 
-      <div className="mt-10 flex justify-center">
+      <div className="mt-10 flex flex-wrap justify-center gap-3">
+        <StartTrackingButton source="chatgpt-tracks" className="px-5" />
         <TalkToSalesButton
           size="lg"
-          className="bg-[#10A37F] px-5 hover:bg-[#10A37F]/90"
+          variant="outline"
+          className="px-5"
           source="chatgpt-tracks"
-        >
-          Get started
-        </TalkToSalesButton>
+        />
       </div>
     </section>
   );
