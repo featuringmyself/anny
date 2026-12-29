@@ -10,36 +10,21 @@ export type ProspectPrompt = {
   note?: string;
 };
 
-export type PeerFrequency = {
-  name: string;
-  count: number;
-  total: number;
-};
-
 export type ScreenshotAsset = {
   src: string;
   alt: string;
   caption?: string;
 };
 
-export type CitationCard = {
-  source: string;
-  title: string;
-  published: string;
-  url: string;
-  diagnosis: string;
+export type MetricChip = {
+  value: string;
+  label: string;
+  tone?: "critical" | "warning" | "neutral" | "info";
 };
 
-export type CommercialLane = {
-  id: string;
-  name: string;
-  promptsTested: number;
-  cxsearchAppearances: number;
-  appearanceLabel: string;
-  peers: { firm: string; count: number; outOf: number }[];
-  takeaway: string;
-  winnability: string;
-  highlight?: "winnable" | "proven" | "priority";
+export type CostCard = {
+  title: string;
+  body: string;
 };
 
 export type PeerMatrixRow = {
@@ -50,14 +35,26 @@ export type PeerMatrixRow = {
   boyden: string;
 };
 
-export type SiteFinding = {
+export type SiteReceipt = {
   title: string;
   detail: string;
 };
 
-export type DiyLoophole = {
+export type Corridor = {
+  id: string;
+  name: string;
+  appearanceLabel: string;
+  peers: string;
+  takeaway: string;
+  spotlight?: boolean;
+};
+
+export type CitationCard = {
+  source: string;
   title: string;
-  body: string;
+  published: string;
+  url: string;
+  diagnosis: string;
 };
 
 export type InternalInput = {
@@ -77,83 +74,75 @@ export type ProspectReport = {
   videoCaption?: string;
   metaTitle: string;
   metaDescription: string;
+
   hero: {
-    eyebrow: string;
+    topLine: string;
     headline: string;
     subheadline: string;
+    metrics: MetricChip[];
   };
+
   outreach: {
-    eyebrow: string;
-    headline: string;
     prompt: string;
     status: string;
+    blindSpotTitle: string;
+    blindSpotBody: string;
     firmsShown: string[];
     bingNote: string;
-    whatHappened: string;
     screenshot: ScreenshotAsset;
   };
-  tally: {
-    headline: string;
-    summary: string[];
-    stats: {
-      label: string;
-      value: string;
-      tone?: "critical" | "warning" | "neutral" | "info";
-    }[];
-    peers: PeerFrequency[];
-    bingNote: string;
-  };
-  lanes: {
+
+  costs: {
     eyebrow: string;
     headline: string;
-    intro: string;
-    items: CommercialLane[];
+    cards: CostCard[];
   };
+
+  paradox: {
+    eyebrow: string;
+    headline: string;
+    left: { firm: string; value: string; detail: string; outcome: string };
+    right: { firm: string; value: string; detail: string; outcome: string };
+    takeaway: string;
+  };
+
   peerMatrix: {
     eyebrow: string;
     headline: string;
-    intro: string;
     firms: string[];
     rows: PeerMatrixRow[];
-    paradox: {
-      headline: string;
-      body: string;
-      left: { value: string; label: string };
-      right: { value: string; label: string };
-    };
   };
-  siteFindings: {
+
+  receipts: {
     eyebrow: string;
     headline: string;
-    intro: string;
-    items: SiteFinding[];
+    items: SiteReceipt[];
   };
-  citations: {
+
+  wedge: {
     eyebrow: string;
     headline: string;
-    intro: string;
+    pharmaInsight: string;
+    corridors: Corridor[];
+  };
+
+  diy: {
+    headline: string;
+    body: string;
     prompt: string;
     screenshot: ScreenshotAsset;
     cards: CitationCard[];
   };
-  diy: {
-    eyebrow: string;
-    headline: string;
-    loopholes: DiyLoophole[];
-  };
-  winnable: {
-    headline: string;
-    body: string;
-  };
-  calibration: {
+
+  close: {
     eyebrow: string;
     headline: string;
     intro: string;
     inputs: InternalInput[];
-    ctaHeadline: string;
     ctaBody: string;
     ctaLabel: string;
     ctaUrl: string;
   };
+
   prompts: ProspectPrompt[];
 };

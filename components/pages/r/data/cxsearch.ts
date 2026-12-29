@@ -12,22 +12,39 @@ export const cxsearchProspectReport: ProspectReport = {
   dateLabel: "29 December 2026",
   videoEmbedUrl: null,
   videoCaption:
-    "90 second walkthrough for Senthil: why Stanton Chase, EMA Partners, and Boyden win AI shortlists while CxSearch is missing",
-  metaTitle: "Dodox AI Visibility Diagnostic for CxSearch Global Partners",
+    "90 second walkthrough for Senthil: why peers own AI shortlists while CxSearch is missing",
+  metaTitle: "Dodox Private Brief for CxSearch Global Partners",
   metaDescription:
-    "Private AI visibility diagnostic and peer competitor teardown for Narasimhalu Senthil at CxSearch Global Partners. Live ChatGPT and Bing audit from 29 December 2026.",
+    "Private AI visibility brief for Narasimhalu Senthil at CxSearch Global Partners. Live ChatGPT and Bing diagnostic from 29 December 2026.",
+
   hero: {
-    eyebrow: "AI Visibility Diagnostic and Peer Competitor Teardown",
-    headline:
-      "Why Stanton Chase, EMA Partners and Boyden Win AI Executive Search Shortlists While CxSearch Does Not",
+    topLine:
+      "Private Brief for Narasimhalu Senthil · CxSearch Global Partners · 29 December 2026",
+    headline: "914 published articles. 1 AI shortlist.",
     subheadline:
-      "A live diagnostic across 18 executive search buyer prompts on ChatGPT, 4 cross checks on Bing, and a side by side teardown of cxsearch.com and its third party authority footprint against three realistic peer firms.",
+      "Your team is already publishing every week. Here is why Stanton Chase, EMA Partners, and Boyden still own your AI shortlists, and the two uncontested corridors sitting right on top of your Bengaluru and New Jersey offices.",
+    metrics: [
+      {
+        value: "1 of 18",
+        label: "ChatGPT shortlists (secondary Pharma table only)",
+        tone: "critical",
+      },
+      { value: "0 of 4", label: "Bing shortlists", tone: "critical" },
+      {
+        value: "9 of 18",
+        label: "Stanton Chase and EMA Partners",
+        tone: "warning",
+      },
+      { value: "6 of 18", label: "Boyden", tone: "warning" },
+    ],
   },
+
   outreach: {
-    eyebrow: "Starting with the exact prompt from our email",
-    headline: "Transformational leaders, tested live",
     prompt: "Find an executive search firm for transformational leaders",
     status: "Absent on both ChatGPT and Bing",
+    blindSpotTitle: "The 4 hub local map blind spot",
+    blindSpotBody:
+      "ChatGPT surfaced Mumbai office links and local map cards for Stanton Chase, Boyden, and Amrop. CxSearch operates in Bengaluru, Mumbai, Pune, and New Jersey, yet has zero city office pages and zero office addresses in schema, so AI cannot match CxSearch to local buyer searches.",
     firmsShown: [
       "Egon Zehnder",
       "Russell Reynolds Associates",
@@ -37,126 +54,51 @@ export const cxsearchProspectReport: ProspectReport = {
       "Odgers",
       "Boyden",
     ],
-    bingNote: "Boyden appeared on Bing; CxSearch did not.",
-    whatHappened:
-      "This is the exact prompt referenced in our email. Even though cxsearch.com states on its homepage that CxSearch partners with organizations to hire transformational leadership, ChatGPT recommended Egon Zehnder, Russell Reynolds, Amrop, Stanton Chase, and Heidrick & Struggles, and paired those names with Mumbai office links and local business map cards. Under Stanton Chase, ChatGPT explicitly noted that the firm positions itself around finding transformational leaders and linked its Mumbai office page directly.",
+    bingNote: "On Bing for the same prompt, Boyden appeared while CxSearch did not.",
     screenshot: {
       src: `${SHOT}/q01_chatgpt_answer.png`,
-      alt: "ChatGPT answer for find an executive search firm for transformational leaders, showing peer firms and Mumbai map cards while omitting CxSearch",
-      caption: "Live ChatGPT answer for the outreach prompt (q01)",
+      alt: "ChatGPT answer for find an executive search firm for transformational leaders, showing peer firms with Mumbai map cards and omitting CxSearch",
+      caption: "Live ChatGPT answer for the exact outreach prompt (q01)",
     },
   },
-  tally: {
-    headline: "The 3 line tally",
-    summary: [
-      "Across 18 live ChatGPT buyer prompts spanning CxSearch Global Partners core practices, every single prompt returned a shortlist of named executive search firms.",
-      "CxSearch Global Partners ranked first 0 times, appeared once in a secondary specialist table for Pharma and Healthcare in India, and was absent in 17 of 18 prompts (94.4 percent). On Bing across the top 4 prompts, CxSearch appeared 0 of 4 times while Boyden appeared 4 of 4.",
-      "This is not a Big 5 monopoly: mid sized networks and Indian boutiques won shortlist slots consistently, led by Stanton Chase (9 of 18), EMA Partners (9 of 18), Odgers (9 of 18), Gladwin (9 of 18), Boyden (6 of 18), and ABC Consultants (6 of 18).",
-    ],
-    stats: [
-      { label: "Rank #1 on ChatGPT", value: "0", tone: "critical" },
-      { label: "Named on ChatGPT", value: "1 of 18", tone: "warning" },
-      { label: "Absent on ChatGPT", value: "17 of 18", tone: "critical" },
-      { label: "Named on Bing", value: "0 of 4", tone: "critical" },
-    ],
-    peers: [
-      { name: "Stanton Chase", count: 9, total: 18 },
-      { name: "EMA Partners", count: 9, total: 18 },
-      { name: "Odgers", count: 9, total: 18 },
-      { name: "Gladwin", count: 9, total: 18 },
-      { name: "Boyden", count: 6, total: 18 },
-      { name: "ABC Consultants", count: 6, total: 18 },
-    ],
-    bingNote:
-      "Bing cross check on the 4 highest intent prompts: CxSearch Global Partners 0 of 4. Boyden 4 of 4.",
-  },
-  lanes: {
-    eyebrow: "Practice by practice visibility map",
-    headline: "18 live prompts across 4 commercial lanes",
-    intro:
-      "Grouped by the corridors that matter commercially for CxSearch. Two lanes are wide open for a credible specialist firm.",
-    items: [
+
+  costs: {
+    eyebrow: "Why this gap costs money",
+    headline: "Two hidden costs, even if you never rely on inbound SEO",
+    cards: [
       {
-        id: "transformational_csuite",
-        name: "Transformational Leadership and India C Suite Retained Search",
-        promptsTested: 4,
-        cxsearchAppearances: 0,
-        appearanceLabel: "0 of 4",
-        peers: [
-          { firm: "Stanton Chase", count: 3, outOf: 4 },
-          { firm: "EMA Partners", count: 3, outOf: 4 },
-          { firm: "Boyden", count: 3, outOf: 4 },
-          { firm: "Amrop", count: 3, outOf: 4 },
-          { firm: "Odgers", count: 2, outOf: 4 },
-        ],
-        takeaway:
-          "High value retained C suite and PE portfolio mandates are where peers capture immediate buyer mindshare. On the boutique retained search prompt alone, 8 mid sized and Indian boutiques were shortlisted while CxSearch was omitted.",
-        winnability: "High priority, competitive peer lane",
-        highlight: "priority",
+        title: "Inbound RFP shortlists",
+        body: "Boards, CEOs, and PE operating partners asking AI for a retained shortlist never see CxSearch in 17 of 18 commercial prompts.",
       },
       {
-        id: "data_ai_tech",
-        name: "Data, Analytics, AI and Bengaluru Tech Leadership",
-        promptsTested: 3,
-        cxsearchAppearances: 0,
-        appearanceLabel: "0 of 3",
-        peers: [
-          { firm: "Gladwin", count: 2, outOf: 3 },
-          { firm: "Purple Quarter", count: 2, outOf: 3 },
-          { firm: "Stanton Chase", count: 1, outOf: 3 },
-          { firm: "Odgers", count: 1, outOf: 3 },
-          { firm: "Native", count: 1, outOf: 3 },
-        ],
-        takeaway:
-          "Neither Boyden nor EMA Partners appeared once in this lane. Specialist Indian firms like Gladwin, Purple Quarter, and Native won the non Big 5 slots. For a Bengaluru headquartered firm with a dedicated Data, Analytics and AI practice, this is one of the cleanest winnable lanes.",
-        winnability: "Most immediately winnable lane",
-        highlight: "winnable",
-      },
-      {
-        id: "cross_border_us_sales",
-        name: "India to US Cross Border and North America Growth Leadership",
-        promptsTested: 4,
-        cxsearchAppearances: 0,
-        appearanceLabel: "0 of 4",
-        peers: [
-          { firm: "Stanton Chase", count: 2, outOf: 4 },
-          { firm: "EMA Partners", count: 1, outOf: 4 },
-          { firm: "Boyden", count: 1, outOf: 4 },
-          { firm: "Odgers", count: 1, outOf: 4 },
-          { firm: "Accord", count: 1, outOf: 4 },
-        ],
-        takeaway:
-          "On North America sales leadership for Indian IT services and B2B CRO hiring, zero mid sized peers broke into the shortlist and ChatGPT defaulted solely to the Big 5. With offices spanning Bengaluru, Mumbai, Pune, and New Jersey plus 80 cross border appointments, CxSearch sits on an uncontested peer corridor.",
-        winnability: "Uncontested peer corridor",
-        highlight: "winnable",
-      },
-      {
-        id: "board_interim_sectors",
-        name: "Board Services, Interim CXO and Sector Practices",
-        promptsTested: 7,
-        cxsearchAppearances: 1,
-        appearanceLabel: "1 of 7",
-        peers: [
-          { firm: "Gladwin", count: 6, outOf: 7 },
-          { firm: "EMA Partners", count: 5, outOf: 7 },
-          { firm: "Odgers", count: 5, outOf: 7 },
-          { firm: "ABC Consultants", count: 5, outOf: 7 },
-          { firm: "Stanton Chase", count: 3, outOf: 7 },
-          { firm: "Boyden", count: 2, outOf: 7 },
-        ],
-        takeaway:
-          "Mid sized and Indian boutiques dominate sector and board shortlists here. CxSearch already broke into Pharma and Healthcare in India alongside EMA Partners, Native, and Gladwin, proving the firm can earn shortlist slots wherever external sector corroboration exists.",
-        winnability: "Proven winnable (already 1 of 7)",
-        highlight: "proven",
+        title: "Silent pitch and candidate due diligence",
+        body: "Even on warm partner pitches and passive CXO outreach your partners are already running, senior candidates and boards quietly ask ChatGPT to vet the firm against Stanton Chase and Boyden. Being invisible silently drags down conversion on work your team already earned.",
       },
     ],
   },
+
+  paradox: {
+    eyebrow: "Act 3",
+    headline: "The content paradox",
+    left: {
+      firm: "CxSearch Global Partners",
+      value: "914",
+      detail: "published blog posts (4 between 23 and 29 December 2026 through Christmas week)",
+      outcome: "1 of 18 AI shortlists",
+    },
+    right: {
+      firm: "EMA Partners India",
+      value: "0",
+      detail: "homepage JSON LD schema",
+      outcome: "9 of 18 AI shortlists (tying Stanton Chase, ahead of Boyden)",
+    },
+    takeaway:
+      "You do not have a publishing budget problem. You already have an active content engine running every week; redirecting even a fraction of that existing effort from general management commentary into corroborated third party proof and clean office pages is far smarter than starting from scratch.",
+  },
+
   peerMatrix: {
-    eyebrow: "Side by side peer competitor teardown",
-    headline:
-      "What separates CxSearch from Stanton Chase, EMA Partners, and Boyden",
-    intro:
-      "Verified live on 29 December 2026. Instead of comparing CxSearch to Korn Ferry or Egon Zehnder, we tore down the exact signals that separate CxSearch Global Partners from three realistic peers winning your shortlists.",
+    eyebrow: "Peer teardown",
+    headline: "CxSearch vs the three peers winning your shortlists",
     firms: [
       "CxSearch Global Partners",
       "Stanton Chase",
@@ -165,114 +107,134 @@ export const cxsearchProspectReport: ProspectReport = {
     ],
     rows: [
       {
-        dimension: "ChatGPT shortlist rate (18 prompts)",
-        cxsearch: "1 of 18 (5.6 percent; secondary table in Pharma only)",
-        stantonChase: "9 of 18 (50.0 percent)",
-        emaPartners: "9 of 18 (50.0 percent)",
-        boyden: "6 of 18 (33.3 percent; 4 of 4 on Bing)",
+        dimension: "AI shortlist share",
+        cxsearch: "1 of 18 ChatGPT (secondary Pharma only); 0 of 4 Bing",
+        stantonChase: "9 of 18 ChatGPT",
+        emaPartners: "9 of 18 ChatGPT",
+        boyden: "6 of 18 ChatGPT; 4 of 4 Bing",
       },
       {
-        dimension: "Global association directory",
-        cxsearch: "AESA member (aesa.info); not listed on AESC",
-        stantonChase: "Active AESC member with frequent aesc.org member news",
-        emaPartners: "Active AESC member with aesc.org India and global coverage",
-        boyden: "Active AESC member with aesc.org thought leadership and news",
-      },
-      {
-        dimension: "Industry rankings and major guides",
-        cxsearch:
-          "Absent from Hunt Scanlon and Forbes lists; basic profiles on Clutch and RevenueBase",
-        stantonChase:
-          "Hunt Scanlon Global 40, Forbes company profile, regular Hunt Scanlon coverage",
-        emaPartners:
-          "Hunt Scanlon Select Guide profile and recurring expansion and acquisition coverage",
+        dimension: "Association and rankings",
+        cxsearch: "AESA member; absent from AESC, Hunt Scanlon, and Forbes lists",
+        stantonChase: "AESC member; Hunt Scanlon Global 40; Forbes profile",
+        emaPartners: "AESC member; Hunt Scanlon Select Guide; NSE listing press",
         boyden:
-          "Forbes World's Best Executive Recruiting Firms (ranked No. 8 on inaugural list) and Hunt Scanlon Select Guide",
+          "AESC member; Forbes World's Best Executive Recruiting Firms (No. 8); Hunt Scanlon Select Guide",
       },
       {
-        dimension: "Recent business press and milestone velocity",
+        dimension: "Independent buyer guides",
+        cxsearch: "Absent from HCMNext and Hire22 (both November 2026)",
+        stantonChase: "Listed on HCMNext Top 10 India",
+        emaPartners: "Listed on HCMNext Top 10 India",
+        boyden: "Listed on HCMNext Top 10 India",
+      },
+      {
+        dimension: "Business press velocity",
         cxsearch:
-          "Older Economic Times articles (partner appointment and Prospect Partners merger); minimal recent third party press",
+          "Older Economic Times coverage; minimal recent third party press",
         stantonChase:
-          "Ongoing global leadership studies, India country case studies, Economic Times and AESC coverage",
+          "Ongoing leadership studies, India case studies, Economic Times and AESC coverage",
         emaPartners:
-          "First executive search firm listed on NSE India (January 2025) plus Taggd acquisition; wide Business Standard, Hunt Scanlon, and AESC press",
+          "NSE India listing (January 2025), Taggd acquisition, Business Standard and Hunt Scanlon press",
         boyden:
-          "Sustained global leadership trend reports, Forbes features, and 80th anniversary press",
+          "Sustained leadership reports, Forbes features, 80th anniversary press",
       },
       {
-        dimension: "Independent Indian buyer guides cited by AI",
-        cxsearch: "Absent from HCMNext (November 2026) and Hire22 (November 2026)",
-        stantonChase: "Listed on HCMNext Top 10 India guide",
-        emaPartners: "Listed on HCMNext Top 10 India guide",
-        boyden: "Listed on HCMNext Top 10 India guide",
-      },
-      {
-        dimension: "Dedicated India city office pages",
-        cxsearch: "None; offices live only on a single Contact Us page",
+        dimension: "Dedicated city office pages",
+        cxsearch: "None; offices only on a single Contact Us page",
         stantonChase:
           "Dedicated city pages (Mumbai, Bengaluru) with local address and ProfessionalService schema",
-        emaPartners:
-          "Dedicated India domain (emapartners.in) alongside its global network site",
-        boyden: "Dedicated Boyden India hub (boyden.com/india/) with city presence",
+        emaPartners: "Dedicated India domain (emapartners.in) plus global network site",
+        boyden: "Dedicated Boyden India hub with city presence",
       },
       {
-        dimension: "Machine readable schema and entity links",
+        dimension: "Machine readable structure",
         cxsearch:
-          "Basic Organization JSON LD with zero office address, no LocalBusiness schema, and only 4 social sameAs links",
+          "Basic Organization JSON LD; no office address; no LocalBusiness schema",
         stantonChase:
           "Organization plus ProfessionalService JSON LD with foundingDate and Wikipedia sameAs",
         emaPartners:
           "Zero homepage JSON LD (proves third party authority outweighs schema alone)",
         boyden:
-          "EmploymentAgency JSON LD with knowsAbout linking directly to Wikipedia Executive Search and Interim Management",
+          "EmploymentAgency JSON LD with knowsAbout linking to Wikipedia Executive Search",
       },
     ],
-    paradox: {
-      headline: "The content volume paradox",
-      body: "cxsearch.com already has 914 published blog posts, including articles from this week, yet earned 1 shortlist appearance. EMA Partners India has zero homepage JSON LD and still wins 9 of 18 prompts. Publishing more posts on your own site is clearly not the bottleneck.",
-      left: { value: "914", label: "CxSearch blog posts · 1 shortlist" },
-      right: { value: "0", label: "EMA homepage JSON LD · 9 shortlists" },
-    },
   },
-  siteFindings: {
-    eyebrow: "Live technical and content teardown",
-    headline: "Four concrete findings on cxsearch.com",
-    intro:
-      "Verified live on 29 December 2026. Calm facts about crawl and structure, not a critique of the brand.",
+
+  receipts: {
+    eyebrow: "Live receipts on cxsearch.com",
+    headline: "Three findings verified on 29 December 2026",
     items: [
       {
-        title: "914 published blog posts yet 1 shortlist appearance",
+        title: "Mislabeled and duplicate practice URLs",
         detail:
-          "cxsearch.com already publishes frequently, with 914 posts in its post sitemap including articles dated 23, 24, 28, and 29 December 2026. Most cover general management commentary rather than practice specific buyer proof. This confirms that publishing more blog posts on cxsearch.com is not the missing lever.",
+          "/executive-search/ renders a Board Services heading while /executive-search-2/ holds Executive Search (alongside /board-services-2/ and /risk-management-grc/).",
       },
       {
-        title: "Duplicate core practice URLs and mislabeled pages in the sitemap",
+        title: "Crawl noise in the live sitemap",
         detail:
-          "The live page sitemap (89 URLs) indexes duplicate versions of core practices: /executive-search/ alongside /executive-search-2/, /board-services/ alongside /board-services-2/, /risk-management/ alongside /risk-management-grc/, and three separate healthcare pages. Even more striking, /executive-search/ currently displays a Board Services partner heading while /executive-search-2/ holds the actual Executive Search overview.",
+          "Unused store and test URLs (/shop/, /cart/, /checkout/, /test-job-lisiting/) sit indexed in sitemap-page.xml alongside core practices.",
       },
       {
-        title: "Unfinished test and unused ecommerce pages exposed to crawlers",
+        title: "Empty headings and zero city pages",
         detail:
-          "The live page sitemap indexes /shop/, /cart/, /checkout/, /my-account/, /new-check/, and /test-job-lisiting/, while sitemap.xml exposes internal WordPress theme and code snippet sitemaps. Crawlers waste budget on clutter instead of clean practice and office entities.",
-      },
-      {
-        title: "Empty H1 headings, unbranded page titles, and missing city pages",
-        detail:
-          "Core pages including /executive-search/, /executive-search-2/, /who-are-we/, and /geography-focus/ render empty H1 tags and omit CxSearch from their title tags. There are no dedicated Bengaluru, Mumbai, Pune, or New Jersey office pages, and Organization schema carries no office addresses. On the transformational leaders prompt, ChatGPT rewarded firms with clear city pages and local business profiles.",
+          "Core practice pages render empty H1 tags and unbranded title tags, and none of CxSearch's four hubs (Bengaluru, Mumbai, Pune, New Jersey) have dedicated office pages.",
       },
     ],
   },
-  citations: {
-    eyebrow: "Citation proof",
-    headline: "The third party guides ChatGPT actually pulls",
-    intro:
-      "On the retained C suite India prompt, ChatGPT shortlisted peers and cited independent buyer guides. HCMNext and Hire22 recur across prompts because they sit on top of a wider AESC and Hunt Scanlon consensus layer, not because a firm emailed one blog.",
+
+  wedge: {
+    eyebrow: "The smart wedge",
+    headline: "Two uncontested corridors sitting on your moat",
+    pharmaInsight:
+      "Out of 18 prompts, AI only surfaced CxSearch in one narrow vertical (q15 Pharma India), not on broad slogans like transformational leadership where 50 firms say the exact same thing.",
+    corridors: [
+      {
+        id: "cross_border",
+        name: "India to US Cross Border and North America Growth",
+        appearanceLabel: "0 of 4",
+        peers: "Stanton Chase 2/4 · EMA Partners 1/4 · Boyden 1/4",
+        takeaway:
+          "On North America IT services sales (q07) and B2B CRO hiring (q08), zero mid sized peers appeared at all: a wide open corridor sitting directly on top of CxSearch's Bengaluru and New Jersey physical footprint.",
+        spotlight: true,
+      },
+      {
+        id: "data_ai",
+        name: "Data, Analytics and AI Leadership",
+        appearanceLabel: "0 of 3",
+        peers: "Gladwin 2/3 · Purple Quarter 2/3 · Native 1/3",
+        takeaway:
+          "Neither Boyden nor EMA Partners appeared once; Indian specialist boutiques took the non Big 5 slots, proving this is not a Big 5 monopoly.",
+        spotlight: true,
+      },
+      {
+        id: "transformational",
+        name: "Transformational and India C Suite",
+        appearanceLabel: "0 of 4",
+        peers: "Stanton Chase 3/4 · EMA Partners 3/4 · Boyden 3/4 · Amrop 3/4",
+        takeaway:
+          "High value retained C suite and PE portfolio mandates are where peers capture immediate buyer mindshare today.",
+      },
+      {
+        id: "board_sector",
+        name: "Board, Interim CXO and Sector",
+        appearanceLabel: "1 of 7",
+        peers:
+          "Gladwin 6/7 · EMA Partners 5/7 · Odgers 5/7 · ABC Consultants 5/7",
+        takeaway:
+          "CxSearch's lone Pharma appearance proves the firm can earn shortlist slots wherever external sector corroboration exists.",
+      },
+    ],
+  },
+
+  diy: {
+    headline: "Neither article #915 nor one off blog outreach moves this",
+    body: "AI cross checks corroborated consensus across association directories, rankings, press, and verified office footprints across ChatGPT, Bing, Gemini, and Perplexity. A single own site claim or isolated blog mention without surrounding corroboration gets filtered out as noise.",
     prompt: "Best retained executive search firms in India for C suite hiring",
     screenshot: {
       src: `${SHOT}/q02_chatgpt_answer.png`,
-      alt: "ChatGPT answer for best retained executive search firms in India for C suite hiring, naming peer firms and omitting CxSearch Global Partners",
-      caption: "Live ChatGPT answer for the dissected money prompt (q02)",
+      alt: "ChatGPT answer for best retained executive search firms in India for C suite hiring, naming peer firms and omitting CxSearch",
+      caption: "Dissected money prompt (q02)",
     },
     cards: [
       {
@@ -281,7 +243,7 @@ export const cxsearchProspectReport: ProspectReport = {
         published: "Updated 17 November 2026",
         url: "https://www.hcmnext.com/feeds/blog/top-10-executive-search-firms-in-india",
         diagnosis:
-          "A structured comparison table and quick answer block naming 10 firms with verified India office cities and founding years. It puts Stanton Chase and Boyden alongside EMA Partners India, ABC Consultants, and the five global majors. CxSearch Global Partners is absent.",
+          "Structured Top 10 India guide naming Stanton Chase, Boyden, EMA Partners India, ABC Consultants, and the global majors. CxSearch Global Partners is absent.",
       },
       {
         source: "Hire22.ai",
@@ -289,53 +251,36 @@ export const cxsearchProspectReport: ProspectReport = {
         published: "Published 7 November 2026",
         url: "https://www.hire22.ai/blog/executive-search-firms-india/",
         diagnosis:
-          "An independent buyer guide comparing India offices, usual mandates, and retained versus contingency fee models across Egon Zehnder, Spencer Stuart, Heidrick & Struggles, Korn Ferry, ABC Consultants, and EMA Partners India. CxSearch Global Partners is absent.",
+          "Independent buyer guide comparing India offices and fee models across global majors, ABC Consultants, and EMA Partners India. CxSearch Global Partners is absent.",
       },
     ],
   },
-  diy: {
-    eyebrow: "Dual DIY preemption",
-    headline: "Why neither website edits nor one off blog outreach will fix this",
-    loopholes: [
-      {
-        title: "Rewriting cxsearch.com copy or publishing more blogs will not move shortlists",
-        body: "Your homepage already says retained executive search and transformational leadership, and your site already hosts 914 blog posts. Even more telling, EMA Partners India has zero JSON LD schema on its homepage and still wins 9 of 18 prompts. Cleaning up duplicate pages and adding office structure removes technical friction, but AI engines do not trust a firm simply because its own website makes a claim.",
-      },
-      {
-        title: "Emailing one or two HR blogs to get listed will not move shortlists either",
-        body: "Independent buyer guides like HCMNext (updated November 2026) and Hire22 (November 2026) show up repeatedly in ChatGPT citations because they reinforce a much wider layer of third party evidence. AI answer engines cross check corroborated consensus across dozens of independent signals: association directories, industry rankings, business press, practice specific mentions, and local office verification across ChatGPT, Bing, Gemini, and Perplexity. A single blog mention without surrounding corroboration gets filtered out as noise.",
-      },
-    ],
-  },
-  winnable: {
-    headline: "Why this is genuinely winnable for CxSearch Global Partners",
-    body: "The shortlist data proves buyers are not only shown the Big 5. Mid sized networks and Indian peer boutiques won shortlist slots across every single lane: Stanton Chase (9 of 18), EMA Partners (9 of 18), Odgers (9 of 18), Gladwin (9 of 18), Boyden (6 of 18), ABC Consultants (6 of 18), Native (3 of 18), and 3P Consultants (3 of 18). CxSearch already earned a spot in Pharma and Healthcare in India, and two of your strongest commercial lanes (Data, Analytics and AI leadership in India, plus India to US cross border and North America sales leadership) are wide open for a credible specialist firm.",
-  },
-  calibration: {
+
+  close: {
     eyebrow: "Public vs internal boundary",
-    headline: "Three inputs only your partners hold",
+    headline: "Three inputs only your partners know",
     intro:
-      "Everything on this page comes purely from public AI queries, live site inspection, and external footprint research. To turn this diagnosis into a practical roadmap for CxSearch Global Partners, only your partners can supply three internal inputs:",
+      "Everything on this page comes from public AI queries, live site inspection, and external footprint research. Mapping a fix needs three internal inputs:",
     inputs: [
       {
-        title: "Priority revenue practices for the next 12 months",
-        body: "Which two or three corridors matter most commercially right now (for example, India C suite retained search, Data and AI leadership, or India to US North America growth mandates) so effort focuses where mandate fees are highest.",
+        title: "Priority revenue corridors",
+        body: "Which 2 or 3 corridors carry the highest mandate fees over the next 12 months.",
       },
       {
-        title: "Confidentiality safe mandate proof",
-        body: "Which anonymized search outcomes, partner domain credentials, and cross border placements can be referenced publicly in third party commentary without breaching client confidentiality.",
+        title: "Confidentiality safe proof",
+        body: "Which anonymized placement outcomes can be referenced externally without breaching client discretion.",
       },
       {
-        title: "Target buyer geographies and partner spokespeople",
-        body: "Which offices (Bengaluru, Mumbai, Pune, New Jersey) and which practice partners should anchor external authority so AI engines associate the right partners with the right buyer prompts.",
+        title: "Office and partner anchors",
+        body: "Which offices and practice partners should anchor external authority across buyer prompts.",
       },
     ],
-    ctaHeadline: "Book a 10 minute calibration call",
     ctaBody:
-      "If this teardown brings useful clarity and you would like to walk through what closing these gaps would look like for CxSearch Global Partners, you are welcome to book a 10 minute calibration conversation. No deck and no obligation.",
-    ctaLabel: "Book a 10 minute calibration call",
+      "If this teardown brings useful clarity, grab 10 minutes to walk through what owning those two corridors would look like for CxSearch Global Partners. No deck and no obligation.",
+    ctaLabel: "Book 10 minutes",
     ctaUrl: "https://cal.com/dodox/quick-chat",
   },
+
   prompts: [
     {
       id: "q01",

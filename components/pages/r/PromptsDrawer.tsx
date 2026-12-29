@@ -64,7 +64,7 @@ export default function PromptsDrawer({
         }}
       >
         <span className="text-sm font-medium text-[#225864]">
-          View all 18 tested buyer prompts
+          Inspect all 18 live buyer prompts
         </span>
         <ChevronDown
           className={cn(
