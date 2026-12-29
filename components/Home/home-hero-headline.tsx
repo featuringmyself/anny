@@ -15,9 +15,8 @@ export default function HomeHeroHeadline() {
       id="home-hero-heading"
       className="mt-8 w-full max-w-3xl text-center text-3xl leading-[1.12] font-bold tracking-tight sm:text-4xl md:text-[3.1rem] md:leading-[1.08]"
       style={{ color: brand.heading }}
+      aria-label={HOME_HERO_HEADLINE}
     >
-      <span className="sr-only">{HOME_HERO_HEADLINE}</span>
-
       <span aria-hidden="true" className="block">
         <span className="block sm:inline">Get cited in </span>
         <RotatingModelName />

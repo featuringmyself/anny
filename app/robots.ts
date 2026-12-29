@@ -36,12 +36,7 @@ const AI_BOTS = [
   "cohere-ai",
 ] as const;
 
-const CASE_STUDY_DISALLOW = [
-  "/case-studies/life-pro-fitness",
-  "/case-studies/winn-dixie",
-] as const;
-
-const DISALLOW = ["/api/", "/audits/", "/r/", ...CASE_STUDY_DISALLOW] as const;
+const DISALLOW = ["/api/", "/audits/", "/r/"] as const;
 
 /**
  * Extra Allow prefixes for AI bots are signals (GEO / citation surfaces), not a

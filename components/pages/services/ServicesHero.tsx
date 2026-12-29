@@ -155,10 +155,8 @@ export default function ServicesHero() {
         <h1
           id="services-hero-heading"
           className="text-4xl font-bold text-balance text-[#225864] md:text-6xl"
+          aria-label={`Monitor and boost your brand's visibility on ${AI_MODELS_PHRASE}`}
         >
-          <span className="sr-only">
-            Monitor and boost your brand&apos;s visibility on {AI_MODELS_PHRASE}
-          </span>
           <span aria-hidden="true">
             Monitor &amp; Boost Your Brand&apos;s Visibility on{" "}
             <RotatingModelName />

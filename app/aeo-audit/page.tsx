@@ -33,7 +33,7 @@ import { SITE_URL } from "@/lib/site";
 const PATH = "/aeo-audit";
 /** Public launch of the Audit offer page. */
 const DATE_PUBLISHED = "2026-10-01";
-const DATE_MODIFIED = "2026-10-22";
+const DATE_MODIFIED = "2026-12-29";
 
 const title = `AEO / GEO Audit Report: Why AI Doesn't Recommend You | Dodox`;
 const description = `AEO, GEO, and AI SEO audit: how ${AI_MODELS_PHRASE} answer for your category — who gets named, why competitor pages get cited, and the ranked plan that gets you onto the shortlist. ${AUDIT_FIX_PROMPTS} prompts, ${AUDIT_FIX_TURNAROUND}. ₹5,000 India · $100 worldwide.`;

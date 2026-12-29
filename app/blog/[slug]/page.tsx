@@ -18,6 +18,19 @@ import {
 } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
+function preferredCanonical(value: string) {
+  const absolute = absoluteUrl(value);
+  try {
+    const url = new URL(absolute);
+    if (url.hostname === "dodoxhq.com") {
+      url.hostname = "www.dodoxhq.com";
+    }
+    return url.toString();
+  } catch {
+    return absolute;
+  }
+}
+
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
@@ -42,7 +55,9 @@ export async function generateMetadata({
   const title = post.seo?.title || `${post.title} · ${SITE_NAME}`;
   const description = post.seo?.description || post.excerpt || "";
   const image = ogImageUrl(post.seo?.image || post.coverImage, post.title);
-  const canonicalPath = post.seo?.canonicalUrl || `/blog/${post.slug}`;
+  const canonicalPath = preferredCanonical(
+    post.seo?.canonicalUrl || `/blog/${post.slug}`,
+  );
   const noIndex = Boolean(post.seo?.noIndex);
 
   const metadata = pageMetadata({
@@ -60,7 +75,9 @@ export async function generateMetadata({
     authors: post.author?.name ? [{ name: post.author.name }] : undefined,
     alternates: {
       ...metadata.alternates,
-      canonical: post.seo?.canonicalUrl || absoluteUrl(`/blog/${post.slug}`),
+      canonical: preferredCanonical(
+        post.seo?.canonicalUrl || absoluteUrl(`/blog/${post.slug}`),
+      ),
       types: {
         "application/rss+xml": absoluteUrl("/rss.xml"),
         "text/markdown": absoluteUrl(`/blog/${post.slug}.md`),
@@ -98,8 +115,11 @@ export default async function BlogPostPage({ params }: PageProps) {
   }
 
   const schemaPost = seoPost ?? article;
-  const canonical = absoluteUrl(
-    schemaPost.seo?.canonicalUrl || `/blog/${schemaPost.slug}`,
+  const canonical = preferredCanonical(
+    schemaPost.seo?.canonicalUrl || absoluteUrl(`/blog/${schemaPost.slug}`),
+  );
+  const authorSameAs = (schemaPost.author?.sameAs ?? []).filter(
+    (url) => url.trim().length > 0,
   );
   const image = ogImageUrl(
     schemaPost.seo?.image || schemaPost.coverImage,
@@ -140,7 +160,8 @@ export default async function BlogPostPage({ params }: PageProps) {
                 "@type": "Person",
                 name: schemaPost.author.name,
                 description: schemaPost.author.bio || undefined,
-                sameAs: schemaPost.author.sameAs || undefined,
+                url: absoluteUrl("/about"),
+                sameAs: authorSameAs.length > 0 ? authorSameAs : undefined,
               }
             : { "@id": `${SITE_URL}#organization` },
           publisher: { "@id": `${SITE_URL}#organization` },
