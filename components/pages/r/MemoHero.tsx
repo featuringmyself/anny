@@ -5,6 +5,7 @@ import logoImg from "@/public/logo.png";
 import { cn } from "@/lib/utils";
 
 import PromptsDrawer from "./PromptsDrawer";
+import ProspectVideo from "./ProspectVideo";
 import ScreenshotLightbox from "./ScreenshotLightbox";
 import type { ProspectReport } from "./types";
 
@@ -64,6 +65,8 @@ export default function MemoHero({ report }: MemoHeroProps) {
           {hero.subheadline}
         </p>
       </div>
+
+      <ProspectVideo report={report} />
 
       <div className="grid grid-cols-2 border-y border-[#225864]/12 md:grid-cols-4">
         {hero.metrics.map((metric, index) => (

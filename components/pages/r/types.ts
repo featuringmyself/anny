@@ -71,7 +71,10 @@ export type ProspectReport = {
   role: string;
   dateLabel: string;
   videoEmbedUrl: string | null;
+  /** Public share / view URL shown as a fallback under the embed. */
+  videoFallbackUrl?: string | null;
   videoCaption?: string;
+  videoHeading?: string;
   metaTitle: string;
   metaDescription: string;
 

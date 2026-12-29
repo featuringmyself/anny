@@ -1,4 +1,4 @@
-/** Build a responsive iframe src for Loom, YouTube, or a direct embed URL. */
+/** Build a responsive iframe src for Loom, YouTube, Google Drive, or a direct embed URL. */
 export function toProspectVideoEmbedSrc(url: string): string | null {
   const trimmed = url.trim();
   if (!trimmed) return null;
@@ -32,6 +32,13 @@ export function toProspectVideoEmbedSrc(url: string): string | null {
         id = parsed.searchParams.get("v");
       }
       return id ? `https://www.youtube.com/embed/${id}?rel=0` : null;
+    }
+
+    if (host === "drive.google.com") {
+      const fileMatch = parsed.pathname.match(/^\/file\/d\/([^/]+)/);
+      if (fileMatch?.[1]) {
+        return `https://drive.google.com/file/d/${fileMatch[1]}/preview`;
+      }
     }
 
     // Already an embeddable URL (native player page, Vimeo embed, etc.).
