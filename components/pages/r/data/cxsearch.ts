@@ -11,12 +11,11 @@ export const cxsearchProspectReport: ProspectReport = {
   role: "Founding Managing Partner",
   dateLabel: "29 December 2026",
   videoEmbedUrl:
-    "https://drive.google.com/file/d/1P0NnVR4LGFjrpFXLqxKZNReSQiMdOjW-/preview",
+    "https://drive.google.com/file/d/1P0NnVR4LGFjrpFXLqxKZNReSQiMdOjW-/view?usp=sharing",
   videoFallbackUrl:
     "https://drive.google.com/file/d/1P0NnVR4LGFjrpFXLqxKZNReSQiMdOjW-/view?usp=sharing",
-  videoHeading: "Watch the walkthrough",
-  videoCaption:
-    "A short walkthrough for Senthil: why peers own AI shortlists while CxSearch is missing, and the two corridors sitting on your moat.",
+  videoHeading: "914 published articles. 1 AI shortlist.",
+  videoCaption: "Walkthrough for Narasimhalu Senthil",
   metaTitle: "Dodox Private Brief for CxSearch Global Partners",
   metaDescription:
     "Private AI visibility brief for Narasimhalu Senthil at CxSearch Global Partners. Live ChatGPT and Bing diagnostic from 29 December 2026.",
