@@ -24,7 +24,15 @@ export const docArticles: DocArticle[] = [
       { type: "h2", text: "1. Create an account" },
       {
         type: "p",
-        text: "Go to app.dodoxhq.com/register. Sign up with a work email, or use Continue with Google with a work Google account. Consumer Google accounts are rejected. AI Monitoring is free for the first month, and no credit card is required.",
+        text: "Go to app.dodoxhq.com/register. Enter a work email, then choose a password. The form asks for at least 6 characters; the account is created only when the password has at least 8 characters, including a letter and a number. You can also use Sign up with Google with a work Google account. Personal email providers are rejected. AI Monitoring is free for the first month, and no credit card is required.",
+      },
+      {
+        type: "image",
+        src: "/docs/app-register.webp",
+        alt: "Dodox register screen asking for a work email",
+        caption: "Register at app.dodoxhq.com. The first step asks for a work email, or Sign up with Google.",
+        width: 1440,
+        height: 960,
       },
       { type: "h2", text: "2. Add your brand" },
       {
@@ -34,10 +42,11 @@ export const docArticles: DocArticle[] = [
       {
         type: "ol",
         items: [
-          "Enter the website, then confirm the brand name and description. Dodox tries to fill these from the site.",
-          "Choose the primary market and language for buyer prompts.",
-          "Wait while Dodox analyzes the site and suggests competitors and prompts.",
-          "Accept, edit, or dismiss those suggestions, then finish.",
+          "Enter the website. If you signed in with a work email, Dodox can prefill that domain.",
+          "On About, confirm the brand description. Dodox tries to fill it from the site. The description is optional.",
+          "Choose the country and language for buyer prompts.",
+          "Wait on Analyze while Dodox finds competitors and writes prompts. The screen estimates 30–90 seconds.",
+          "On Review, accept or dismiss suggestions, then choose Open workspace. That starts the first ChatGPT capture.",
         ],
       },
       { type: "h2", text: "3. Read the first results" },
@@ -52,6 +61,14 @@ export const docArticles: DocArticle[] = [
           "Open Mentions to read each captured answer.",
           "Open Sources to see which URLs the models cited.",
         ],
+      },
+      {
+        type: "image",
+        src: "/docs/app-overview.webp",
+        alt: "Dodox Overview with visibility, competitor rankings, and cited sources",
+        caption: "Overview after tracking has results: visibility, competitor rank, cited domains, and source mix.",
+        width: 2400,
+        height: 1309,
       },
       {
         type: "callout",
@@ -75,20 +92,36 @@ export const docArticles: DocArticle[] = [
       {
         type: "ul",
         items: [
-          "Register or log in with email and password.",
-          "Continue with Google works for work accounts. Personal Google domains are blocked.",
-          "Forgot password and reset password are on the app login screens.",
+          "Register or log in with a work email. After the email step, login asks for the password. Forgot password? is on that password step.",
+          "Login offers Continue with Google. Register offers Sign up with Google. Both expect a work account. Personal email providers are blocked.",
+          "A new password must be at least 8 characters and include a letter and a number.",
         ],
+      },
+      {
+        type: "image",
+        src: "/docs/app-login.webp",
+        alt: "Dodox sign-in screen asking for a work email",
+        caption: "Sign in at app.dodoxhq.com/login. Personal providers such as Gmail and Yahoo are not allowed.",
+        width: 1440,
+        height: 960,
+      },
+      {
+        type: "image",
+        src: "/docs/app-reset-password.webp",
+        alt: "Dodox reset password screen asking for a work email",
+        caption: "Reset your password from the login password step. The app emails a reset link if an account exists.",
+        width: 1440,
+        height: 960,
       },
       { type: "h2", text: "Onboarding steps" },
       {
         type: "ol",
         items: [
           "Brand. Enter the website you want to track. If you signed in with a work email, Dodox can prefill the domain from that address.",
-          "About. Confirm or edit the brand name and description. You can skip if the pulled copy is wrong.",
-          "Region. Choose the primary country and language used for buyer prompts. You can change these later in Settings.",
-          "Analyze. Dodox reads the site and prepares competitor and prompt suggestions. This step can take a few minutes.",
-          "Review. Accept or dismiss suggested prompts, add competitors, then finish. Finishing creates the organization and opens the app.",
+          "About. Confirm or edit the brand description. Dodox tries to fill it from the site. The description is optional, and Continue moves on.",
+          "Region. Choose the country and language used for buyer prompts. You can change these later in Settings.",
+          "Analyze. Dodox finds peer competitors, writes discovery prompts, and creates the workspace. The screen estimates 30–90 seconds.",
+          "Review. Use the Competitors and Prompts tabs to accept or dismiss suggestions, then choose Open workspace. That opens the app and starts the first ChatGPT capture.",
         ],
       },
       {
@@ -203,7 +236,7 @@ export const docArticles: DocArticle[] = [
       { type: "h2", text: "Schedules" },
       {
         type: "p",
-        text: "On Models, enable a live engine and choose how often it runs: daily, weekly, monthly, or custom. Custom schedules use weekdays, and a monthly schedule uses a day of the month. You can also start a run from Prompts or Overview when you need results sooner.",
+        text: "On Models, enable a live engine and choose how often it runs: Daily, Weekly, Monthly, or Custom. Weekly asks for a day of the week. Custom asks for one or more weekdays. Monthly asks for a day of the month. You can also start a run from Prompts with Run now when you need results sooner.",
       },
       {
         type: "callout",
@@ -237,11 +270,19 @@ export const docArticles: DocArticle[] = [
       { type: "h2", text: "Filters and first run" },
       {
         type: "p",
-        text: "Switch the time grain between daily, weekly, and monthly. When more than one engine is enabled, filter Overview to ChatGPT, AI Overview, or all. On the first run, Overview walks through setup until answers are captured and scored. If capture fails, retry from the tracking banner.",
+        text: "Switch the time grain between Daily, Weekly, and Monthly. When more than one engine is enabled, filter Overview to ChatGPT, AI Overview, or All models. On the first run, Overview walks through setup until answers are captured and scored. If capture fails, retry from the tracking banner.",
       },
       {
         type: "p",
         text: "Use Mentions when you need the answer text, and Sources when you need the URLs behind those answers.",
+      },
+      {
+        type: "image",
+        src: "/docs/app-overview.webp",
+        alt: "Dodox Overview showing visibility score, rankings, and sources",
+        caption: "Overview is the workspace home. The sidebar lists Mentions, Prompts, Sources, Search Console, and Models.",
+        width: 2400,
+        height: 1309,
       },
     ],
   },
@@ -259,7 +300,7 @@ export const docArticles: DocArticle[] = [
       { type: "h2", text: "Read the feed" },
       {
         type: "p",
-        text: "Each row is one answer. Filter by brand, engine, and date. The row shows the prompt, the engine, an excerpt, the brand's position when the answer ranks names, and a sentiment score.",
+        text: "Each row is one answer. Filter by brand mentioned, model, and capture date: All time, Last 7 days, or Last 30 days. With mentions keeps answers that name a tracked brand. The row shows the prompt, the engine, an excerpt, the brand's position when the answer ranks names, and a sentiment score.",
       },
       {
         type: "ul",
@@ -272,7 +313,7 @@ export const docArticles: DocArticle[] = [
       { type: "h2", text: "Export" },
       {
         type: "p",
-        text: "Export downloads the current Mentions list as a CSV. The file is built from the rows loaded in the app, so apply filters before you export if you only need one engine or date range.",
+        text: "Export in the header downloads Mentions as a CSV. The file includes captured answers for the workspace, up to 2,000 rows. It does not apply the brand, model, date, or With mentions filters on the page.",
       },
     ],
   },
@@ -290,7 +331,7 @@ export const docArticles: DocArticle[] = [
       { type: "h2", text: "Views and gaps" },
       {
         type: "p",
-        text: "Switch between domains and URLs. Filter by engine and date range. Turn on the gap filter to focus on sources that show up for competitors while your brand or domain is missing.",
+        text: "Switch between domains and URLs. Filter by type, model, and date. Turn on Gap analysis to focus on sources that show up for competitors while your brand or domain is missing.",
       },
       {
         type: "ul",
@@ -304,15 +345,23 @@ export const docArticles: DocArticle[] = [
       {
         type: "ol",
         items: [
-          "Open Sources and turn on the gap filter.",
-          "Sort for domains that appear on more than one prompt or engine.",
-          "Export the list as CSV and use it for outreach, a page refresh, or a comparison update.",
+          "Open Sources and turn on Gap analysis.",
+          "Look for domains that appear on more than one prompt or engine.",
+          "Use Export in the header if you need a CSV. That download is the domains list with Gap analysis off, so copy gap rows from the page when you only need those.",
         ],
       },
       {
         type: "callout",
         title: "Owned pages still count",
         text: "If competitor product or comparison pages are cited and yours are not, check that those pages are crawlable and state the facts a model can quote.",
+      },
+      {
+        type: "image",
+        src: "/docs/app-overview.webp",
+        alt: "Cited domains and source mix on the Dodox Overview",
+        caption: "Overview already lists cited domains and the source mix. Sources is the full list, with a domains or URLs view and Gap analysis.",
+        width: 2400,
+        height: 1309,
       },
     ],
   },
@@ -365,7 +414,7 @@ export const docArticles: DocArticle[] = [
       { type: "h2", text: "Your brand" },
       {
         type: "p",
-        text: "Edit the own brand in Settings. Set the name buyers use, the marketing domain, comma-separated aliases, an optional logo URL, and a short description.",
+        text: "Brands lists your brand and competitors, and you can edit a listed brand there. Settings is the own-brand form for the name buyers use, the marketing domain, comma-separated aliases, an optional logo URL, and a short description.",
       },
       {
         type: "ul",
@@ -401,7 +450,7 @@ export const docArticles: DocArticle[] = [
       {
         type: "ol",
         items: [
-          "Create tags and topics on Tags.",
+          "Create tags and topics on Tags & topics.",
           "Assign them when you add or edit a prompt.",
           "Keep names short and stable, such as Consideration, Comparison, or Pricing.",
         ],
@@ -451,7 +500,16 @@ export const docArticles: DocArticle[] = [
         type: "p",
         text: "Alerts notify the workspace when tracking moves. An owner creates, edits, and deletes rules on Alerts. Other members can view the rules.",
       },
-      { type: "h2", text: "Rule types" },
+      { type: "h2", text: "What the form shows" },
+      {
+        type: "p",
+        text: "The create form lists four types: Mention spike, Sentiment drop, New competitor, and Rank change. Channels are Email, Webhook, and Slack. Each rule also has a threshold and an enabled switch.",
+      },
+      { type: "h2", text: "What the product accepts" },
+      {
+        type: "p",
+        text: "A new rule saves only for Visibility drop, Competitor surge, or New citation, delivered by email or a webhook URL. Those three types are the ones the workspace can fire. Slack is not a saved channel.",
+      },
       {
         type: "ul",
         items: [
@@ -460,15 +518,10 @@ export const docArticles: DocArticle[] = [
           "New citation: fire when a new cited source appears.",
         ],
       },
-      { type: "h2", text: "Delivery" },
-      {
-        type: "p",
-        text: "Send a rule to email, or to a webhook URL. Each rule has a numeric threshold and an enabled switch. Disable a rule during a known migration or campaign if you do not want the noise.",
-      },
       {
         type: "callout",
-        title: "Channels that save",
-        text: "The API accepts email and webhook. Use one of those channels when you create a rule.",
+        title: "If a new rule does not save",
+        text: "The types and the Slack channel on the form are rejected when you save, so a rule created from the current form does not save. A rule that is already saved can be disabled during a known migration or campaign if you do not want the noise.",
       },
     ],
   },
@@ -486,7 +539,7 @@ export const docArticles: DocArticle[] = [
       { type: "h2", text: "Connect" },
       {
         type: "p",
-        text: "Open Search Console and connect the Google account that can read the property. Admins and owners can manage the connection. After it connects, choose the site.",
+        text: "Open Search Console and connect the Google account that can read the property. Owners and admins can manage the connection. After it connects, choose the site.",
       },
       { type: "h2", text: "What the page shows" },
       {
@@ -500,7 +553,7 @@ export const docArticles: DocArticle[] = [
       },
       {
         type: "p",
-        text: "Each of those sections can export a CSV. Disconnect from the connection bar if the workspace should stop reading that property.",
+        text: "Performance, Appearances, and AEO bridge can export a CSV. Index and crawl lists sitemaps and does not export. Disconnect from the connection bar if the workspace should stop reading that property.",
       },
     ],
   },
@@ -536,7 +589,7 @@ export const docArticles: DocArticle[] = [
       { type: "h2", text: "Projects" },
       {
         type: "p",
-        text: "Use Projects, or the switcher in the sidebar, to move between organizations. Each project keeps its own brands, prompts, and billing usage.",
+        text: "Use Projects to open a workspace you belong to, or choose New workspace to create an organization with your own brand. Each project keeps its own brands, prompts, and billing usage.",
       },
     ],
   },
@@ -560,14 +613,14 @@ export const docArticles: DocArticle[] = [
       {
         type: "ul",
         items: [
-          "Mentions: the current mentions list.",
-          "Sources: the current sources list.",
-          "Search Console: performance, appearances, and the AEO bridge, after a property is connected.",
+          "Mentions: Export in the header downloads captured answers, up to 2,000 rows. Page filters are not applied.",
+          "Sources: Export in the header downloads the domains list with Gap analysis off.",
+          "Search Console: Performance, Appearances, and AEO bridge, after a property is connected.",
         ],
       },
       {
         type: "p",
-        text: "Exports are generated in the browser from the data already loaded. Filter the page first if the CSV should cover one engine, brand, or date range.",
+        text: "These CSV files are built in the browser. Search Console exports follow the section you export from.",
       },
     ],
   },
@@ -585,7 +638,7 @@ export const docArticles: DocArticle[] = [
       { type: "h2", text: "Mention" },
       {
         type: "p",
-        text: "A mention is a captured answer that names the own brand or an alias. Visibility is the share of tracked answers that contain that mention. Answers where the engine did not name you count against the score.",
+        text: "A mention is a captured answer that names the own brand or an alias. Overview labels the share of tracked answers that contain that mention as Visibility Score. Answers where the engine did not name you count against the score.",
       },
       { type: "h2", text: "Citation" },
       {
@@ -612,6 +665,14 @@ export const docArticles: DocArticle[] = [
         type: "callout",
         title: "Compare engines separately",
         text: "ChatGPT and AI Overview can disagree on the same prompt. Treat a gap on one engine as its own problem.",
+      },
+      {
+        type: "image",
+        src: "/docs/app-overview.webp",
+        alt: "Visibility Score and competitor ranking on Dodox Overview",
+        caption: "Overview shows the Visibility Score beside sentiment, position, and the competitor ranking.",
+        width: 2400,
+        height: 1309,
       },
     ],
   },

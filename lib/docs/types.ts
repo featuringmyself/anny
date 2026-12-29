@@ -4,7 +4,15 @@ export type DocBlock =
   | { type: "h3"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
-  | { type: "callout"; title: string; text: string };
+  | { type: "callout"; title: string; text: string }
+  | {
+      type: "image";
+      src: string;
+      alt: string;
+      caption: string;
+      width: number;
+      height: number;
+    };
 
 export type DocSectionId =
   | "get-started"
