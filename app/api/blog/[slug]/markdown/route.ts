@@ -1,43 +1,10 @@
 import { getBlogPost } from "@/lib/blog/content";
+import { portableTextToMarkdown } from "@/lib/blog/portable-text-markdown";
 import { SITE_URL } from "@/lib/site";
 
 type RouteProps = {
   params: Promise<{ slug: string }>;
 };
-
-function portableTextToMarkdown(body: unknown): string {
-  if (!Array.isArray(body)) return "";
-
-  return body
-    .map((block) => {
-      if (!block || typeof block !== "object") return "";
-      const typed = block as {
-        _type?: string;
-        style?: string;
-        listItem?: string;
-        children?: { text?: string }[];
-        caption?: string;
-        alt?: string;
-      };
-
-      if (typed._type === "image") {
-        return `![${typed.alt || typed.caption || "Image"}](${SITE_URL})`;
-      }
-
-      const text = Array.isArray(typed.children)
-        ? typed.children.map((child) => child.text || "").join("")
-        : "";
-
-      if (typed.listItem === "bullet") return `- ${text}`;
-      if (typed.listItem === "number") return `1. ${text}`;
-      if (typed.style === "h2") return `## ${text}`;
-      if (typed.style === "h3") return `### ${text}`;
-      if (typed.style === "blockquote") return `> ${text}`;
-      return text;
-    })
-    .filter(Boolean)
-    .join("\n\n");
-}
 
 export async function GET(_request: Request, { params }: RouteProps) {
   const { slug } = await params;
@@ -60,7 +27,7 @@ export async function GET(_request: Request, { params }: RouteProps) {
       ? `- Category: ${post.categories[0].title}`
       : null,
     "",
-    portableTextToMarkdown(post.body),
+    portableTextToMarkdown(post.body, SITE_URL),
     "",
     "---",
     "",

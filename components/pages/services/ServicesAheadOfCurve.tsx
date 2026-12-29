@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const HEADING = "#225864";
 const BADGE_FG = "#93E85F";
 const BODY = "#5c6b73";
@@ -47,9 +49,17 @@ export default function ServicesAheadOfCurve() {
           <p>
             While others focus only on Google optimization, we&apos;re already
             helping clients get referenced and recommended by AI search platforms
-            like ChatGPT and Google AI Overview. The result? Businesses working
-            with Dodox grow 47% faster, not because we keep up with change, but
-            because we stay ahead of it.
+            like ChatGPT and Google AI Overview. In the published{" "}
+            <Link
+              href="/case-studies/zippserv"
+              className="underline decoration-[#225864]/40 underline-offset-2 hover:decoration-[#225864]"
+            >
+              ZippServ AI visibility case study
+            </Link>
+            , visibility rose 6.6× over 3 months from an August diagnostic. The
+            August audit used a different sample, so that lift is directional.
+            Across 629 captured ChatGPT and Google AI Overview answers, ZippServ
+            was mentioned in 60.4% and zippserv.com was cited in 49.1%.
           </p>
         </div>
       </div>

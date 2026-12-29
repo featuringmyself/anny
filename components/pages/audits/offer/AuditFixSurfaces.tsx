@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { brand } from "@/components/Home/brand";
 import ProductShotFigure from "@/components/product-shot-figure";
@@ -109,6 +110,23 @@ export default function AuditFixSurfaces() {
           </li>
         ))}
       </ol>
+
+      <p
+        className="mx-auto max-w-3xl px-4 pb-8 text-center text-[13px] font-medium leading-relaxed sm:px-6 sm:pb-16 sm:text-base"
+        style={{ color: brand.body }}
+      >
+        The ZippServ engagement started from an August diagnostic. Later tracking
+        is in the{" "}
+        <Link
+          href="/case-studies/zippserv"
+          className="underline decoration-[#025864]/40 underline-offset-2 hover:decoration-[#025864]"
+        >
+          ZippServ AI visibility case study
+        </Link>
+        : 60.4% mention rate and 49.1% owned-domain citations across 629 captured
+        answers. The 6.6× lift from that August diagnostic is directional, because
+        the August audit used a different sample.
+      </p>
     </section>
   );
 }

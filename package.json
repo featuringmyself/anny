@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:markdown": "node --experimental-strip-types scripts/check-portable-text-markdown.mjs",
     "dodo:setup-audit": "node scripts/setup-dodo-audit-products.mjs"
   },
   "dependencies": {

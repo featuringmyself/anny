@@ -9,6 +9,7 @@ const columns = [
     title: "Company",
     links: [
       { label: "Home", href: "/" },
+      { label: "About", href: "/about" },
       { label: "Careers", href: "/careers" },
       { label: "Services", href: "/services" },
       { label: "Audit", href: "/aeo-audit" },
@@ -22,6 +23,7 @@ const columns = [
     links: [
       { label: "Docs", href: "/docs" },
       { label: "Blog", href: "/blog" },
+      { label: "ZippServ case study", href: "/case-studies/zippserv" },
       { label: "Pricing", href: "/pricing" },
       { label: "Changelog", href: "/changelog" },
     ],

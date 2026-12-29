@@ -32,7 +32,12 @@ export default function PricingPage() {
     <main className="flex flex-col gap-3 px-3 py-3 pb-3 sm:gap-4 sm:px-4 sm:pb-4">
       <JsonLd
         data={{
-          ...webpageJsonLd({ path: "/pricing", title, description }),
+          ...webpageJsonLd({
+            path: "/pricing",
+            title,
+            description,
+            dateModified: "2026-12-29",
+          }),
           offers: pricingOffersJsonLd(),
         }}
       />

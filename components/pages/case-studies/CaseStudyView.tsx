@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import PatternStrip from "@/components/PatternStrip";
 import { TalkToSalesButton } from "@/components/talk-to-sales";
@@ -36,10 +37,53 @@ function Figure({ figure }: { figure: CaseStudyFigure }) {
   );
 }
 
+const MARKDOWN_LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
+
+function LinkedText({ text }: { text: string }) {
+  const nodes: ReactNode[] = [];
+  let lastIndex = 0;
+
+  for (const match of text.matchAll(MARKDOWN_LINK)) {
+    const index = match.index ?? 0;
+    if (index > lastIndex) {
+      nodes.push(text.slice(lastIndex, index));
+    }
+    const href = match[2];
+    const label = match[1];
+    const external = /^https?:\/\//i.test(href);
+    nodes.push(
+      external ? (
+        <a
+          key={`${href}-${index}`}
+          href={href}
+          className="underline decoration-[#2462ff]/40 underline-offset-2 hover:decoration-[#2462ff]"
+        >
+          {label}
+        </a>
+      ) : (
+        <Link
+          key={`${href}-${index}`}
+          href={href}
+          className="underline decoration-[#2462ff]/40 underline-offset-2 hover:decoration-[#2462ff]"
+        >
+          {label}
+        </Link>
+      ),
+    );
+    lastIndex = index + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    nodes.push(text.slice(lastIndex));
+  }
+
+  return nodes.length > 0 ? nodes : text;
+}
+
 function Prose({ children }: { children: string }) {
   return (
     <p className="text-[15px] leading-[1.75] text-zinc-600 md:text-base">
-      {children}
+      <LinkedText text={children} />
     </p>
   );
 }
@@ -193,7 +237,14 @@ export default function CaseStudyView({ study }: CaseStudyViewProps) {
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-500 text-balance md:text-xl">
             {study.dek}
           </p>
-          <p className="mt-8 text-sm tabular-nums text-zinc-400">
+          <p className="mt-6 text-sm text-zinc-500">
+            By{" "}
+            <Link href="/about" className="underline underline-offset-2 hover:text-zinc-800">
+              Rudra Narayan Ghosh
+            </Link>
+            , Founder
+          </p>
+          <p className="mt-2 text-sm tabular-nums text-zinc-400">
             Last updated {study.lastUpdated}
           </p>
         </div>
@@ -427,7 +478,7 @@ export default function CaseStudyView({ study }: CaseStudyViewProps) {
                   key={paragraph.slice(0, 48)}
                   className="text-[15px] leading-relaxed text-zinc-400 md:text-base"
                 >
-                  {paragraph}
+                  <LinkedText text={paragraph} />
                 </p>
               ))}
             </div>

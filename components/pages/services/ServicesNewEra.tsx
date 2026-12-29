@@ -38,12 +38,12 @@ export default function ServicesNewEra() {
           id="services-new-era-heading"
           className="mt-7 max-w-3xl text-3xl leading-[1.2] font-bold tracking-tight text-white sm:text-4xl md:text-[2.75rem] md:leading-[1.18]"
         >
-          <span className="block">SEO is as Outdated as</span>
+          <span className="block">SEO still matters.</span>
           <span
             className="inline-block -rotate-2 rounded-md px-3.5 whitespace-nowrap"
             style={{ backgroundColor: STICKER_BG, color: STICKER_FG }}
           >
-            Dial-up Internet
+            AI answers are separate
           </span>
         </h2>
 

@@ -8,7 +8,9 @@ export const zippservCaseStudy: CaseStudy = {
     "How Dodox helped ZippServ get recognised for what it does today",
   dek: "When a business changes direction, its online identity does not always change with it. Dodox helped ZippServ become visible - and accurately described - for its current developer marketing and sales mandate work.",
   category: "Real estate · Sales mandates",
-  lastUpdated: "Dec 2026",
+  lastUpdated: "29 Dec 2026",
+  datePublished: "2026-12-24",
+  dateModified: "2026-12-29",
   seo: {
     title: "ZippServ AI Visibility Case Study | Dodox",
     description:
@@ -16,10 +18,9 @@ export const zippservCaseStudy: CaseStudy = {
     index: true,
   },
   intro: [
-    "Search engines and AI systems can continue drawing on older information, even when the company has moved into a different market.",
-    "That was the challenge facing ZippServ, a Bengaluru-based real estate marketing and sales mandate partner for developers.",
-    "As ZippServ's AEO/GEO partner, Dodox worked over 3 months to strengthen how AI systems understood, described, and recommended the company based on its current services. Visibility rose 6.6× from the August diagnostic. Across 629 captured answers from ChatGPT and Google AI Overview, ZippServ appeared in 60.4% of responses. Its own website was cited in 49.1% of all captured answers.",
-    "These results were achieved through work on ZippServ's own digital presence, without a campaign to build third-party mentions or citations.",
+    "ZippServ is a Bengaluru-based real estate marketing and sales mandate partner for developers. AI answers had kept describing an earlier PropTech business. Over 3 months, Dodox worked on ZippServ's own site so models could describe the current services.",
+    "From 28 October to 16 December 2026, across 629 captured ChatGPT and Google AI Overview answers to 26 prompts, ZippServ was named in 60.4% of responses and zippserv.com was cited in 49.1%. Visibility was 6.6× an August 2026 diagnostic, when ChatGPT cited ZippServ in 1 of 11 discovery prompts. That lift is directional: the August audit used a different sample and measurement approach.",
+    "These results came from work on ZippServ's own digital presence, without a campaign to build third-party mentions or citations. Search engines and AI systems can continue drawing on older information, even when the company has moved into a different market.",
   ],
   trackingNote:
     "Over 3 months, tracking covered ChatGPT and Google AI Overview between 28 October and 16 December 2026, across 26 prompts.",
@@ -139,6 +140,7 @@ export const zippservCaseStudy: CaseStudy = {
       "The ZippServ engagement demonstrates the value of treating these as connected problems.",
       "Over 3 months, Dodox helped address an outdated brand narrative, strengthened the visibility of the company's current services, and measured the resulting mentions and owned-domain citations across hundreds of AI answers.",
       "The result was a stronger presence for ZippServ in the AI discovery journey of real estate developers, with its own website serving as the primary cited source for the brand.",
+      "Teams that want the same diagnostic can start with the [AEO audit](/aeo-audit). Ongoing managed work is described on [Services](/services), and self-serve plans are on [Pricing](/pricing). The measurement rules behind these rates are in [How to measure AEO success](/blog/how-to-measure-aeo-success).",
     ],
   },
   methodology: {
@@ -148,6 +150,7 @@ export const zippservCaseStudy: CaseStudy = {
       'The mention rate represents the share of captured answers that named ZippServ. The owned-domain citation rate represents the share that cited "zippserv.com".',
       "An August 2026 ChatGPT audit had found ZippServ cited in 1 of 11 discovery prompts, a 9% visibility score. The later 60.4% mention rate is 6.6× that diagnostic. The August audit used a different sample and measurement approach, so the lift is directional rather than a like-for-like retest.",
       "These figures measure captured AI responses, not total search volume, organic traffic, enquiries, or sales conversions.",
+      "For the prompt-set and repeat-run method used to judge a change like this, see [How to measure AEO success](/blog/how-to-measure-aeo-success).",
     ],
   },
   cta: {

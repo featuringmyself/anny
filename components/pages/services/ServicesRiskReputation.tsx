@@ -159,8 +159,8 @@ export default function ServicesRiskReputation() {
           style={{ color: BODY }}
         >
           Don&apos;t wait for a crisis. Proactively manage your brand&apos;s
-          reputation in the age of AI. Join Dodox, the #1 rated GEO experts,
-          and see what AI is saying about you.
+          reputation in the age of AI. Join Dodox and see what AI is saying
+          about you.
         </p>
 
         <div className="mt-8 flex w-full flex-col items-center gap-4 sm:mt-10 xl:mt-12">

@@ -40,7 +40,17 @@ export default function PricingAgency() {
             </span>
           </h2>
           <p className="mt-1 text-sm font-medium" style={{ color: BODY }}>
-            Hands-on GEO retainers if you want us to run it for you.
+            Hands-on GEO retainers if you want us to run it for you. The
+            published{" "}
+            <Link
+              href="/case-studies/zippserv"
+              className="underline decoration-[#025864]/35 underline-offset-2 hover:decoration-[#025864]"
+            >
+              ZippServ AI visibility case study
+            </Link>{" "}
+            is the outcome from that managed path: over 3 months, mention rate
+            reached 60.4% of 629 captured answers, and the 6.6× lift from the
+            August diagnostic is directional.
           </p>
         </div>
 
