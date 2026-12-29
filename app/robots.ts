@@ -50,6 +50,7 @@ const AI_BOT_ALLOW_SIGNALS = [
   "/llms-full.txt",
   "/ai-instructions",
   "/blog",
+  "/docs",
   "/rss.xml",
   "/tools/",
   "/aeo-audit",
