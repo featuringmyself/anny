@@ -43,7 +43,8 @@ export default function OfferBar() {
       aria-label="Current offer"
     >
       <p className="leading-snug">
-        AI Monitoring: first month free. No credit card required.{" "}
+        See when ChatGPT and other AI mention your brand. First month free. No
+        credit card.{" "}
         <RegisterCtaLink
           source="offer-bar"
           plan="AI Monitoring"
