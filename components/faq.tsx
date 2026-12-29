@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import posthog from "posthog-js";
 
 import { brand } from "@/components/Home/brand";
@@ -78,7 +79,21 @@ function FaqAnswer({ answer }: { answer: string }) {
   const listStart = lines.findIndex((line) => line.startsWith("• "));
 
   if (listStart === -1) {
-    return <p>{answer}</p>;
+    const toolsPhrase = "free tools";
+    const toolsAt = answer.lastIndexOf(toolsPhrase);
+    if (toolsAt === -1) {
+      return <p>{answer}</p>;
+    }
+
+    return (
+      <p>
+        {answer.slice(0, toolsAt)}
+        <Link href="/tools" className="underline underline-offset-2 hover:text-zinc-900">
+          {toolsPhrase}
+        </Link>
+        {answer.slice(toolsAt + toolsPhrase.length)}
+      </p>
+    );
   }
 
   const intro = lines.slice(0, listStart).join(" ");

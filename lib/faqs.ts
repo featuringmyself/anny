@@ -27,7 +27,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Do I need to install anything or change my website?",
     answer:
-      "Nope. No code, no plugins, no website changes required to start monitoring. Enter your URL and begin tracking. Managed services are optional if you want us to run the work for you.",
+      "Nope. No code, no plugins, no website changes required to start monitoring. Enter your URL and begin tracking. Managed services are optional if you want us to run the work for you. For a free public check of crawl access, llms.txt, or AI readiness, use the free tools.",
   },
   {
     question: "What's a good Visibility Score?",

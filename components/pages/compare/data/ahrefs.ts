@@ -125,7 +125,14 @@ export const ahrefsCompare: CompareContent = {
       answer:
         "Yes. Backlinks, keyword research, and crawl history remain Ahrefs' job. Dodox does not replace that toolkit.",
       paragraphs: [
-        "Dodox does not sell a referring-domain index, a keyword database, or a technical site crawler. Teams that already live in Ahrefs for SEO can keep that subscription. The free Dodox Domain Rating checker is a public lookup of Ahrefs Domain Rating. It is not Dodox's AI visibility product.",
+        {
+          before:
+            "Dodox does not sell a referring-domain index, a keyword database, or a technical site crawler. Teams that already live in Ahrefs for SEO can keep that subscription. The free Dodox ",
+          href: "/tools/domain-rating-checker",
+          label: "Domain Rating checker",
+          after:
+            " is a public lookup of Ahrefs Domain Rating. It is not Dodox's AI visibility product.",
+        },
         "The overlap is AI answers. If the team only needs a side report inside a tool it already pays for, Brand Radar may be enough. If AI answers are a weekly operating channel, the team still needs a workflow for mentions, citations, and the next action.",
       ],
     },

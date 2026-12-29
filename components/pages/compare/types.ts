@@ -4,11 +4,20 @@ export type CompareRow = {
   competitor: string;
 };
 
+export type CompareParagraph =
+  | string
+  | {
+      before: string;
+      href: string;
+      label: string;
+      after: string;
+    };
+
 export type CompareSection = {
   id: string;
   heading: string;
   answer: string;
-  paragraphs: readonly string[];
+  paragraphs: readonly CompareParagraph[];
 };
 
 export type CompareSource = {
