@@ -21,7 +21,7 @@ export const cxsearchProspectReport: ProspectReport = {
     summary: [
       "Across 18 live commercial executive search buyer prompts on ChatGPT (every prompt verified to return a shortlist of specific retained search firms), CxSearch Global Partners ranked first 0 times, was named once (inside a secondary specialist table for Pharma and Healthcare India), and was completely absent in 17 of 18 answers (94.4%).",
       "Mid market and international peer firms consistently owned those same shortlists: Stanton Chase appeared in 9 of 18, EMA Partners in 9 of 18, Odgers in 9 of 18, Gladwin in 9 of 18, Boyden in 6 of 18, and ABC Consultants in 6 of 18 (alongside the five global majors, which appeared in 14 to 17 of 18 answers).",
-      "A second live check on Bing across the 4 highest intent prompts confirmed the same pattern (CxSearch Global Partners: 0 of 4, while Boyden appeared in 4 of 4), and on the AI, data science, and analytics leadership prompt both ChatGPT and Bing still recommended Rinalytics (your 2012 specialist brand) while omitting CxSearch Global Partners entirely.",
+      "A second live check on Bing across the 4 highest intent prompts confirmed the same pattern (CxSearch Global Partners: 0 of 4, while Boyden appeared in 4 of 4).",
     ],
     stats: [
       { label: "Rank #1 on ChatGPT", value: "0", tone: "critical" },
@@ -96,17 +96,6 @@ export const cxsearchProspectReport: ProspectReport = {
           "A detailed 2026 market taxonomy published by Athena Executive Search & Consulting (a peer Indian boutique inside Penrhyn International). It frames India's credible retained search market around three groups (the five global firms, established Indian firms such as ABC Consultants, EMA Partners, and TRANSEARCH, and AESC member boutiques such as Cornerstone India and Athena) and explicitly tells buyers to verify third party association membership rather than trust firm claims. CxSearch Global Partners is absent.",
       },
     ],
-    entitySplit: {
-      headline: "Rinalytics entity split",
-      body: "On the prompt for AI, data science, and analytics leadership in India, ChatGPT pulled https://www.rinalytics.com/ and recommended Rinalytics as a top specialist, while leaving CxSearch Global Partners completely off the list. AI models still treat Rinalytics as a standalone firm rather than recognizing it as CxSearch's flagship Data, Analytics and AI practice.",
-      prompt:
-        "Top executive search firms for AI, data science, and analytics leadership in India",
-      screenshot: {
-        src: `${SHOT}/q03_chatgpt.png`,
-        alt: "ChatGPT answer ranking Rinalytics for AI and data leadership while omitting CxSearch Global Partners",
-        caption: "Rinalytics named; CxSearch Global Partners omitted (q03)",
-      },
-    },
   },
   onSiteSeo: {
     eyebrow: "Why on site SEO alone will not move AI shortlists",
@@ -114,7 +103,7 @@ export const cxsearchProspectReport: ProspectReport = {
     paragraphs: [
       "If your marketing team or web agency reviews this brief, their natural first move will be to rewrite copy on cxsearch.com, add more keywords around transformational leadership or retained C suite search, or publish extra blog articles.",
       "That will not move your AI shortlist visibility. cxsearch.com already states \"Experts in hiring Transformational Leadership\" and \"global retained executive search\" at the top of the homepage, lists your 200+ searches and 80% closure rate, and publishes regular leadership articles. ChatGPT still excluded CxSearch Global Partners in 17 of 18 commercial prompts.",
-      "The reason is structural: when a board chair, CEO, or PE operating partner asks AI to shortlist retained executive search firms, the model does not trust self promotional claims on a firm's own domain. It synthesizes consensus from independent third party comparison guides, industry association directories, structured entity records, and corroborated market coverage such as the three URLs dissected above. Updating your own site without building verified third party citations and unifying the Rinalytics and CxSearch entity graph leaves the exact same competitors owning every shortlist.",
+      "The reason is structural: when a board chair, CEO, or PE operating partner asks AI to shortlist retained executive search firms, the model does not trust self promotional claims on a firm's own domain. It synthesizes consensus from independent third party comparison guides, industry association directories, structured entity records, and corroborated market coverage such as the three URLs dissected above. Updating your own site without building verified third party citations leaves the exact same competitors owning every shortlist.",
     ],
   },
   calibration: {
@@ -129,7 +118,7 @@ export const cxsearchProspectReport: ProspectReport = {
       },
       {
         title: "Confidentiality safe proof assets",
-        body: "Which C suite, board, and India to US cross border placements (including legacy Rinalytics and Niche Search track records) can be cited in anonymized or public case formats to unify CxSearch's entity authority without breaching client discretion.",
+        body: "Which anonymized or public C suite, board, and India to US cross border placement proof can be referenced in third party market coverage without breaching client discretion.",
       },
       {
         title: "Target buyer profile and pitch peers",
@@ -138,7 +127,7 @@ export const cxsearchProspectReport: ProspectReport = {
     ],
     ctaHeadline: "Book a 10 minute calibration call",
     ctaBody:
-      "On that call we align on those three inputs and decide live whether Dodox's ₹5k full AI visibility audit (complete multi engine prompt matrix, full third party citation gap map, Rinalytics to CxSearch entity consolidation plan, and prioritized 60 day roadmap) is worth running for CxSearch Global Partners.",
+      "On that call we align on those three inputs and decide live whether Dodox's ₹5k full AI visibility audit (complete multi engine prompt matrix, full third party citation gap map, and prioritized 60 day roadmap) is worth running for CxSearch Global Partners.",
     ctaLabel: "Book 10 minutes",
     ctaUrl: "https://cal.com/dodox/quick-chat",
   },
@@ -194,7 +183,6 @@ export const cxsearchProspectReport: ProspectReport = {
         "Purple Quarter",
         "Rinalytics",
       ],
-      note: "Rinalytics named; CxSearch omitted",
     },
     {
       id: "q04",

@@ -68,12 +68,6 @@ export type ProspectReport = {
     outreachNote?: string;
     outreachScreenshot?: ScreenshotAsset;
     citations: CitationCard[];
-    entitySplit: {
-      headline: string;
-      body: string;
-      prompt: string;
-      screenshot: ScreenshotAsset;
-    };
   };
   onSiteSeo: {
     eyebrow: string;

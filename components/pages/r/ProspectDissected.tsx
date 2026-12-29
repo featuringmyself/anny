@@ -127,29 +127,6 @@ export default function ProspectDissected({ report }: ProspectDissectedProps) {
             ))}
           </div>
         </div>
-
-        <div className="mt-12 overflow-hidden rounded-2xl border border-amber-700/20 bg-amber-50/40">
-          <div className="grid gap-6 p-5 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:items-start md:gap-8 md:p-7">
-            <div>
-              <p className="font-mono text-[11px] font-medium tracking-wide text-amber-800/70 uppercase">
-                Entity split compounding the gap
-              </p>
-              <h3 className="mt-2 text-xl font-medium tracking-tight text-[#11333c]">
-                {dissected.entitySplit.headline}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#5c6b73]">
-                {dissected.entitySplit.body}
-              </p>
-              <p className="mt-4 text-xs font-medium text-amber-900/70">
-                Prompt tested: “{dissected.entitySplit.prompt}”
-              </p>
-            </div>
-            <ScreenshotLightbox
-              shot={dissected.entitySplit.screenshot}
-              imageClassName="max-h-[360px] object-top"
-            />
-          </div>
-        </div>
       </div>
     </section>
   );
