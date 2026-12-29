@@ -41,12 +41,12 @@ const CASE_STUDY_DISALLOW = [
   "/case-studies/winn-dixie",
 ] as const;
 
-const DISALLOW = ["/api/", "/audits/", ...CASE_STUDY_DISALLOW] as const;
+const DISALLOW = ["/api/", "/audits/", "/r/", ...CASE_STUDY_DISALLOW] as const;
 
 /**
  * Extra Allow prefixes for AI bots are signals (GEO / citation surfaces), not a
  * whitelist. The real crawl policy is Allow: / plus the shared disallows.
- * `/audits/` stays disallowed for private outreach reports and screenshot assets.
+ * `/audits/` and `/r/` stay disallowed for private outreach reports and screenshot assets.
  * Public offer: `/aeo-audit` (legacy `/audit` 301s here).
  */
 const AI_BOT_ALLOW_SIGNALS = [
