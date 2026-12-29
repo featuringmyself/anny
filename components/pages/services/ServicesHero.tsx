@@ -164,9 +164,9 @@ export default function ServicesHero() {
         </h1>
 
         <p className="max-w-4xl text-base leading-tight font-semibold text-balance text-zinc-800 md:text-lg">
-          Dodox runs managed GEO and AEO work and builds the Dodox product for
-          tracking how AI answers mention a brand. Teams use it as an alternative
-          to Profound, Semrush AI Toolkit, and Otterly AI.
+          Dodox is an award-winning GEO agency and the creator of the #1
+          open-source AI search optimization tool, a powerful alternative to
+          Profound, Semrush AI Toolkit, and Otterly AI.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3">

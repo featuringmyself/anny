@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import JsonLd from "@/components/JsonLd";
 import { PageBreadcrumbs } from "@/components/pages/shared/PageBreadcrumbs";
-import { getIndexableCaseStudies } from "@/components/pages/case-studies/data";
+import { getAllCaseStudies } from "@/components/pages/case-studies/data";
 import {
   breadcrumbJsonLd,
   pageMetadata,
@@ -11,7 +11,7 @@ import {
 
 const title = "Case studies · Dodox";
 const description =
-  "Published Dodox case studies. The public proof is the ZippServ AI visibility case study.";
+  "Dodox case studies for ZippServ, LifePro Fitness, and Winn-Dixie.";
 const DATE = "2026-12-29";
 
 export const metadata = pageMetadata({
@@ -21,7 +21,7 @@ export const metadata = pageMetadata({
 });
 
 export default function CaseStudiesIndexPage() {
-  const studies = getIndexableCaseStudies();
+  const studies = getAllCaseStudies();
 
   return (
     <main className="flex flex-col gap-3 px-3 py-3 pb-3 sm:gap-4 sm:px-4 sm:pb-4">
@@ -50,8 +50,7 @@ export default function CaseStudiesIndexPage() {
           Case studies
         </h1>
         <p className="mt-4 max-w-2xl text-[15px] leading-7 text-zinc-600 sm:text-base">
-          One public study is published. It covers a completed measurement, with
-          the dates, sample, and methodology limit on the page.
+          ZippServ, LifePro Fitness, and Winn-Dixie.
         </p>
 
         <ul className="mt-10 max-w-2xl space-y-6">

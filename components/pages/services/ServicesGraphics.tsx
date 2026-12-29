@@ -60,9 +60,9 @@ const features = [
   },
   {
     id: "open-source",
-    heading: "Evidence you can inspect",
-    subheading: "(Because a visibility score should show its sources)",
-    body: "AI shouldn't feel like a black box. Dodox shows the prompts, mentions, and cited sources behind a visibility score, so the evidence behind a recommendation is inspectable. Teams can see which answer was captured and which page was cited.",
+    heading: "The Open-Source Advantage",
+    subheading: "(Because You Deserve Transparency in an AI-Driven World)",
+    body: "AI shouldn't feel like a black box. That's why Dodox is 100% open-source, giving you full transparency into how it works and the flexibility to customize it to your needs. No vendor lock-ins, no hidden limitations, just complete control, privacy, and a community-driven platform built for brands like yours.",
     video: {
       src: "/services/videos/open-source.webm",
       width: 854,
