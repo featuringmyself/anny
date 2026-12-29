@@ -79,13 +79,8 @@ export default function ExploreStrip() {
       </p>
 
       <ul className="mx-auto mt-10 grid max-w-3xl gap-3 px-6 sm:grid-cols-2">
-        {links.map((item, index) => (
-          <li
-            key={item.href}
-            className={
-              index === links.length - 1 ? "sm:col-span-2" : undefined
-            }
-          >
+        {links.map((item) => (
+          <li key={item.href}>
             <Link
               href={item.href}
               className="group flex h-full flex-col rounded-2xl border p-5 text-left transition-transform hover:-translate-y-0.5"
