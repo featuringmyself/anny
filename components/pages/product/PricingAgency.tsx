@@ -40,7 +40,36 @@ export default function PricingAgency() {
             </span>
           </h2>
           <p className="mt-1 text-sm font-medium" style={{ color: BODY }}>
-            Hands-on GEO retainers if you want us to run it for you.
+            Hands-on GEO retainers if you want us to run it for you. Agencies
+            that only need a client standing can buy a{" "}
+            <Link
+              href="/standings"
+              className="underline underline-offset-2 hover:text-zinc-800"
+            >
+              Dodox Snapshot
+            </Link>
+            . To compare Dodox with other AI visibility tools, read{" "}
+            <Link
+              href="/compare/ahrefs"
+              className="underline underline-offset-2 hover:text-zinc-800"
+            >
+              Dodox vs Ahrefs
+            </Link>
+            ,{" "}
+            <Link
+              href="/compare/semrush"
+              className="underline underline-offset-2 hover:text-zinc-800"
+            >
+              Dodox vs Semrush
+            </Link>
+            , and{" "}
+            <Link
+              href="/compare/profound"
+              className="underline underline-offset-2 hover:text-zinc-800"
+            >
+              Dodox vs Profound
+            </Link>
+            .
           </p>
         </div>
 

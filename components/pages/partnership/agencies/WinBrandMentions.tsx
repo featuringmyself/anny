@@ -1,4 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
 
 import auditsImage from "@/public/partnership/agencies/ws-audits.webp";
 import clientManagementImage from "@/public/partnership/agencies/ws-client-management.webp";
@@ -92,6 +93,19 @@ export default function WinBrandMentions() {
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-pretty text-zinc-500 md:text-[15px] md:leading-relaxed">
                     {feature.description}
+                    {feature.title === "Manage all your clients from one place" ? (
+                      <>
+                        {" "}
+                        A one-time white-label standing is{" "}
+                        <Link
+                          href="/standings"
+                          className="font-medium text-zinc-800 underline underline-offset-2"
+                        >
+                          Dodox Snapshots
+                        </Link>
+                        .
+                      </>
+                    ) : null}
                   </p>
                   <figure className="mt-auto flex flex-1 flex-col justify-end">
                     <Image
