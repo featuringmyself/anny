@@ -32,9 +32,9 @@ export default function MemoWedge({ report }: MemoWedgeProps) {
         </h2>
         <p className="mt-4 max-w-3xl rounded-xl border border-[#225864]/12 bg-white px-5 py-4 text-sm leading-relaxed text-[#5c6b73]">
           <span className="font-medium text-[#11333c]">
-            {wedge.insightLead}{" "}
+            Why Pharma was the only hit.{" "}
           </span>
-          {wedge.insightBody}
+          {wedge.pharmaInsight}
         </p>
 
         <div className="mt-8 grid min-w-0 gap-4 md:grid-cols-2">
@@ -50,7 +50,7 @@ export default function MemoWedge({ report }: MemoWedgeProps) {
             >
               {corridor.spotlight ? (
                 <p className="mb-2 font-mono text-[10px] font-medium tracking-wide text-[#2a6b4a] uppercase">
-                  {corridor.spotlightLabel ?? "Uncontested corridor"}
+                  Uncontested corridor
                 </p>
               ) : null}
               <div className="flex items-start justify-between gap-3">
@@ -91,7 +91,7 @@ export default function MemoWedge({ report }: MemoWedgeProps) {
               </p>
               <ScreenshotLightbox
                 shot={diy.screenshot}
-                imageClassName="max-h-[420px] object-top"
+                imageClassName="max-h-[280px] object-top"
               />
             </div>
 

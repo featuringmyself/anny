@@ -12,7 +12,6 @@ type PromptsDrawerProps = {
   slug: string;
   brand: string;
   prompts: ProspectPrompt[];
-  heading?: string;
 };
 
 function statusLabel(status: ProspectPromptStatus): string {
@@ -44,10 +43,8 @@ export default function PromptsDrawer({
   slug,
   brand,
   prompts,
-  heading,
 }: PromptsDrawerProps) {
   const [open, setOpen] = useState(false);
-  const label = heading ?? "Inspect all live buyer prompts";
 
   return (
     <div className="border-t border-[#225864]/12">
@@ -66,7 +63,9 @@ export default function PromptsDrawer({
           }
         }}
       >
-        <span className="text-sm font-medium text-[#225864]">{label}</span>
+        <span className="text-sm font-medium text-[#225864]">
+          Inspect all 18 live buyer prompts
+        </span>
         <ChevronDown
           className={cn(
             "size-4 shrink-0 text-[#225864]/70 transition-transform duration-200",

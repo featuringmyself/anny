@@ -3,18 +3,23 @@
 import { useEffect, useRef } from "react";
 
 import { captureProspectEvent } from "./capture";
-import ScreenshotLightbox from "./ScreenshotLightbox";
 import type { ProspectReport } from "./types";
 
 type MemoParadoxProps = {
   report: ProspectReport;
 };
 
+const FIRM_KEYS = [
+  { key: "cxsearch" as const, label: "CxSearch" },
+  { key: "stantonChase" as const, label: "Stanton Chase" },
+  { key: "emaPartners" as const, label: "EMA Partners" },
+  { key: "boyden" as const, label: "Boyden" },
+];
+
 export default function MemoParadox({ report }: MemoParadoxProps) {
   const { paradox, peerMatrix, receipts, slug, brand } = report;
   const sectionRef = useRef<HTMLElement>(null);
   const fired = useRef(false);
-  const firmLabels = peerMatrix.firmLabels ?? peerMatrix.firms;
 
   useEffect(() => {
     const node = sectionRef.current;
@@ -78,15 +83,6 @@ export default function MemoParadox({ report }: MemoParadoxProps) {
           </div>
         </div>
 
-        {paradox.screenshot ? (
-          <div className="mt-8 max-w-3xl">
-            <ScreenshotLightbox
-              shot={paradox.screenshot}
-              imageClassName="max-h-[360px] object-top"
-            />
-          </div>
-        ) : null}
-
         <div className="mt-14">
           <p className="mb-2 font-mono text-[11px] font-medium tracking-wide text-[#225864]/55 uppercase">
             {peerMatrix.eyebrow}
@@ -121,16 +117,18 @@ export default function MemoParadox({ report }: MemoParadoxProps) {
                     <th className="align-top px-4 py-4 font-medium text-[#11333c]">
                       {row.dimension}
                     </th>
-                    {row.cells.map((cell, cellIndex) => (
-                      <td
-                        key={`${row.dimension}-${cellIndex}`}
-                        className={`align-top px-4 py-4 ${
-                          cellIndex === 0 ? "text-[#b42318]" : "text-[#5c6b73]"
-                        }`}
-                      >
-                        {cell}
-                      </td>
-                    ))}
+                    <td className="align-top px-4 py-4 text-[#b42318]">
+                      {row.cxsearch}
+                    </td>
+                    <td className="align-top px-4 py-4 text-[#5c6b73]">
+                      {row.stantonChase}
+                    </td>
+                    <td className="align-top px-4 py-4 text-[#5c6b73]">
+                      {row.emaPartners}
+                    </td>
+                    <td className="align-top px-4 py-4 text-[#5c6b73]">
+                      {row.boyden}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -149,19 +147,19 @@ export default function MemoParadox({ report }: MemoParadoxProps) {
                   </h4>
                 </div>
                 <dl className="divide-y divide-[#225864]/10">
-                  {firmLabels.map((label, cellIndex) => (
-                    <div key={`${row.dimension}-${label}`} className="px-4 py-3">
+                  {FIRM_KEYS.map(({ key, label }) => (
+                    <div key={key} className="px-4 py-3">
                       <dt className="text-[11px] font-medium tracking-wide text-[#225864]/55 uppercase">
                         {label}
                       </dt>
                       <dd
                         className={`mt-1 text-sm leading-relaxed ${
-                          cellIndex === 0
+                          key === "cxsearch"
                             ? "text-[#b42318]"
                             : "text-[#5c6b73]"
                         }`}
                       >
-                        {row.cells[cellIndex] ?? ""}
+                        {row[key]}
                       </dd>
                     </div>
                   ))}
@@ -192,46 +190,10 @@ export default function MemoParadox({ report }: MemoParadoxProps) {
                   <p className="mt-1.5 text-sm leading-relaxed break-words text-[#5c6b73]">
                     {item.detail}
                   </p>
-                  {item.links?.length ? (
-                    <ul className="mt-3 flex min-w-0 flex-wrap gap-x-4 gap-y-2">
-                      {item.links.map((link) => (
-                        <li key={link.url}>
-                          <a
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="break-all text-sm font-medium text-[#225864] underline decoration-[#225864]/30 underline-offset-2 transition hover:decoration-[#225864]"
-                            onClick={() => {
-                              captureProspectEvent(
-                                "prospect_report_citation_clicked",
-                                {
-                                  slug,
-                                  brand,
-                                  url: link.url,
-                                  source: link.label,
-                                },
-                              );
-                            }}
-                          >
-                            {link.label}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
                 </div>
               </li>
             ))}
           </ol>
-
-          {receipts.screenshot ? (
-            <div className="mt-8 max-w-3xl">
-              <ScreenshotLightbox
-                shot={receipts.screenshot}
-                imageClassName="max-h-[480px] object-top"
-              />
-            </div>
-          ) : null}
         </div>
       </div>
     </section>

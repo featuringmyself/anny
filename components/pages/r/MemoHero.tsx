@@ -68,12 +68,7 @@ export default function MemoHero({ report }: MemoHeroProps) {
 
       <ProspectVideo report={report} />
 
-      <div
-        className={cn(
-          "grid grid-cols-2 border-y border-[#225864]/12",
-          hero.metrics.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4",
-        )}
-      >
+      <div className="grid grid-cols-2 border-y border-[#225864]/12 md:grid-cols-4">
         {hero.metrics.map((metric, index) => (
           <div
             key={metric.label}
@@ -149,7 +144,6 @@ export default function MemoHero({ report }: MemoHeroProps) {
         slug={report.slug}
         brand={report.brand}
         prompts={report.prompts}
-        heading={report.promptsHeading}
       />
     </section>
   );

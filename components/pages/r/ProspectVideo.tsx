@@ -14,8 +14,7 @@ export default function ProspectVideo({ report }: ProspectVideoProps) {
     report.videoFallbackUrl?.trim() || report.videoEmbedUrl?.trim() || null;
   if (!href) return null;
 
-  const heading =
-    report.videoHeading ?? report.hero.headline ?? "Walkthrough";
+  const heading = report.videoHeading ?? "914 published articles. 1 AI shortlist.";
   const caption =
     report.videoCaption ?? `Walkthrough for ${report.preparedFor}`;
 
