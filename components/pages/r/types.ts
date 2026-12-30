@@ -4,7 +4,7 @@ export type ProspectPrompt = {
   id: string;
   category: string;
   prompt: string;
-  engine: "chatgpt" | "bing";
+  engine: "chatgpt" | "bing" | "claude";
   status: ProspectPromptStatus;
   namedFirms: string[];
   note?: string;
@@ -27,17 +27,16 @@ export type CostCard = {
   body: string;
 };
 
+/** One row in the peer teardown. `cells` align 1:1 with `peerMatrix.firms`. */
 export type PeerMatrixRow = {
   dimension: string;
-  cxsearch: string;
-  stantonChase: string;
-  emaPartners: string;
-  boyden: string;
+  cells: string[];
 };
 
 export type SiteReceipt = {
   title: string;
   detail: string;
+  links?: { label: string; url: string }[];
 };
 
 export type Corridor = {
@@ -47,6 +46,8 @@ export type Corridor = {
   peers: string;
   takeaway: string;
   spotlight?: boolean;
+  /** Overrides the default "Uncontested corridor" chip when spotlight is set. */
+  spotlightLabel?: string;
 };
 
 export type CitationCard = {
@@ -78,6 +79,8 @@ export type ProspectReport = {
   videoHeading?: string;
   metaTitle: string;
   metaDescription: string;
+  /** Drawer toggle label. Defaults to "Inspect all live buyer prompts". */
+  promptsHeading?: string;
 
   hero: {
     topLine: string;
@@ -108,12 +111,16 @@ export type ProspectReport = {
     left: { firm: string; value: string; detail: string; outcome: string };
     right: { firm: string; value: string; detail: string; outcome: string };
     takeaway: string;
+    screenshot?: ScreenshotAsset;
   };
 
   peerMatrix: {
     eyebrow: string;
     headline: string;
+    /** Column headers (full names). */
     firms: string[];
+    /** Optional short labels for mobile cards; defaults to `firms`. */
+    firmLabels?: string[];
     rows: PeerMatrixRow[];
   };
 
@@ -121,12 +128,15 @@ export type ProspectReport = {
     eyebrow: string;
     headline: string;
     items: SiteReceipt[];
+    screenshot?: ScreenshotAsset;
   };
 
   wedge: {
     eyebrow: string;
     headline: string;
-    pharmaInsight: string;
+    /** Lead phrase before insightBody, e.g. "Why Pharma was the only hit." */
+    insightLead: string;
+    insightBody: string;
     corridors: Corridor[];
   };
 

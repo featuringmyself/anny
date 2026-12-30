@@ -19,6 +19,7 @@ export const cxsearchProspectReport: ProspectReport = {
   metaTitle: "Dodox Private Brief for CxSearch Global Partners",
   metaDescription:
     "Private AI visibility brief for Narasimhalu Senthil at CxSearch Global Partners. Live ChatGPT and Bing diagnostic from 29 December 2026.",
+  promptsHeading: "Inspect all 18 live buyer prompts",
 
   hero: {
     topLine:
@@ -108,58 +109,31 @@ export const cxsearchProspectReport: ProspectReport = {
       "EMA Partners",
       "Boyden",
     ],
+    firmLabels: ["CxSearch", "Stanton Chase", "EMA Partners", "Boyden"],
     rows: [
       {
         dimension: "AI shortlist share",
-        cxsearch: "1 of 18 ChatGPT (secondary Pharma only); 0 of 4 Bing",
-        stantonChase: "9 of 18 ChatGPT",
-        emaPartners: "9 of 18 ChatGPT",
-        boyden: "6 of 18 ChatGPT; 4 of 4 Bing",
+        cells: ["1 of 18 ChatGPT (secondary Pharma only); 0 of 4 Bing", "9 of 18 ChatGPT", "9 of 18 ChatGPT", "6 of 18 ChatGPT; 4 of 4 Bing"],
       },
       {
         dimension: "Association and rankings",
-        cxsearch: "AESA member; absent from AESC, Hunt Scanlon, and Forbes lists",
-        stantonChase: "AESC member; Hunt Scanlon Global 40; Forbes profile",
-        emaPartners: "AESC member; Hunt Scanlon Select Guide; NSE listing press",
-        boyden:
-          "AESC member; Forbes World's Best Executive Recruiting Firms (No. 8); Hunt Scanlon Select Guide",
+        cells: ["AESA member; absent from AESC, Hunt Scanlon, and Forbes lists", "AESC member; Hunt Scanlon Global 40; Forbes profile", "AESC member; Hunt Scanlon Select Guide; NSE listing press", "AESC member; Forbes World's Best Executive Recruiting Firms (No. 8); Hunt Scanlon Select Guide"],
       },
       {
         dimension: "Independent buyer guides",
-        cxsearch: "Absent from HCMNext and Hire22 (both November 2026)",
-        stantonChase: "Listed on HCMNext Top 10 India",
-        emaPartners: "Listed on HCMNext Top 10 India",
-        boyden: "Listed on HCMNext Top 10 India",
+        cells: ["Absent from HCMNext and Hire22 (both November 2026)", "Listed on HCMNext Top 10 India", "Listed on HCMNext Top 10 India", "Listed on HCMNext Top 10 India"],
       },
       {
         dimension: "Business press velocity",
-        cxsearch:
-          "Older Economic Times coverage; minimal recent third party press",
-        stantonChase:
-          "Ongoing leadership studies, India case studies, Economic Times and AESC coverage",
-        emaPartners:
-          "NSE India listing (January 2025), Taggd acquisition, Business Standard and Hunt Scanlon press",
-        boyden:
-          "Sustained leadership reports, Forbes features, 80th anniversary press",
+        cells: ["Older Economic Times coverage; minimal recent third party press", "Ongoing leadership studies, India case studies, Economic Times and AESC coverage", "NSE India listing (January 2025), Taggd acquisition, Business Standard and Hunt Scanlon press", "Sustained leadership reports, Forbes features, 80th anniversary press"],
       },
       {
         dimension: "Dedicated city office pages",
-        cxsearch: "None; offices only on a single Contact Us page",
-        stantonChase:
-          "Dedicated city pages (Mumbai, Bengaluru) with local address and ProfessionalService schema",
-        emaPartners: "Dedicated India domain (emapartners.in) plus global network site",
-        boyden: "Dedicated Boyden India hub with city presence",
+        cells: ["None; offices only on a single Contact Us page", "Dedicated city pages (Mumbai, Bengaluru) with local address and ProfessionalService schema", "Dedicated India domain (emapartners.in) plus global network site", "Dedicated Boyden India hub with city presence"],
       },
       {
         dimension: "Machine readable structure",
-        cxsearch:
-          "Basic Organization JSON LD; no office address; no LocalBusiness schema",
-        stantonChase:
-          "Organization plus ProfessionalService JSON LD with foundingDate and Wikipedia sameAs",
-        emaPartners:
-          "Zero homepage JSON LD (proves third party authority outweighs schema alone)",
-        boyden:
-          "EmploymentAgency JSON LD with knowsAbout linking to Wikipedia Executive Search",
+        cells: ["Basic Organization JSON LD; no office address; no LocalBusiness schema", "Organization plus ProfessionalService JSON LD with foundingDate and Wikipedia sameAs", "Zero homepage JSON LD (proves third party authority outweighs schema alone)", "EmploymentAgency JSON LD with knowsAbout linking to Wikipedia Executive Search"],
       },
     ],
   },
@@ -189,7 +163,8 @@ export const cxsearchProspectReport: ProspectReport = {
   wedge: {
     eyebrow: "The smart wedge",
     headline: "Two uncontested corridors sitting on your moat",
-    pharmaInsight:
+    insightLead: "Why Pharma was the only hit.",
+    insightBody:
       "Out of 18 prompts, AI only surfaced CxSearch in one narrow vertical (q15 Pharma India), not on broad slogans like transformational leadership where 50 firms say the exact same thing.",
     corridors: [
       {
