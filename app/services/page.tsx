@@ -29,7 +29,7 @@ export default function ServicesPage() {
           title,
           description,
           image: ogImage,
-          dateModified: "2026-12-29",
+          dateModified: "2026-12-31",
         })}
       />
       <ServicesHero />
