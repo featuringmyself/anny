@@ -608,7 +608,8 @@ export function PreventifyBriefPdf() {
         </Text>
         <Text style={styles.body}>
           Bring these to a 10 minute calibration call. That is enough to settle
-          them and choose what to work on first.
+          them and choose what to work on first. Book the 10 minute call at
+          cal.com/dodox/quick-chat.
         </Text>
         <Text style={{ fontSize: 10, fontWeight: 500, color: INK, marginTop: 4 }}>
           Rudra Narayan Ghosh, Dodox
