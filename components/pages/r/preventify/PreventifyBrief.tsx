@@ -83,10 +83,19 @@ function SectionLabel({ children }: { children: ReactNode }) {
 }
 
 const SECTION_LINKS = [
-  { href: "#knows", label: "AI knows your towns" },
-  { href: "#picks", label: "How AI picks" },
+  {
+    href: "#knows",
+    label: "AI knows your towns and your prices. It does not know your doctors.",
+  },
+  {
+    href: "#picks",
+    label: "How AI picks: a named doctor, and a role for each clinic",
+  },
   { href: "#money", label: "The money prompt" },
-  { href: "#have", label: "What you have" },
+  {
+    href: "#have",
+    label: "What you have, and what AI repeats about you",
+  },
   { href: "#win", label: "Where you can win first" },
   { href: "#do", label: "What we would do" },
   { href: "#three", label: "Three things only your team knows" },
@@ -120,30 +129,37 @@ export default function PreventifyBrief() {
       </header>
 
       <section className="px-5 pt-10 pb-8 sm:px-8 md:px-12 md:pt-14 md:pb-10">
-        <h1 className="max-w-3xl text-3xl font-medium tracking-tight text-balance sm:text-4xl md:text-[2.75rem] md:leading-[1.12]">
-          AI names SugarCARE when it can quote a fact. For &ldquo;best diabetes
-          clinic in Malappuram&rdquo;, it names doctors.
-        </h1>
-        <nav
-          aria-label="Sections"
-          className="mt-8 max-w-3xl"
-        >
-          <p className="mb-3 font-mono text-[11px] font-medium tracking-wide text-[#225864]/55 uppercase">
-            Sections
-          </p>
-          <ul className="flex flex-wrap gap-2">
-            {SECTION_LINKS.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="inline-flex rounded-full border border-[#225864]/18 bg-white px-3 py-1.5 text-sm font-medium text-[#225864] transition hover:border-[#225864]/40 hover:bg-[#225864]/[0.04] focus-visible:ring-2 focus-visible:ring-[#225864]/35 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF8] focus-visible:outline-none"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="mx-auto max-w-3xl">
+          <h1 className="text-3xl font-medium tracking-tight text-balance sm:text-4xl md:text-[2.75rem] md:leading-[1.12]">
+            AI names SugarCARE when it can quote a fact. For &ldquo;best diabetes
+            clinic in Malappuram&rdquo;, it names doctors.
+          </h1>
+          <nav
+            aria-label="Contents"
+            className="mt-8 overflow-hidden rounded-2xl border border-[#225864]/12 bg-white"
+          >
+            <p className="border-b border-[#225864]/10 px-5 py-3 font-mono text-[11px] font-medium tracking-wide text-[#225864]/55 uppercase sm:px-6">
+              Contents
+            </p>
+            <ol className="divide-y divide-[#225864]/10">
+              {SECTION_LINKS.map((item, index) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="group flex items-start gap-4 px-5 py-3.5 transition hover:bg-[#225864]/[0.04] focus-visible:bg-[#225864]/[0.04] focus-visible:outline-none sm:px-6"
+                  >
+                    <span className="mt-0.5 w-6 shrink-0 font-mono text-[11px] font-medium tracking-wide text-[#225864]/45">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="min-w-0 flex-1 text-sm font-medium leading-snug text-[#11333c] transition group-hover:text-[#225864]">
+                      {item.label}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </div>
       </section>
 
       {/* AI knows your towns */}
