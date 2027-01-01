@@ -82,6 +82,16 @@ function SectionLabel({ children }: { children: ReactNode }) {
   );
 }
 
+const SECTION_LINKS = [
+  { href: "#knows", label: "AI knows your towns" },
+  { href: "#picks", label: "How AI picks" },
+  { href: "#money", label: "The money prompt" },
+  { href: "#have", label: "What you have" },
+  { href: "#win", label: "Where you can win first" },
+  { href: "#do", label: "What we would do" },
+  { href: "#three", label: "Three things only your team knows" },
+] as const;
+
 export default function PreventifyBrief() {
   return (
     <main className="min-w-0 overflow-x-hidden bg-[#FAFAF8] pb-0 text-[#11333c]">
@@ -114,12 +124,33 @@ export default function PreventifyBrief() {
           AI names SugarCARE when it can quote a fact. For &ldquo;best diabetes
           clinic in Malappuram&rdquo;, it names doctors.
         </h1>
+        <nav
+          aria-label="Sections"
+          className="mt-8 max-w-3xl"
+        >
+          <p className="mb-3 font-mono text-[11px] font-medium tracking-wide text-[#225864]/55 uppercase">
+            Sections
+          </p>
+          <ul className="flex flex-wrap gap-2">
+            {SECTION_LINKS.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  className="inline-flex rounded-full border border-[#225864]/18 bg-white px-3 py-1.5 text-sm font-medium text-[#225864] transition hover:border-[#225864]/40 hover:bg-[#225864]/[0.04] focus-visible:ring-2 focus-visible:ring-[#225864]/35 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF8] focus-visible:outline-none"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </section>
 
       {/* AI knows your towns */}
       <section
+        id="knows"
         aria-labelledby="knows-heading"
-        className="border-t border-[#225864]/12 px-5 py-12 sm:px-8 md:px-12 md:py-16"
+        className="scroll-mt-6 border-t border-[#225864]/12 px-5 py-12 sm:px-8 md:px-12 md:py-16"
       >
         <div className="mx-auto max-w-3xl">
           <h2
@@ -226,8 +257,9 @@ export default function PreventifyBrief() {
 
       {/* How AI picks */}
       <section
+        id="picks"
         aria-labelledby="picks-heading"
-        className="border-t border-[#225864]/12 bg-[#F7F7F7]/70 px-5 py-12 sm:px-8 md:px-12 md:py-16"
+        className="scroll-mt-6 border-t border-[#225864]/12 bg-[#F7F7F7]/70 px-5 py-12 sm:px-8 md:px-12 md:py-16"
       >
         <div className="mx-auto max-w-3xl">
           <h2
@@ -300,8 +332,9 @@ export default function PreventifyBrief() {
 
       {/* The money prompt */}
       <section
+        id="money"
         aria-labelledby="money-heading"
-        className="border-t border-[#225864]/12 px-5 py-12 sm:px-8 md:px-12 md:py-16"
+        className="scroll-mt-6 border-t border-[#225864]/12 px-5 py-12 sm:px-8 md:px-12 md:py-16"
       >
         <div className="mx-auto max-w-3xl">
           <h2
@@ -461,8 +494,9 @@ export default function PreventifyBrief() {
 
       {/* What you have */}
       <section
+        id="have"
         aria-labelledby="have-heading"
-        className="border-t border-[#225864]/12 bg-[#F7F7F7]/70 px-5 py-12 sm:px-8 md:px-12 md:py-16"
+        className="scroll-mt-6 border-t border-[#225864]/12 bg-[#F7F7F7]/70 px-5 py-12 sm:px-8 md:px-12 md:py-16"
       >
         <div className="mx-auto max-w-3xl">
           <h2
@@ -564,8 +598,9 @@ export default function PreventifyBrief() {
 
       {/* Where you can win */}
       <section
+        id="win"
         aria-labelledby="win-heading"
-        className="border-t border-[#225864]/12 px-5 py-12 sm:px-8 md:px-12 md:py-16"
+        className="scroll-mt-6 border-t border-[#225864]/12 px-5 py-12 sm:px-8 md:px-12 md:py-16"
       >
         <div className="mx-auto max-w-3xl">
           <p className="mb-3 font-mono text-[11px] font-medium tracking-wide text-[#2a6b4a] uppercase">
@@ -622,8 +657,9 @@ export default function PreventifyBrief() {
 
       {/* What we would do */}
       <section
+        id="do"
         aria-labelledby="do-heading"
-        className="border-t border-[#225864]/12 bg-[#F7F7F7]/70 px-5 py-12 sm:px-8 md:px-12 md:py-16"
+        className="scroll-mt-6 border-t border-[#225864]/12 bg-[#F7F7F7]/70 px-5 py-12 sm:px-8 md:px-12 md:py-16"
       >
         <div className="mx-auto max-w-3xl">
           <h2
@@ -664,8 +700,9 @@ export default function PreventifyBrief() {
 
       {/* Three things */}
       <section
+        id="three"
         aria-labelledby="three-heading"
-        className="border-t border-[#225864]/12 px-5 py-12 sm:px-8 md:px-12 md:py-16"
+        className="scroll-mt-6 border-t border-[#225864]/12 px-5 py-12 sm:px-8 md:px-12 md:py-16"
       >
         <div className="mx-auto max-w-3xl">
           <h2
