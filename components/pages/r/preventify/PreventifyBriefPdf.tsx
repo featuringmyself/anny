@@ -351,10 +351,6 @@ export function PreventifyBriefPdf() {
           in Malappuram that gives updates to family abroad” with SugarCARE. Two
           engines already pick you up for these families. ChatGPT does not yet.
         </Text>
-        <Text style={styles.body}>
-          Watch the 90 to 120 second walkthrough. Opens in a new tab from the
-          online brief.
-        </Text>
 
         <View style={{ marginTop: 6 }}>
           <View style={styles.tableHeader}>
