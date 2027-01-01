@@ -32,9 +32,9 @@ export default function MemoWedge({ report }: MemoWedgeProps) {
         </h2>
         <p className="mt-4 max-w-3xl rounded-xl border border-[#225864]/12 bg-white px-5 py-4 text-sm leading-relaxed text-[#5c6b73]">
           <span className="font-medium text-[#11333c]">
-            Why Pharma was the only hit.{" "}
+            {wedge.insightLead}{" "}
           </span>
-          {wedge.pharmaInsight}
+          {wedge.insightBody}
         </p>
 
         <div className="mt-8 grid min-w-0 gap-4 md:grid-cols-2">

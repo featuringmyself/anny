@@ -9,17 +9,11 @@ type MemoParadoxProps = {
   report: ProspectReport;
 };
 
-const FIRM_KEYS = [
-  { key: "cxsearch" as const, label: "CxSearch" },
-  { key: "stantonChase" as const, label: "Stanton Chase" },
-  { key: "emaPartners" as const, label: "EMA Partners" },
-  { key: "boyden" as const, label: "Boyden" },
-];
-
 export default function MemoParadox({ report }: MemoParadoxProps) {
   const { paradox, peerMatrix, receipts, slug, brand } = report;
   const sectionRef = useRef<HTMLElement>(null);
   const fired = useRef(false);
+  const firmLabels = peerMatrix.firmLabels ?? peerMatrix.firms;
 
   useEffect(() => {
     const node = sectionRef.current;
@@ -117,18 +111,16 @@ export default function MemoParadox({ report }: MemoParadoxProps) {
                     <th className="align-top px-4 py-4 font-medium text-[#11333c]">
                       {row.dimension}
                     </th>
-                    <td className="align-top px-4 py-4 text-[#b42318]">
-                      {row.cxsearch}
-                    </td>
-                    <td className="align-top px-4 py-4 text-[#5c6b73]">
-                      {row.stantonChase}
-                    </td>
-                    <td className="align-top px-4 py-4 text-[#5c6b73]">
-                      {row.emaPartners}
-                    </td>
-                    <td className="align-top px-4 py-4 text-[#5c6b73]">
-                      {row.boyden}
-                    </td>
+                    {row.cells.map((cell, cellIndex) => (
+                      <td
+                        key={`${row.dimension}-${cellIndex}`}
+                        className={`align-top px-4 py-4 ${
+                          cellIndex === 0 ? "text-[#b42318]" : "text-[#5c6b73]"
+                        }`}
+                      >
+                        {cell}
+                      </td>
+                    ))}
                   </tr>
                 ))}
               </tbody>
@@ -147,19 +139,19 @@ export default function MemoParadox({ report }: MemoParadoxProps) {
                   </h4>
                 </div>
                 <dl className="divide-y divide-[#225864]/10">
-                  {FIRM_KEYS.map(({ key, label }) => (
-                    <div key={key} className="px-4 py-3">
+                  {firmLabels.map((label, cellIndex) => (
+                    <div key={`${row.dimension}-${label}`} className="px-4 py-3">
                       <dt className="text-[11px] font-medium tracking-wide text-[#225864]/55 uppercase">
                         {label}
                       </dt>
                       <dd
                         className={`mt-1 text-sm leading-relaxed ${
-                          key === "cxsearch"
+                          cellIndex === 0
                             ? "text-[#b42318]"
                             : "text-[#5c6b73]"
                         }`}
                       >
-                        {row[key]}
+                        {row.cells[cellIndex] ?? ""}
                       </dd>
                     </div>
                   ))}
