@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@react-pdf/renderer"],
   outputFileTracingIncludes: {
     "/sitemap.xml": ["./lib/sitemap-git-dates.json"],
+    "/api/r/preventify/pdf": [
+      "./public/r/preventify/**/*",
+      "./public/fonts/space-grotesk/**/*",
+    ],
   },
   images: {
     remotePatterns: [

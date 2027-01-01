@@ -11,6 +11,7 @@ import { captureProspectEvent } from "../capture";
 import EvidenceShot from "../EvidenceShot";
 import ProspectTracking from "../ProspectTracking";
 import { MoneyPromptChart, NamingShareChart } from "./charts";
+import DownloadPreventifyPdfButton from "./DownloadPreventifyPdfButton";
 
 const SHOT = "/r/preventify";
 const SLUG = "preventify";
@@ -130,6 +131,9 @@ export default function PreventifyBrief() {
 
       <section className="px-5 pt-10 pb-8 sm:px-8 md:px-12 md:pt-14 md:pb-10">
         <div className="mx-auto max-w-3xl">
+          <div className="mb-5 flex justify-end">
+            <DownloadPreventifyPdfButton />
+          </div>
           <h1 className="text-3xl font-medium tracking-tight text-balance sm:text-4xl md:text-[2.75rem] md:leading-[1.12]">
             AI names SugarCARE when it can quote a fact. For &ldquo;best diabetes
             clinic in Malappuram&rdquo;, it names doctors.
@@ -405,7 +409,7 @@ export default function PreventifyBrief() {
               alt="Perplexity answer for best diabetes clinic in Malappuram, putting CataLife Health Care and Dr Vishnu Radhakrishnan first, without SugarCARE"
               caption="ChatGPT logged out, Gemini signed out and Perplexity, 1 Jan 2027. SugarCARE is not named in any of the three."
               width={780}
-              height={1036}
+              height={1218}
               imageClassName="max-h-[640px]"
             />
           </div>
