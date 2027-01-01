@@ -143,32 +143,8 @@ const DO_ITEMS = [
 
 const SECTION_LINKS = [
   {
-    href: "#gulf",
-    label: "The buyer who cannot walk in",
-  },
-  {
-    href: "#launches",
-    label: "Every new clinic",
-  },
-  {
-    href: "#stand",
-    label: "Where you already stand",
-  },
-  {
-    href: "#money",
-    label: "The money prompt",
-  },
-  {
-    href: "#brand",
-    label: "One brand, two names",
-  },
-  {
-    href: "#site",
-    label: "Changing your own site",
-  },
-  {
     href: "#do",
-    label: "What Dodox would do",
+    label: "How to fix it",
   },
   {
     href: "#three",
