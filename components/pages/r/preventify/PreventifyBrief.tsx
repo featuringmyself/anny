@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ExternalLink, Play } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
 import logoImg from "@/public/logo.png";
 
@@ -16,9 +16,6 @@ import DownloadPreventifyPdfButton from "./DownloadPreventifyPdfButton";
 const SHOT = "/r/preventify";
 const SLUG = "preventify";
 const BRAND = "SugarCARE Clinics (Preventify)";
-
-/** Swap this URL when the walkthrough is ready. Opens in a new tab; do not embed. */
-const WALKTHROUGH_HREF = "https://WALKTHROUGH_URL_PLACEHOLDER";
 
 const GULF_CAPTION =
   "Gulf family questions, 1 Jan 2027. Gemini cites your post, Perplexity names you, ChatGPT does not.";
@@ -175,15 +172,6 @@ function trackLink(url: string, source: string) {
     brand: BRAND,
     url,
     source,
-  });
-}
-
-function trackWalkthrough() {
-  captureProspectEvent("prospect_report_video_clicked", {
-    slug: SLUG,
-    brand: BRAND,
-    source: "card",
-    destination: WALKTHROUGH_HREF,
   });
 }
 
@@ -426,35 +414,6 @@ export default function PreventifyBrief() {
               <SectionLabel>Question by engine</SectionLabel>
               <GulfTable />
             </div>
-          </div>
-
-          <div className="mt-8">
-            <p className="mb-3 font-mono text-[11px] font-medium tracking-wide text-[#225864]/55 uppercase">
-              Walkthrough
-            </p>
-            <a
-              href={WALKTHROUGH_HREF}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={trackWalkthrough}
-              className="group flex items-center gap-4 rounded-2xl border border-[#225864]/20 bg-[#0c252c] px-5 py-4 text-left outline-none transition hover:border-[#225864]/40 focus-visible:ring-2 focus-visible:ring-[#225864]/45 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF8] sm:gap-5 sm:px-6 sm:py-5"
-              aria-label="Watch the 90 to 120 second walkthrough. Opens in a new tab"
-            >
-              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-[#F7F7F7] transition group-hover:scale-105 group-hover:bg-white/16 sm:size-14">
-                <Play
-                  className="size-5 translate-x-0.5 fill-current sm:size-6"
-                  aria-hidden
-                />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-lg font-medium tracking-tight text-[#F7F7F7] text-balance sm:text-xl">
-                  Watch the 90 to 120 second walkthrough
-                </span>
-                <span className="mt-1 block text-xs font-medium tracking-wide text-[#9eb0b6]">
-                  Opens in a new tab
-                </span>
-              </span>
-            </a>
           </div>
 
           <div className="mt-8 grid gap-4 md:grid-cols-3">
