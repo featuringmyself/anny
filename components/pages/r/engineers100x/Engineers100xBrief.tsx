@@ -14,7 +14,7 @@ import {
   MoneyPromptChart,
   NamingShareChart,
 } from "./charts";
-import EvidenceShot from "./EvidenceShot";
+import EvidenceShot from "../EvidenceShot";
 
 const SHOT = "/r/100xengineers";
 const SLUG = "100xengineers";
