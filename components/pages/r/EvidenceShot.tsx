@@ -22,6 +22,7 @@ type EvidenceShotProps = {
   priority?: boolean;
   className?: string;
   imageClassName?: string;
+  hideCaption?: boolean;
 };
 
 export default function EvidenceShot({
@@ -33,6 +34,7 @@ export default function EvidenceShot({
   priority = false,
   className,
   imageClassName,
+  hideCaption = false,
 }: EvidenceShotProps) {
   const [open, setOpen] = useState(false);
 
@@ -63,9 +65,11 @@ export default function EvidenceShot({
             Click to expand
           </span>
         </DialogTrigger>
-        <figcaption className="border-t border-[#225864]/10 px-4 py-2.5 text-xs leading-snug text-[#5c6b73]">
-          {caption}
-        </figcaption>
+        {hideCaption ? null : (
+          <figcaption className="border-t border-[#225864]/10 px-4 py-2.5 text-xs leading-snug text-[#5c6b73]">
+            {caption}
+          </figcaption>
+        )}
       </figure>
 
       <DialogContent
