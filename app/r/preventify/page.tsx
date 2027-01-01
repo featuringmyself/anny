@@ -4,7 +4,7 @@ import PreventifyBrief from "@/components/pages/r/preventify/PreventifyBrief";
 
 const TITLE = "Dodox Private Brief for SugarCARE Clinics (Preventify)";
 const DESCRIPTION =
-  "Private AI visibility brief for Nirmal Nr at SugarCARE Clinics (Preventify). Live ChatGPT, Gemini and Perplexity diagnostic from 1 January 2027.";
+  "Private brief for Nirmal Nr at SugarCARE Clinics (Preventify). Your Gulf families already ask AI who will look after their parents. No clinic owns that answer yet.";
 
 export const metadata: Metadata = {
   title: {

@@ -31,14 +31,14 @@ const styles = StyleSheet.create({
   header: pdfStyles.header,
   footer: pdfStyles.footer,
   h1: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: 500,
     letterSpacing: -0.4,
-    lineHeight: 1.2,
+    lineHeight: 1.25,
     color: INK,
   },
   h2: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: 500,
     letterSpacing: -0.2,
     marginBottom: 8,
@@ -60,22 +60,15 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: LINE,
     backgroundColor: WHITE,
-    padding: 12,
-    marginTop: 10,
+    padding: 10,
+    marginTop: 8,
   },
   quote: {
     borderLeftWidth: 2,
     borderLeftColor: ACCENT,
     paddingLeft: 10,
-    marginTop: 10,
-    marginBottom: 10,
-  },
-  shot: {
-    width: "100%",
-    maxHeight: 620,
-    objectFit: "contain",
     marginTop: 8,
-    backgroundColor: WHITE,
+    marginBottom: 10,
   },
   caption: {
     marginTop: 4,
@@ -99,9 +92,9 @@ const styles = StyleSheet.create({
     borderBottomColor: LINE,
   },
   cell: {
-    padding: 6,
-    fontSize: 8,
-    lineHeight: 1.4,
+    padding: 5,
+    fontSize: 7.5,
+    lineHeight: 1.35,
   },
 });
 
@@ -260,39 +253,32 @@ const MONEY = [
   },
 ] as const;
 
-const STRENGTH_ROWS = [
+const GULF_ROWS = [
   {
-    strength: "Nine clinics in small towns",
-    verified:
-      "Clinic pages for towns across Malappuram, Kozhikode, Palakkad and Thrissur, run inside local hospitals and labs",
-    ai: "Only for your own towns. ChatGPT first for Edappal and Kondotty, fourth near Pattambi. Not named for Tirur, Kozhikode or Calicut.",
+    question:
+      "How can I manage my parents diabetes in Kerala from the Gulf",
+    chatgpt:
+      "Not named. WhatsApp, Google Sheets, government schemes, eSanjeevani",
+    gemini:
+      "Cited your Gulf parents post first, as a source, not a recommendation",
+    perplexity:
+      "Named near the end, the first private clinic in the answer",
   },
   {
-    strength: "Published prices",
-    verified: "Metabolic Health Check ₹1,799, programmes from ₹300 a month",
-    ai: "Yes. ChatGPT second for the affordable package, citing the ₹1,799 check. Gemini first, citing plans from ₹300 a month. Perplexity second, calling you the lowest priced private programme it found.",
+    question:
+      "Diabetes clinic in Malappuram that gives updates to family abroad",
+    chatgpt:
+      "Not named. Dr Nizab's Healthcare, ThyroDiab Clinic, Aster, Malabar Polyclinic",
+    gemini: "Not named. ThyroDiab Clinic, KIMS Alshifa, Moulana Hospital",
+    perplexity: "First name in the answer",
   },
   {
-    strength: "Named dietitians",
-    verified: "Dietitians named on the Tirur and Edappal clinic pages",
-    ai: 'Yes. Gemini first for "dietitian for diabetes in Malappuram", ChatGPT third. Perplexity did not name you.',
-  },
-  {
-    strength: "Diabetes and BP cared for together",
-    verified:
-      "Your positioning across diabetes, BP, weight and related conditions",
-    ai: 'Once. ChatGPT added you after its list of five for "clinic that treats diabetes and BP together in Kerala".',
-  },
-  {
-    strength: "Families in the Gulf",
-    verified:
-      "Your blog speaks to children in the Gulf arranging care for parents in Kerala",
-    ai: "No clinic at all. ChatGPT named no clinic or doctor for this question.",
-  },
-  {
-    strength: "60,000+ patients in Kerala",
-    verified: "Your own figure",
-    ai: "Never mentioned.",
+    question:
+      "Best diabetes care for elderly parents in Kerala while I work in Dubai",
+    chatgpt: "Not named. Jothydev's, Dr Mohan's, Aster@Home, home care",
+    gemini: "Not named. Right Health, iCare and other home care services",
+    perplexity:
+      "Not named. Jothydev's, EverNest Care, Presenza and other home care services",
   },
 ] as const;
 
@@ -313,6 +299,12 @@ const LINKS = [
   },
 ] as const;
 
+const GULF_CAPTION =
+  "Gulf family questions, 1 Jan 2027. Gemini cites your post, Perplexity names you, ChatGPT does not.";
+
+const MONEY_CAPTION =
+  '"best diabetes clinic in Malappuram", 1 Jan 2027. Each engine builds its list around a named specialist.';
+
 export function PreventifyBriefPdf() {
   return (
     <Document
@@ -329,121 +321,155 @@ export function PreventifyBriefPdf() {
           2027.
         </Text>
         <Text style={{ ...styles.h1, marginTop: 10 }}>
-          AI names SugarCARE when it can quote a fact. For “best diabetes clinic
-          in Malappuram”, it names doctors.
+          Your Gulf families already ask AI who will look after their parents. No
+          clinic owns that answer yet.
         </Text>
 
-        <Text style={{ ...styles.h2, marginTop: 18 }}>
-          AI knows your towns and your prices. It does not know your doctors.
+        <Text style={{ ...styles.h2, marginTop: 16 }}>
+          The buyer who cannot walk in is asking AI, and ChatGPT never names you
         </Text>
         <Text style={styles.body}>
-          When a patient asks for a diabetes clinic in Edappal or a diabetologist
-          near Kondotty, ChatGPT puts SugarCARE Clinics (Preventify) first. When
-          the question asks for a price or a dietitian, AI quotes your own pages:
-          the ₹1,799 Metabolic Health Check, plans from ₹300 a month, and the
-          dietitians named on your Tirur and Edappal pages. Gemini put you first
-          on both of those questions.
+          Your blog says it plainly: “Many of our patients’ children live in the
+          Gulf.” A son in Dubai cannot visit three clinics in Malappuram before
+          choosing one. He asks AI. That makes families abroad one of the buyers
+          most likely to meet SugarCARE Clinics (Preventify) through an AI answer
+          first.
         </Text>
         <Text style={styles.body}>
-          Ask “best diabetes clinic in Malappuram” and you are gone. None of
-          ChatGPT, Gemini or Perplexity named you. Each one built its shortlist
-          around a named specialist: Dr Hussain Pary at ThyroDiab Clinic, Dr
-          Vishnu Radhakrishnan at CataLife Health Care, Dr Jinson Paul at Moulana
-          Hospital. Your doctors page says “Our doctors’ profiles are coming
-          soon.”
+          We asked ChatGPT, Gemini and Perplexity three questions those families
+          ask. ChatGPT named SugarCARE in none of its three answers. It answered
+          with WhatsApp, Google Sheets, Kerala government schemes, eSanjeevani,
+          and big names such as Jothydev’s, Dr Mohan’s and Aster@Home. On “best
+          diabetes care for elderly parents in Kerala while I work in Dubai”, no
+          engine named you, and home nursing services filled the answer.
         </Text>
-
-        <View style={styles.card} wrap={false}>
-          {NAMING.map((bar) => (
-            <BarRow key={bar.label} {...bar} />
-          ))}
-          <Text style={{ ...styles.small, marginTop: 6 }}>
-            ChatGPT named SugarCARE Clinics (Preventify) in 6 of 18 patient
-            questions, and first in 2, both times when the question named one of
-            your own towns.
-          </Text>
-          <Text style={{ ...styles.small, marginTop: 4 }}>
-            Gemini named you in 2 of 6 questions, and first both times: the
-            affordable package and the dietitian in Malappuram.
-          </Text>
-          <Text style={{ ...styles.small, marginTop: 4 }}>
-            Perplexity named you in 3 of 6 questions, never first. On “best
-            diabetes clinic in Malappuram”, all three engines left you out.
-          </Text>
-        </View>
-
-        <Text style={{ ...styles.label, marginTop: 14 }}>Walkthrough</Text>
+        <Text style={styles.body}>
+          Yet one post already works. On “how can I manage my parents diabetes in
+          Kerala from the Gulf”, Gemini cited your Gulf parents post as its first
+          source. Perplexity named SugarCARE on that question, as the first
+          private clinic in its answer, and opened its answer to “diabetes clinic
+          in Malappuram that gives updates to family abroad” with SugarCARE. Two
+          engines already pick you up for these families. ChatGPT does not yet.
+        </Text>
         <Text style={styles.body}>
           Watch the 90 to 120 second walkthrough. Opens in a new tab from the
           online brief.
         </Text>
 
-        <Text style={{ ...styles.h2, marginTop: 10 }} minPresenceAhead={80}>
-          How AI picks: a named doctor, and a role for each clinic
-        </Text>
+        <View style={{ marginTop: 6 }}>
+          <View style={styles.tableHeader}>
+            <Text style={{ ...styles.cell, width: "28%", color: WHITE }}>
+              Question
+            </Text>
+            <Text style={{ ...styles.cell, width: "24%", color: WHITE }}>
+              ChatGPT
+            </Text>
+            <Text style={{ ...styles.cell, width: "24%", color: WHITE }}>
+              Gemini
+            </Text>
+            <Text style={{ ...styles.cell, width: "24%", color: WHITE }}>
+              Perplexity
+            </Text>
+          </View>
+          {GULF_ROWS.map((row) => (
+            <View key={row.question} style={styles.tableRow} wrap={false}>
+              <Text style={{ ...styles.cell, width: "28%", color: INK }}>
+                {row.question}
+              </Text>
+              <Text style={{ ...styles.cell, width: "24%", color: MUTED }}>
+                {row.chatgpt}
+              </Text>
+              <Text style={{ ...styles.cell, width: "24%", color: MUTED }}>
+                {row.gemini}
+              </Text>
+              <Text style={{ ...styles.cell, width: "24%", color: MUTED }}>
+                {row.perplexity}
+              </Text>
+            </View>
+          ))}
+        </View>
+
+        <Shot
+          src="/r/preventify/gulf-chatgpt-top.png"
+          caption={GULF_CAPTION}
+          width={900}
+          height={1500}
+        />
+        <Shot
+          src="/r/preventify/gulf-gemini-top.png"
+          caption={GULF_CAPTION}
+          width={787}
+          height={1500}
+        />
+        <Shot
+          src="/r/preventify/gulf-perplexity-top.png"
+          caption={GULF_CAPTION}
+          width={1000}
+          height={1400}
+        />
         <Text style={styles.body}>
-          When the question is about a district or a city, AI answers with
-          people. It lists clinics next to the specialist who runs them, and it
-          reads hospital endocrinology pages and doctor directories such as
-          threebestrated.in, Justdial and Practo to find those names.
+          On the Malappuram updates question, ChatGPT listed four clinics and
+          said it had not confirmed that they routinely send updates to relatives
+          abroad. The engines are answering a question about family updates
+          without a clinic that clearly offers them. You already do: your post
+          tells families they can book for their parents, join an online
+          consultation and receive reports on WhatsApp.
         </Text>
 
+        <Text style={{ ...styles.h2, marginTop: 12 }} minPresenceAhead={80}>
+          Every new clinic starts from zero in AI answers
+        </Text>
+        <Text style={styles.body}>
+          Your model grows town by town, inside local hospitals and labs. Each
+          new town brings a new set of questions, “diabetes clinic in [town]”,
+          and AI answers them from whatever it can find about that town at the
+          time.
+        </Text>
+        <Text style={styles.body}>
+          Even in towns where you already run a clinic, that is not guaranteed.
+          ChatGPT put you first for “diabetes clinic in Edappal” and “good
+          diabetologist near Kondotty”, but left you out of “best diabetes clinic
+          in Tirur”. Gemini left you out of “diabetes clinic in Edappal”. A
+          clinic can be open and still be missing from the answer a new patient
+          in that town reads.
+        </Text>
+        <Text style={styles.body}>
+          This repeats with every launch, and it matters most in the first
+          months, when a new clinic needs patients. It is ongoing work across
+          towns and engines, not a one time fix.
+        </Text>
+
+        <Text style={{ ...styles.h2, marginTop: 10 }}>Where you already stand</Text>
         <View style={styles.card} wrap={false}>
-          <Text style={{ fontSize: 10, fontWeight: 500, color: INK }}>
-            ThyroDiab Clinic, Dr Hussain Pary.
-          </Text>
-          <Text style={{ ...styles.small, marginTop: 4 }}>
-            First on Gemini and first in ChatGPT’s list for “best diabetes clinic
-            in Malappuram”. Gemini cited his own site, drhussainpary.com,
-            alongside the clinic site.
-          </Text>
-        </View>
-        <View style={styles.card} wrap={false}>
-          <Text style={{ fontSize: 10, fontWeight: 500, color: INK }}>
-            CataLife Health Care, Dr Vishnu Radhakrishnan.
-          </Text>
-          <Text style={{ ...styles.small, marginTop: 4 }}>
-            First on Perplexity for the same question, and first when we reran it
-            on ChatGPT. ChatGPT linked his profile on threebestrated.in.
-          </Text>
-        </View>
-        <View style={styles.card} wrap={false}>
-          <Text style={{ fontSize: 10, fontWeight: 500, color: INK }}>
-            Dr Mohan’s Diabetes Specialities Centre.
-          </Text>
-          <Text style={{ ...styles.small, marginTop: 4 }}>
-            First on Gemini and Perplexity for “best diabetes hospital in
-            Kozhikode”, and first on ChatGPT for “best diabetologist in Calicut”,
-            with Dr Nisanth T V named.
-          </Text>
-        </View>
-        <View
-          wrap={false}
-          style={{
-            ...styles.card,
-            borderColor: "#f0c2be",
-            backgroundColor: "#fdf6f5",
-          }}
-        >
-          <Text style={{ fontSize: 10, fontWeight: 500, color: CRITICAL }}>
-            SugarCARE Clinics (Preventify), when named
-          </Text>
-          <Text style={{ ...styles.small, marginTop: 4 }}>
-            The town clinic: first on ChatGPT for Edappal and Kondotty. The
-            affordable option: Gemini first for the affordable package, and
-            Perplexity listed you eighth on the Kerala question, outside its main
-            table, under “Tight budget”. The dietitian clinic: Gemini first,
-            ChatGPT third, naming Dt. Shehala, Dt. Neethu and Dt. Anjana.
+          {NAMING.map((bar) => (
+            <BarRow key={bar.label} {...bar} />
+          ))}
+          <Text style={{ ...styles.small, marginTop: 6 }}>
+            “best diabetes clinic in Malappuram”: 0 of 4. SugarCARE Clinics
+            (Preventify): not named on any engine
           </Text>
         </View>
         <Text style={{ ...styles.body, marginTop: 10 }}>
-          Your rivals are cast as the specialist to see. You are cast as the
-          nearby, affordable or diet led option. That is a real role, and it is
-          why you win the questions that ask for it. It is not the role a patient
-          uses when they ask which clinic is best.
+          1. ChatGPT named SugarCARE Clinics (Preventify) in 6 of 18 patient
+          questions, and first in 2, both times when the question named one of
+          your own towns.
+        </Text>
+        <Text style={styles.body}>
+          2. Gemini named you in 2 of 6 questions, and first both times: the
+          affordable package and the dietitian in Malappuram.
+        </Text>
+        <Text style={styles.body}>
+          3. Perplexity named you in 3 of 6 questions, never first. On “best
+          diabetes clinic in Malappuram”, all three engines left you out.
+        </Text>
+        <Text style={styles.body}>
+          You win when a question matches your town, your published prices or
+          your named dietitians. That is a real base to build on.
         </Text>
 
-        <Text style={{ ...styles.h2, marginTop: 8 }}>The money prompt</Text>
+        <Text style={{ ...styles.h2, marginTop: 8 }}>
+          The money prompt: where specialists win
+        </Text>
         <View style={styles.quote}>
           <Text style={{ fontSize: 13, fontWeight: 500, color: INK }}>
             “best diabetes clinic in Malappuram”
@@ -457,54 +483,47 @@ export function PreventifyBriefPdf() {
             ))}
           </View>
           <Text style={styles.small}>
-            Across ChatGPT’s first run, ChatGPT’s rerun, Gemini and Perplexity.
-            SugarCARE Clinics (Preventify) was not named in any run.
+            SugarCARE Clinics (Preventify): not named on any engine
           </Text>
         </View>
         <Text style={{ ...styles.body, marginTop: 10 }}>
-          Five of your nine clinics are in Malappuram district: Kondotty,
-          Areekode, Chemmad, Tirur and Edappal. This is the question your home
-          district asks.
+          ChatGPT: Moulana Hospital, ThyroDiab Clinic, CataLife Health Care,
+          Malabar Polyclinic & Diabetic Centre, KIMS Alshifa Hospital. Gemini:
+          ThyroDiab Clinic first, then Al Salam Hospital & Diabetes Centre and
+          seven more. Perplexity: CataLife Health Care first, then Aster MIMS
+          Kottakkal, City Polyclinic & Diabetic Centre and three more.
         </Text>
 
         <Shot
           src="/r/preventify/chatgpt-01.png"
-          caption="ChatGPT logged out, Gemini signed out and Perplexity, 1 Jan 2027. SugarCARE is not named in any of the three."
+          caption={MONEY_CAPTION}
           width={780}
           height={571}
         />
         <Shot
           src="/r/preventify/gemini-01.png"
-          caption="ChatGPT logged out, Gemini signed out and Perplexity, 1 Jan 2027. SugarCARE is not named in any of the three."
+          caption={MONEY_CAPTION}
           width={720}
           height={775}
         />
         <Shot
           src="/r/preventify/perplexity-01.png"
-          caption="ChatGPT logged out, Gemini signed out and Perplexity, 1 Jan 2027. SugarCARE is not named in any of the three."
+          caption={MONEY_CAPTION}
           width={780}
           height={1218}
         />
 
         <Text style={styles.body}>
-          ChatGPT opened by recommending Moulana Hospital, Perinthalmanna, then
-          ThyroDiab Clinic, and named a doctor beside four of its five picks.
-          Gemini put ThyroDiab Clinic first, naming Dr Hussain Pary, and
-          described it as focusing “on diabetes (Type 1, Type 2, and
-          gestational), thyroid disorders, metabolic health, CGM, and insulin
-          pump therapy”. It also notes the clinic’s locations include Tirur,
-          where you have a clinic. Perplexity put CataLife first and named Dr
-          Vishnu Radhakrishnan.
+          On this question, AI lists clinics beside the specialist who runs them:
+          Dr Hussain Pary at ThyroDiab Clinic, Dr Vishnu Radhakrishnan at
+          CataLife Health Care, Dr Jinson Paul at Moulana Hospital. It reads
+          doctor profiles, hospital endocrinology pages and directories such as
+          threebestrated.in, Justdial and Practo.
         </Text>
         <Text style={styles.body}>
-          The pages behind these answers are doctor profiles, hospital
-          endocrinology departments and doctor directories. None of them is a
-          review of your clinics.
-        </Text>
-        <Text style={styles.body}>
-          Our reading: at district level, AI is not choosing between clinics. It
-          is choosing between specialists it can name. Your clinic pages give it
-          a place, hours and a price. They do not yet give it a doctor.
+          This is where established specialists win, and you do not need to fight
+          them there. Your opening is elsewhere: the families abroad who ask AI
+          before they choose, and each new town where you open.
         </Text>
         {LINKS.map((item) => (
           <Link
@@ -521,102 +540,57 @@ export function PreventifyBriefPdf() {
           </Link>
         ))}
 
-        <Text style={{ ...styles.h2, marginTop: 16 }} minPresenceAhead={80}>
-          What you have, and what AI repeats about you
-        </Text>
-        {STRENGTH_ROWS.map((row) => (
-          <View key={row.strength} style={styles.card} wrap={false}>
-            <Text style={{ fontSize: 10, fontWeight: 500, color: INK }}>
-              {row.strength}
-            </Text>
-            <Text style={{ ...styles.label, marginTop: 8 }}>
-              What we could verify
-            </Text>
-            <Text style={{ ...styles.small, marginTop: 3 }}>{row.verified}</Text>
-            <Text style={{ ...styles.label, marginTop: 8 }}>
-              Does AI repeat it?
-            </Text>
-            <Text
-              style={{
-                ...styles.small,
-                marginTop: 3,
-                color: CRITICAL,
-                fontWeight: 500,
-              }}
-            >
-              {row.ai}
-            </Text>
-          </View>
-        ))}
-        <Text style={{ ...styles.body, marginTop: 10 }}>
-          Your published prices and named dietitians are the asset to build on.
-          Few local clinics publish their prices, and AI repeats yours when a
-          patient asks about cost. Your doctors are the missing piece: the
-          district shortlists are built from named specialists, and your doctors
-          page does not name yours yet.
-        </Text>
-        <Shot
-          src="/r/preventify/gemini-10.png"
-          caption="Gemini signed out, 1 Jan 2027. SugarCARE Clinic (Tirur) is first for the affordable package."
-          width={720}
-          height={863}
-        />
-
-        <View wrap={false}>
-          <Text style={styles.label}>Our reading</Text>
-          <Text style={styles.h2}>Where you can win first</Text>
-        </View>
-        <Text style={styles.body}>
-          1. Closest: price, dietitian and combined diabetes and BP questions. AI
-          already names you on these, and your own pages are what it quotes.
+        <Text style={{ ...styles.h2, marginTop: 16 }} minPresenceAhead={72}>
+          One brand, two names
         </Text>
         <Text style={styles.body}>
-          2. Next: your own towns. You are first for Edappal and Kondotty on
-          ChatGPT, but not for Tirur, and Gemini did not name you for Edappal.
-        </Text>
-        <Text style={styles.body}>
-          3. Open ground: families in the Gulf managing a parent’s diabetes.
-          ChatGPT named no clinic, so any clinic that publishes how it helps
-          those families can become the answer.
-        </Text>
-        <Text style={styles.body}>
-          4. Later: district and city “best clinic” questions, where the
-          shortlist is built from named specialists.
-        </Text>
-        <Text style={styles.body}>
-          Changing your own site will not move these shortlists on its own. On
-          the money prompt, the engines read rival doctor sites, hospital
-          department pages and directories such as Justdial, Practo and
-          threebestrated.in. A patient who asks AI for the best clinic is shown
-          the specialists those pages name. Your site can give AI the facts, but
-          the district answer is assembled from pages you do not control, and
-          from doctors those pages can name.
+          Outside listings and news coverage still call you Preventify, while
+          your site says SugarCARE. Perplexity listed your Edappal clinic as
+          “SugarCARE at Preventify Clinic”, and on the Gulf updates question it
+          cited sugarcareclinic.com, while elsewhere it cited
+          sugarcareclinics.com. When AI meets two names and two domains, it has
+          to work out that they are one clinic network. A patient or an investor
+          reading those answers can be left unsure whether Preventify and
+          SugarCARE are the same company.
         </Text>
 
         <Text style={{ ...styles.h2, marginTop: 8 }} minPresenceAhead={72}>
-          What we would do
+          Why changing your own site will not move this on its own
         </Text>
         <Text style={styles.body}>
-          1. Give AI a named specialist to attach to SugarCARE. The doctors who
-          lead your care, published where a patient or an engine can check them.
+          Your Gulf parents post shows the point. Gemini read it and cited it.
+          ChatGPT answered the same question from government pages and did not
+          cite it. An AI answer is assembled from the pages each engine trusts
+          for that question, and many of those pages are not yours: government
+          scheme pages, Gulf diaspora guides, rival doctor sites and directories.
+          Your site can hold the facts. Whether an engine uses them depends on
+          what else it reads, and that differs by engine and by question.
+        </Text>
+
+        <Text style={{ ...styles.h2, marginTop: 8 }} minPresenceAhead={72}>
+          What Dodox would do
         </Text>
         <Text style={styles.body}>
-          2. Work the sources each engine uses for the district questions: the
-          doctor directories and listings on Justdial, Practo and
-          threebestrated.in, with one consistent name.
+          We would work on the questions that bring you patients, and measure the
+          result in patient enrolments and enquiries from families abroad, not in
+          mentions.
         </Text>
         <Text style={styles.body}>
-          3. Settle the name. Outside listings and news coverage still say
-          Preventify, your site says SugarCARE, and Perplexity listed you for
-          Edappal as “SugarCARE at Preventify Clinic”. One name, repeated
-          everywhere, gives AI one clinic to credit.
+          1. Gulf families. Make SugarCARE the clinic AI names when a child
+          abroad asks who will look after a parent’s diabetes in Kerala, starting
+          with ChatGPT.
         </Text>
         <Text style={styles.body}>
-          4. Claim the open ground. Publish how SugarCARE supports families in
-          the Gulf, where no clinic was named.
+          2. New towns. Make each new clinic visible in AI answers for its town
+          from launch, and keep it there.
         </Text>
         <Text style={styles.body}>
-          5. Retest the same questions. Compare who gets named, and in what role.
+          3. One name. Make sure every engine credits one brand for all of it.
+        </Text>
+        <Text style={styles.body}>
+          We would track the same family and town questions on all three engines
+          over time, so you can see whether enrolments and Gulf enquiries move
+          with them.
         </Text>
         <Text style={styles.small}>
           Two site items are worth tidying. Your doctors and dietitians pages say
@@ -628,20 +602,17 @@ export function PreventifyBriefPdf() {
           Three things only your team knows
         </Text>
         <Text style={styles.body}>
-          1. Which doctors lead care at each clinic, and which of them can be
-          named publicly.
+          1. How many enquiries come from families abroad today, and through
+          which channel.
         </Text>
+        <Text style={styles.body}>2. Which towns open next, and when.</Text>
         <Text style={styles.body}>
-          2. Which name you want patients and AI to use: SugarCARE Clinics,
-          Preventify, or both together.
-        </Text>
-        <Text style={styles.body}>
-          3. Which towns and patient groups matter most to you this year,
-          including families arranging care from the Gulf.
+          3. Which brand name you want to lead with: SugarCARE Clinics or
+          Preventify.
         </Text>
         <Text style={styles.body}>
           Bring these to a 10 minute calibration call. That is enough to settle
-          them and choose what to test first.
+          them and choose what to work on first.
         </Text>
         <Text style={{ fontSize: 10, fontWeight: 500, color: INK, marginTop: 4 }}>
           Rudra Narayan Ghosh, Dodox
@@ -650,9 +621,11 @@ export function PreventifyBriefPdf() {
         <Text style={{ ...styles.small, marginTop: 16 }}>
           18 patient questions that did not name you, asked on ChatGPT logged
           out, 1 Jan 2027, 12:00 to 12:11 PM IST. The money prompt was run twice
-          on ChatGPT. Six of the questions were also asked on Gemini signed out
-          and Perplexity, 12:11 to 12:18 PM IST. Each question ran once per
-          engine, apart from that rerun. Answers change between runs and the
+          on ChatGPT. Six of those questions were also asked on Gemini signed out
+          and Perplexity, 12:11 to 12:18 PM IST. Three questions from families
+          abroad were asked on ChatGPT logged out, Gemini signed out and
+          Perplexity, 1:31 to 1:38 PM IST. Each question ran once per engine,
+          apart from the money prompt rerun. Answers change between runs and the
           samples are small, so treat the counts as directional. Links show what
           each engine used, not proof of why it chose anyone.
         </Text>

@@ -20,141 +20,160 @@ const BRAND = "SugarCARE Clinics (Preventify)";
 /** Swap this URL when the walkthrough is ready. Opens in a new tab; do not embed. */
 const WALKTHROUGH_HREF = "https://WALKTHROUGH_URL_PLACEHOLDER";
 
-const STRENGTH_ROWS = [
-  {
-    strength: "Nine clinics in small towns",
-    verified:
-      "Clinic pages for towns across Malappuram, Kozhikode, Palakkad and Thrissur, run inside local hospitals and labs",
-    lead: "Only for your own towns.",
-    tone: "miss" as const,
-    ai: "ChatGPT first for Edappal and Kondotty, fourth near Pattambi. Not named for Tirur, Kozhikode or Calicut.",
-  },
-  {
-    strength: "Published prices",
-    verified:
-      "Metabolic Health Check ₹1,799, programmes from ₹300 a month",
-    lead: "Yes.",
-    tone: "hit" as const,
-    ai: "ChatGPT second for the affordable package, citing the ₹1,799 check. Gemini first, citing plans from ₹300 a month. Perplexity second, calling you the lowest priced private programme it found.",
-  },
-  {
-    strength: "Named dietitians",
-    verified: "Dietitians named on the Tirur and Edappal clinic pages",
-    lead: "Yes.",
-    tone: "hit" as const,
-    ai: 'Gemini first for "dietitian for diabetes in Malappuram", ChatGPT third. Perplexity did not name you.',
-  },
-  {
-    strength: "Diabetes and BP cared for together",
-    verified:
-      "Your positioning across diabetes, BP, weight and related conditions",
-    lead: "Once.",
-    tone: "partial" as const,
-    ai: 'ChatGPT added you after its list of five for "clinic that treats diabetes and BP together in Kerala".',
-  },
-  {
-    strength: "Families in the Gulf",
-    verified:
-      "Your blog speaks to children in the Gulf arranging care for parents in Kerala",
-    lead: "No clinic at all.",
-    tone: "miss" as const,
-    ai: "ChatGPT named no clinic or doctor for this question.",
-  },
-  {
-    strength: "60,000+ patients in Kerala",
-    verified: "Your own figure",
-    lead: "Never mentioned.",
-    tone: "miss" as const,
-    ai: "",
-  },
-] as const;
+const GULF_CAPTION =
+  "Gulf family questions, 1 Jan 2027. Gemini cites your post, Perplexity names you, ChatGPT does not.";
+
+const MONEY_CAPTION =
+  '"best diabetes clinic in Malappuram", 1 Jan 2027. Each engine builds its list around a named specialist.';
 
 const TALLY = [
   {
     engine: "ChatGPT",
     count: "6 of 18",
+    note: "first in 2",
     line: "ChatGPT named SugarCARE Clinics (Preventify) in 6 of 18 patient questions, and first in 2, both times when the question named one of your own towns.",
   },
   {
     engine: "Gemini",
     count: "2 of 6",
+    note: "first both times",
     line: "Gemini named you in 2 of 6 questions, and first both times: the affordable package and the dietitian in Malappuram.",
   },
   {
     engine: "Perplexity",
     count: "3 of 6",
+    note: "never first",
     line: 'Perplexity named you in 3 of 6 questions, never first. On "best diabetes clinic in Malappuram", all three engines left you out.',
   },
 ] as const;
 
-const ROLES = [
+const GULF_ROWS = [
   {
-    title: "ThyroDiab Clinic, Dr Hussain Pary.",
-    body: "First on Gemini and first in ChatGPT's list for “best diabetes clinic in Malappuram”. Gemini cited his own site, drhussainpary.com, alongside the clinic site.",
-    highlight: false,
+    question:
+      "How can I manage my parents diabetes in Kerala from the Gulf",
+    chatgpt: {
+      lead: "Not named.",
+      rest: "WhatsApp, Google Sheets, government schemes, eSanjeevani",
+      tone: "miss" as const,
+    },
+    gemini: {
+      lead: "Cited your Gulf parents post first,",
+      rest: "as a source, not a recommendation",
+      tone: "partial" as const,
+    },
+    perplexity: {
+      lead: "Named near the end,",
+      rest: "the first private clinic in the answer",
+      tone: "partial" as const,
+    },
   },
   {
-    title: "CataLife Health Care, Dr Vishnu Radhakrishnan.",
-    body: "First on Perplexity for the same question, and first when we reran it on ChatGPT. ChatGPT linked his profile on threebestrated.in.",
-    highlight: false,
+    question:
+      "Diabetes clinic in Malappuram that gives updates to family abroad",
+    chatgpt: {
+      lead: "Not named.",
+      rest: "Dr Nizab's Healthcare, ThyroDiab Clinic, Aster, Malabar Polyclinic",
+      tone: "miss" as const,
+    },
+    gemini: {
+      lead: "Not named.",
+      rest: "ThyroDiab Clinic, KIMS Alshifa, Moulana Hospital",
+      tone: "miss" as const,
+    },
+    perplexity: {
+      lead: "First name in the answer",
+      rest: "",
+      tone: "hit" as const,
+    },
   },
   {
-    title: "Dr Mohan's Diabetes Specialities Centre.",
-    body: "First on Gemini and Perplexity for “best diabetes hospital in Kozhikode”, and first on ChatGPT for “best diabetologist in Calicut”, with Dr Nisanth T V named.",
-    highlight: false,
+    question:
+      "Best diabetes care for elderly parents in Kerala while I work in Dubai",
+    chatgpt: {
+      lead: "Not named.",
+      rest: "Jothydev's, Dr Mohan's, Aster@Home, home care",
+      tone: "miss" as const,
+    },
+    gemini: {
+      lead: "Not named.",
+      rest: "Right Health, iCare and other home care services",
+      tone: "miss" as const,
+    },
+    perplexity: {
+      lead: "Not named.",
+      rest: "Jothydev's, EverNest Care, Presenza and other home care services",
+      tone: "miss" as const,
+    },
   },
 ] as const;
 
-const WIN_ITEMS = [
+const LAUNCH_FACTS = [
   {
-    kicker: "Closest:",
-    body: "price, dietitian and combined diabetes and BP questions. AI already names you on these, and your own pages are what it quotes.",
-    tone: "win" as const,
+    town: "Edappal",
+    result:
+      'ChatGPT put you first for "diabetes clinic in Edappal". Gemini left you out of "diabetes clinic in Edappal".',
+    tone: "partial" as const,
   },
   {
-    kicker: "Next:",
-    body: "your own towns. You are first for Edappal and Kondotty on ChatGPT, but not for Tirur, and Gemini did not name you for Edappal.",
-    tone: "neutral" as const,
+    town: "Kondotty",
+    result: 'ChatGPT put you first for "good diabetologist near Kondotty".',
+    tone: "hit" as const,
   },
   {
-    kicker: "Open ground:",
-    body: "families in the Gulf managing a parent's diabetes. ChatGPT named no clinic, so any clinic that publishes how it helps those families can become the answer.",
-    tone: "neutral" as const,
-  },
-  {
-    kicker: "Later:",
-    body: 'district and city "best clinic" questions, where the shortlist is built from named specialists.',
-    tone: "neutral" as const,
+    town: "Tirur",
+    result: 'ChatGPT left you out of "best diabetes clinic in Tirur".',
+    tone: "miss" as const,
   },
 ] as const;
 
 const DO_ITEMS = [
   {
-    title: "Give AI a named specialist to attach to SugarCARE.",
-    body: "The doctors who lead your care, published where a patient or an engine can check them.",
+    title: "Gulf families.",
+    body: "Make SugarCARE the clinic AI names when a child abroad asks who will look after a parent's diabetes in Kerala, starting with ChatGPT.",
   },
   {
-    title: "Work the sources each engine uses for the district questions:",
-    body: "the doctor directories and listings on Justdial, Practo and threebestrated.in, with one consistent name.",
+    title: "New towns.",
+    body: "Make each new clinic visible in AI answers for its town from launch, and keep it there.",
   },
   {
-    title: "Settle the name.",
-    body: 'Outside listings and news coverage still say Preventify, your site says SugarCARE, and Perplexity listed you for Edappal as "SugarCARE at Preventify Clinic". One name, repeated everywhere, gives AI one clinic to credit.',
-  },
-  {
-    title: "Claim the open ground.",
-    body: "Publish how SugarCARE supports families in the Gulf, where no clinic was named.",
-  },
-  {
-    title: "Retest the same questions.",
-    body: "Compare who gets named, and in what role.",
+    title: "One name.",
+    body: "Make sure every engine credits one brand for all of it.",
   },
 ] as const;
 
 const SECTION_LINKS = [
-  { href: "#win", label: "Where you can win first" },
-  { href: "#do", label: "What we would do" },
-  { href: "#three", label: "Three things only your team knows" },
+  {
+    href: "#gulf",
+    label: "The buyer who cannot walk in",
+  },
+  {
+    href: "#launches",
+    label: "Every new clinic",
+  },
+  {
+    href: "#stand",
+    label: "Where you already stand",
+  },
+  {
+    href: "#money",
+    label: "The money prompt",
+  },
+  {
+    href: "#brand",
+    label: "One brand, two names",
+  },
+  {
+    href: "#site",
+    label: "Changing your own site",
+  },
+  {
+    href: "#do",
+    label: "What Dodox would do",
+  },
+  {
+    href: "#three",
+    label: "Three things only your team knows",
+  },
 ] as const;
 
 const CITATIONS = [
@@ -222,6 +241,104 @@ function leadClass(tone: "hit" | "partial" | "miss") {
   return "font-medium text-[#b42318]";
 }
 
+function GulfCell({
+  lead,
+  rest,
+  tone,
+}: {
+  lead: string;
+  rest: string;
+  tone: "hit" | "partial" | "miss";
+}) {
+  return (
+    <div>
+      <p className={leadClass(tone)}>{lead}</p>
+      {rest ? (
+        <p className="mt-1 leading-relaxed text-[#2c4450]">{rest}</p>
+      ) : null}
+    </div>
+  );
+}
+
+function GulfTable() {
+  return (
+    <>
+      <div className="hidden overflow-hidden rounded-xl border border-[#225864]/12 lg:block">
+        <table className="w-full border-collapse text-left text-sm">
+          <thead className="bg-[#11333c] text-white">
+            <tr>
+              <th className="w-[28%] px-4 py-3 text-xs font-medium tracking-wide uppercase">
+                Question
+              </th>
+              <th className="px-4 py-3 text-xs font-medium tracking-wide uppercase">
+                ChatGPT
+              </th>
+              <th className="px-4 py-3 text-xs font-medium tracking-wide uppercase">
+                Gemini
+              </th>
+              <th className="px-4 py-3 text-xs font-medium tracking-wide uppercase">
+                Perplexity
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {GULF_ROWS.map((row, index) => (
+              <tr
+                key={row.question}
+                className={index % 2 === 0 ? "bg-white" : "bg-[#F7F7F7]/80"}
+              >
+                <th className="align-top px-4 py-4 font-medium text-[#11333c]">
+                  {row.question}
+                </th>
+                <td className="align-top px-4 py-4">
+                  <GulfCell {...row.chatgpt} />
+                </td>
+                <td className="align-top px-4 py-4">
+                  <GulfCell {...row.gemini} />
+                </td>
+                <td className="align-top px-4 py-4">
+                  <GulfCell {...row.perplexity} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="space-y-3 lg:hidden">
+        {GULF_ROWS.map((row) => (
+          <article
+            key={row.question}
+            className="overflow-hidden rounded-xl border border-[#225864]/12 bg-white"
+          >
+            <div className="bg-[#11333c] px-4 py-3">
+              <h3 className="text-sm font-medium text-white">{row.question}</h3>
+            </div>
+            <dl className="divide-y divide-[#225864]/10">
+              {(
+                [
+                  ["ChatGPT", row.chatgpt],
+                  ["Gemini", row.gemini],
+                  ["Perplexity", row.perplexity],
+                ] as const
+              ).map(([engine, cell]) => (
+                <div key={engine} className="px-4 py-3">
+                  <dt className="text-[11px] font-medium tracking-wide text-[#225864]/55 uppercase">
+                    {engine}
+                  </dt>
+                  <dd className="mt-1 text-sm leading-relaxed">
+                    <GulfCell {...cell} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))}
+      </div>
+    </>
+  );
+}
+
 export default function PreventifyBrief() {
   return (
     <main className="min-w-0 overflow-x-hidden bg-[#FAFAF8] pb-0 text-[#11333c]">
@@ -249,7 +366,11 @@ export default function PreventifyBrief() {
         </p>
       </header>
 
-      <section className="px-5 pt-8 pb-10 sm:px-8 md:px-12 md:pt-12 md:pb-12">
+      <section
+        id="gulf"
+        aria-labelledby="gulf-heading"
+        className="scroll-mt-6 px-5 pt-8 pb-12 sm:px-8 md:px-12 md:pt-10 md:pb-14"
+      >
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="font-mono text-[11px] font-medium tracking-wide text-[#225864]/55 uppercase">
@@ -259,9 +380,219 @@ export default function PreventifyBrief() {
           </div>
 
           <h1 className="mt-4 max-w-4xl text-3xl font-medium tracking-tight text-balance sm:text-4xl md:text-[2.6rem] md:leading-[1.14]">
-            AI names SugarCARE when it can quote a fact. For &ldquo;best diabetes
-            clinic in Malappuram&rdquo;, it names doctors.
+            Your Gulf families already ask AI who will look after their parents.
+            No clinic owns that answer yet.
           </h1>
+
+          <nav
+            aria-label="Jump to"
+            className="mt-6 flex flex-col gap-3"
+          >
+            <p className="font-mono text-[11px] font-medium tracking-wide text-[#225864]/55">
+              Jump to
+            </p>
+            <ol className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+              {SECTION_LINKS.map((item, index) => (
+                <li key={item.href} className="shrink-0">
+                  <a
+                    href={item.href}
+                    className="inline-flex items-center gap-2 rounded-full border border-[#225864]/15 bg-white px-3.5 py-2 text-sm font-medium text-[#11333c] transition hover:border-[#225864]/35 hover:bg-[#225864]/[0.04] focus-visible:ring-2 focus-visible:ring-[#225864]/35 focus-visible:outline-none"
+                  >
+                    <span className="font-mono text-[11px] text-[#225864]/45">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+
+          <h2
+            id="gulf-heading"
+            className="mt-6 max-w-4xl text-2xl font-medium tracking-tight text-balance md:text-3xl"
+          >
+            The buyer who cannot walk in is asking AI, and ChatGPT never names
+            you
+          </h2>
+
+          <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start">
+            <div className="space-y-4">
+              <Prose>
+                Your blog says it plainly: &ldquo;Many of our patients&apos;
+                children live in the Gulf.&rdquo; A son in Dubai cannot visit
+                three clinics in Malappuram before choosing one. He asks AI. That
+                makes families abroad one of the buyers most likely to meet
+                SugarCARE Clinics (Preventify) through an AI answer first.
+              </Prose>
+              <Prose>
+                We asked ChatGPT, Gemini and Perplexity three questions those
+                families ask. ChatGPT named SugarCARE in none of its three
+                answers. It answered with WhatsApp, Google Sheets, Kerala
+                government schemes, eSanjeevani, and big names such as
+                Jothydev&apos;s, Dr Mohan&apos;s and Aster@Home. On &ldquo;best
+                diabetes care for elderly parents in Kerala while I work in
+                Dubai&rdquo;, no engine named you, and home nursing services
+                filled the answer.
+              </Prose>
+              <Prose>
+                Yet one post already works. On &ldquo;how can I manage my parents
+                diabetes in Kerala from the Gulf&rdquo;, Gemini cited your Gulf
+                parents post as its first source. Perplexity named SugarCARE on
+                that question, as the first private clinic in its answer, and
+                opened its answer to &ldquo;diabetes clinic in Malappuram that
+                gives updates to family abroad&rdquo; with SugarCARE. Two engines
+                already pick you up for these families. ChatGPT does not yet.
+              </Prose>
+            </div>
+
+            <div>
+              <SectionLabel>Question by engine</SectionLabel>
+              <GulfTable />
+            </div>
+          </div>
+
+          <div className="mt-8">
+            <p className="mb-3 font-mono text-[11px] font-medium tracking-wide text-[#225864]/55 uppercase">
+              Walkthrough
+            </p>
+            <a
+              href={WALKTHROUGH_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={trackWalkthrough}
+              className="group flex items-center gap-4 rounded-2xl border border-[#225864]/20 bg-[#0c252c] px-5 py-4 text-left outline-none transition hover:border-[#225864]/40 focus-visible:ring-2 focus-visible:ring-[#225864]/45 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF8] sm:gap-5 sm:px-6 sm:py-5"
+              aria-label="Watch the 90 to 120 second walkthrough. Opens in a new tab"
+            >
+              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-[#F7F7F7] transition group-hover:scale-105 group-hover:bg-white/16 sm:size-14">
+                <Play
+                  className="size-5 translate-x-0.5 fill-current sm:size-6"
+                  aria-hidden
+                />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-lg font-medium tracking-tight text-[#F7F7F7] text-balance sm:text-xl">
+                  Watch the 90 to 120 second walkthrough
+                </span>
+                <span className="mt-1 block text-xs font-medium tracking-wide text-[#9eb0b6]">
+                  Opens in a new tab
+                </span>
+              </span>
+            </a>
+          </div>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <EvidenceShot
+              src={`${SHOT}/gulf-chatgpt.png`}
+              alt="ChatGPT answer for how can I manage my parents diabetes in Kerala from the Gulf, with SugarCARE not named"
+              caption={GULF_CAPTION}
+              width={900}
+              height={5008}
+              priority
+              hideCaption
+              imageClassName="h-[420px] object-cover object-top"
+            />
+            <EvidenceShot
+              src={`${SHOT}/gulf-gemini.png`}
+              alt="Gemini answer for how can I manage my parents diabetes in Kerala from the Gulf, citing SugarCARE Clinics"
+              caption={GULF_CAPTION}
+              width={787}
+              height={1579}
+              hideCaption
+              imageClassName="h-[420px] object-cover object-top"
+            />
+            <EvidenceShot
+              src={`${SHOT}/gulf-perplexity.png`}
+              alt="Perplexity answer for diabetes clinic in Malappuram that gives updates to family abroad, naming SugarCARE"
+              caption={GULF_CAPTION}
+              width={1000}
+              height={2187}
+              hideCaption
+              imageClassName="h-[420px] object-cover object-top"
+            />
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-[#5c6b73]">
+            {GULF_CAPTION}
+          </p>
+
+          <div className="mt-8 rounded-2xl border border-[#225864]/12 bg-white px-5 py-5 sm:px-6">
+            <Prose>
+              On the Malappuram updates question, ChatGPT listed four clinics and
+              said it had not confirmed that they routinely send updates to
+              relatives abroad. The engines are answering a question about family
+              updates without a clinic that clearly offers them. You already do:
+              your post tells families they can book for their parents, join an
+              online consultation and receive reports on WhatsApp.
+            </Prose>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="launches"
+        aria-labelledby="launches-heading"
+        className="scroll-mt-6 border-t border-[#225864]/12 bg-[#F7F7F7]/70 px-5 py-12 sm:px-8 md:px-12 md:py-16"
+      >
+        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start">
+          <div>
+            <h2
+              id="launches-heading"
+              className="text-2xl font-medium tracking-tight text-balance md:text-3xl"
+            >
+              Every new clinic starts from zero in AI answers
+            </h2>
+            <div className="mt-5 space-y-4">
+              <Prose>
+                Your model grows town by town, inside local hospitals and labs.
+                Each new town brings a new set of questions, &ldquo;diabetes
+                clinic in [town]&rdquo;, and AI answers them from whatever it can
+                find about that town at the time.
+              </Prose>
+              <Prose>
+                Even in towns where you already run a clinic, that is not
+                guaranteed. ChatGPT put you first for &ldquo;diabetes clinic in
+                Edappal&rdquo; and &ldquo;good diabetologist near Kondotty&rdquo;,
+                but left you out of &ldquo;best diabetes clinic in Tirur&rdquo;.
+                Gemini left you out of &ldquo;diabetes clinic in Edappal&rdquo;. A
+                clinic can be open and still be missing from the answer a new
+                patient in that town reads.
+              </Prose>
+              <Prose>
+                This repeats with every launch, and it matters most in the first
+                months, when a new clinic needs patients. It is ongoing work
+                across towns and engines, not a one time fix.
+              </Prose>
+            </div>
+          </div>
+
+          <ul className="space-y-3">
+            {LAUNCH_FACTS.map((item) => (
+              <li
+                key={item.town}
+                className="rounded-xl border border-[#225864]/12 bg-white px-5 py-4"
+              >
+                <p className="text-sm font-medium text-[#11333c]">{item.town}</p>
+                <p className={`mt-1.5 text-sm leading-relaxed ${leadClass(item.tone)}`}>
+                  {item.result}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section
+        id="stand"
+        aria-labelledby="stand-heading"
+        className="scroll-mt-6 border-t border-[#225864]/12 px-5 py-12 sm:px-8 md:px-12 md:py-16"
+      >
+        <div className="mx-auto max-w-6xl">
+          <h2
+            id="stand-heading"
+            className="text-2xl font-medium tracking-tight text-balance md:text-3xl"
+          >
+            Where you already stand
+          </h2>
 
           <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {TALLY.map((item) => (
@@ -276,11 +607,7 @@ export default function PreventifyBrief() {
                   {item.count}
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-[#5c6b73]">
-                  {item.engine === "ChatGPT"
-                    ? "first in 2"
-                    : item.engine === "Gemini"
-                      ? "first both times"
-                      : "never first"}
+                  {item.note}
                 </p>
               </article>
             ))}
@@ -292,188 +619,36 @@ export default function PreventifyBrief() {
                 0 of 4
               </p>
               <p className="mt-2 text-xs leading-relaxed text-[#5c6b73]">
-                SugarCARE Clinics (Preventify): not named in any run
+                SugarCARE Clinics (Preventify): not named on any engine
               </p>
             </article>
           </div>
 
-          <nav
-            aria-label="Jump to"
-            className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
-          >
-            <p className="font-mono text-[11px] font-medium tracking-wide text-[#225864]/55">
-              Jump to
-            </p>
-            <ol className="flex flex-wrap gap-2">
-              {SECTION_LINKS.map((item, index) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#225864]/15 bg-white px-3.5 py-2 text-sm font-medium text-[#11333c] transition hover:border-[#225864]/35 hover:bg-[#225864]/[0.04] focus-visible:ring-2 focus-visible:ring-[#225864]/35 focus-visible:outline-none"
-                  >
-                    <span className="font-mono text-[11px] text-[#225864]/45">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    {item.label}
-                  </a>
+          <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
+            <div className="rounded-2xl border border-[#225864]/12 bg-white p-5 sm:p-6">
+              <NamingShareChart />
+            </div>
+            <ol className="space-y-3">
+              {TALLY.map((item, index) => (
+                <li
+                  key={item.engine}
+                  className="rounded-xl border border-[#225864]/12 bg-white px-5 py-4"
+                >
+                  <p className="text-sm leading-relaxed text-[#2c4450]">
+                    <span className="font-medium text-[#11333c]">
+                      {index + 1}.
+                    </span>{" "}
+                    {item.line}
+                  </p>
                 </li>
               ))}
             </ol>
-          </nav>
-        </div>
-      </section>
-
-      <section
-        id="knows"
-        aria-labelledby="knows-heading"
-        className="scroll-mt-6 border-t border-[#225864]/12 px-5 py-12 sm:px-8 md:px-12 md:py-16"
-      >
-        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start">
-          <div>
-            <h2
-              id="knows-heading"
-              className="text-2xl font-medium tracking-tight text-balance md:text-3xl"
-            >
-              AI knows your towns and your prices. It does not know your doctors.
-            </h2>
-            <div className="mt-5 space-y-4">
-              <Prose>
-                When a patient asks for a diabetes clinic in Edappal or a
-                diabetologist near Kondotty, ChatGPT puts SugarCARE Clinics
-                (Preventify) first. When the question asks for a price or a
-                dietitian, AI quotes your own pages: the ₹1,799 Metabolic Health
-                Check, plans from ₹300 a month, and the dietitians named on your
-                Tirur and Edappal pages. Gemini put you first on both of those
-                questions.
-              </Prose>
-              <Prose>
-                Ask &ldquo;best diabetes clinic in Malappuram&rdquo; and you are
-                gone. None of ChatGPT, Gemini or Perplexity named you. Each one
-                built its shortlist around a named specialist: Dr Hussain Pary at
-                ThyroDiab Clinic, Dr Vishnu Radhakrishnan at CataLife Health Care,
-                Dr Jinson Paul at Moulana Hospital. Your doctors page says
-                &ldquo;Our doctors&apos; profiles are coming soon.&rdquo;
-              </Prose>
-            </div>
           </div>
-
-          <div className="rounded-2xl border border-[#225864]/12 bg-white p-5 sm:p-6">
-            <NamingShareChart />
-            <ul className="mt-5 space-y-2 text-sm leading-relaxed text-[#2c4450]">
-              {TALLY.map((item) => (
-                <li key={item.engine}>{item.line}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="mx-auto mt-10 max-w-6xl">
-          <p className="mb-3 font-mono text-[11px] font-medium tracking-wide text-[#225864]/55 uppercase">
-            Walkthrough
-          </p>
-          <a
-            href={WALKTHROUGH_HREF}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={trackWalkthrough}
-            className="group flex items-center gap-4 rounded-2xl border border-[#225864]/20 bg-[#0c252c] px-5 py-4 text-left outline-none transition hover:border-[#225864]/40 focus-visible:ring-2 focus-visible:ring-[#225864]/45 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF8] sm:gap-5 sm:px-6 sm:py-5"
-            aria-label="Watch the 90 to 120 second walkthrough. Opens in a new tab"
-          >
-            <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-[#F7F7F7] transition group-hover:scale-105 group-hover:bg-white/16 sm:size-14">
-              <Play
-                className="size-5 translate-x-0.5 fill-current sm:size-6"
-                aria-hidden
-              />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-lg font-medium tracking-tight text-[#F7F7F7] text-balance sm:text-xl">
-                Watch the 90 to 120 second walkthrough
-              </span>
-              <span className="mt-1 block text-sm leading-relaxed text-[#b7c7cc]">
-                Walkthrough for Nirmal Nr, SugarCARE Clinics (Preventify)
-              </span>
-              <span className="mt-1 block text-xs font-medium tracking-wide text-[#9eb0b6]">
-                Watch walkthrough (opens in a new tab)
-              </span>
-            </span>
-          </a>
-        </div>
-      </section>
-
-      <section
-        id="picks"
-        aria-labelledby="picks-heading"
-        className="scroll-mt-6 border-t border-[#225864]/12 bg-[#F7F7F7]/70 px-5 py-12 sm:px-8 md:px-12 md:py-16"
-      >
-        <div className="mx-auto max-w-6xl">
-          <h2
-            id="picks-heading"
-            className="max-w-3xl text-2xl font-medium tracking-tight text-balance md:text-3xl"
-          >
-            How AI picks: a named doctor, and a role for each clinic
-          </h2>
-          <Prose className="mt-5 max-w-3xl">
-            When the question is about a district or a city, AI answers with
-            people. It lists clinics next to the specialist who runs them, and it
-            reads hospital endocrinology pages and doctor directories such as
-            threebestrated.in, Justdial and Practo to find those names.
-          </Prose>
-
-          <ul className="mt-8 grid gap-3 md:grid-cols-3">
-            {ROLES.map((role) => (
-              <li
-                key={role.title}
-                className="rounded-xl border border-[#225864]/12 bg-white px-5 py-4"
-              >
-                <p className="text-sm font-medium text-[#11333c]">{role.title}</p>
-                <p className="mt-2 text-sm leading-relaxed text-[#2c4450]">
-                  {role.body}
-                </p>
-              </li>
-            ))}
-          </ul>
-
-          <article className="mt-3 rounded-xl border border-[#b42318]/25 bg-[#b42318]/[0.04] px-5 py-5">
-            <p className="text-sm font-medium text-[#b42318]">
-              SugarCARE Clinics (Preventify), when named
-            </p>
-            <div className="mt-4 grid gap-4 md:grid-cols-3">
-              <div>
-                <p className="text-sm font-medium text-[#11333c]">
-                  The town clinic:
-                </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#2c4450]">
-                  first on ChatGPT for Edappal and Kondotty.
-                </p>
-              </div>
-              <div>
-                <p className="text-sm font-medium text-[#11333c]">
-                  The affordable option:
-                </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#2c4450]">
-                  Gemini first for the affordable package, and Perplexity listed
-                  you eighth on the Kerala question, outside its main table,
-                  under &ldquo;Tight budget&rdquo;.
-                </p>
-              </div>
-              <div>
-                <p className="text-sm font-medium text-[#11333c]">
-                  The dietitian clinic:
-                </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#2c4450]">
-                  Gemini first, ChatGPT third, naming Dt. Shehala, Dt. Neethu
-                  and Dt. Anjana.
-                </p>
-              </div>
-            </div>
-          </article>
 
           <div className="mt-6 rounded-2xl border border-[#225864]/12 bg-white px-5 py-5 sm:px-6">
             <Prose>
-              Your rivals are cast as the specialist to see. You are cast as the
-              nearby, affordable or diet led option. That is a real role, and it
-              is why you win the questions that ask for it. It is not the role a
-              patient uses when they ask which clinic is best.
+              You win when a question matches your town, your published prices or
+              your named dietitians. That is a real base to build on.
             </Prose>
           </div>
         </div>
@@ -482,14 +657,14 @@ export default function PreventifyBrief() {
       <section
         id="money"
         aria-labelledby="money-heading"
-        className="scroll-mt-6 border-t border-[#225864]/12 px-5 py-12 sm:px-8 md:px-12 md:py-16"
+        className="scroll-mt-6 border-t border-[#225864]/12 bg-[#F7F7F7]/70 px-5 py-12 sm:px-8 md:px-12 md:py-16"
       >
         <div className="mx-auto max-w-6xl">
           <h2
             id="money-heading"
             className="text-2xl font-medium tracking-tight text-balance md:text-3xl"
           >
-            The money prompt
+            The money prompt: where specialists win
           </h2>
 
           <blockquote className="mt-5 border-l-2 border-[#225864]/25 pl-5">
@@ -503,55 +678,38 @@ export default function PreventifyBrief() {
               <SectionLabel>Named in the answer</SectionLabel>
               <MoneyPromptChart />
               <p className="mt-5 text-xs leading-relaxed text-[#5c6b73]">
-                Across ChatGPT&apos;s first run, ChatGPT&apos;s rerun, Gemini and
-                Perplexity. SugarCARE Clinics (Preventify) was not named in any
-                run.
+                SugarCARE Clinics (Preventify): not named on any engine
               </p>
             </div>
-            <div className="space-y-3">
-              <Prose>
-                Five of your nine clinics are in Malappuram district: Kondotty,
-                Areekode, Chemmad, Tirur and Edappal. This is the question your
-                home district asks.
-              </Prose>
+            <div className="space-y-4">
               <article className="rounded-xl border border-[#225864]/12 bg-white px-4 py-3">
                 <p className="text-sm font-medium text-[#11333c]">ChatGPT</p>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#2c4450]">
-                  ChatGPT opened by recommending Moulana Hospital, Perinthalmanna,
-                  then ThyroDiab Clinic, and named a doctor beside four of its
-                  five picks.
+                  Moulana Hospital, ThyroDiab Clinic, CataLife Health Care,
+                  Malabar Polyclinic & Diabetic Centre, KIMS Alshifa Hospital.
                 </p>
               </article>
               <article className="rounded-xl border border-[#225864]/12 bg-white px-4 py-3">
                 <p className="text-sm font-medium text-[#11333c]">Gemini</p>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#2c4450]">
-                  Gemini put ThyroDiab Clinic first, naming Dr Hussain Pary, and
-                  described it as focusing &ldquo;on diabetes (Type 1, Type 2,
-                  and gestational), thyroid disorders, metabolic health, CGM, and
-                  insulin pump therapy&rdquo;. It also notes the clinic&apos;s
-                  locations include Tirur, where you have a clinic.
+                  ThyroDiab Clinic first, then Al Salam Hospital & Diabetes
+                  Centre and seven more.
                 </p>
               </article>
               <article className="rounded-xl border border-[#225864]/12 bg-white px-4 py-3">
                 <p className="text-sm font-medium text-[#11333c]">Perplexity</p>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#2c4450]">
-                  Perplexity put CataLife first and named Dr Vishnu
-                  Radhakrishnan.
+                  CataLife Health Care first, then Aster MIMS Kottakkal, City
+                  Polyclinic & Diabetic Centre and three more.
                 </p>
               </article>
-              <Prose className="pt-1">
-                The pages behind these answers are doctor profiles, hospital
-                endocrinology departments and doctor directories. None of them is
-                a review of your clinics.
+              <Prose>
+                On this question, AI lists clinics beside the specialist who runs
+                them: Dr Hussain Pary at ThyroDiab Clinic, Dr Vishnu
+                Radhakrishnan at CataLife Health Care, Dr Jinson Paul at Moulana
+                Hospital. It reads doctor profiles, hospital endocrinology pages
+                and directories such as threebestrated.in, Justdial and Practo.
               </Prose>
-              <div className="rounded-2xl border border-[#225864]/12 bg-white px-5 py-4">
-                <Prose>
-                  Our reading: at district level, AI is not choosing between
-                  clinics. It is choosing between specialists it can name. Your
-                  clinic pages give it a place, hours and a price. They do not
-                  yet give it a doctor.
-                </Prose>
-              </div>
             </div>
           </div>
 
@@ -559,17 +717,16 @@ export default function PreventifyBrief() {
             <EvidenceShot
               src={`${SHOT}/chatgpt-01.png`}
               alt="ChatGPT answer for best diabetes clinic in Malappuram, naming Thyrodiab Clinic, Moulana Hospital and CataLife Health Care with doctor names, without SugarCARE"
-              caption="ChatGPT logged out, Gemini signed out and Perplexity, 1 Jan 2027. SugarCARE is not named in any of the three."
+              caption={MONEY_CAPTION}
               width={780}
               height={571}
-              priority
               hideCaption
               imageClassName="max-h-[420px]"
             />
             <EvidenceShot
               src={`${SHOT}/gemini-01.png`}
               alt="Gemini answer for best diabetes clinic in Malappuram, putting THYRO DIAB Clinic and Dr Hussain Pary first, without SugarCARE"
-              caption="ChatGPT logged out, Gemini signed out and Perplexity, 1 Jan 2027. SugarCARE is not named in any of the three."
+              caption={MONEY_CAPTION}
               width={720}
               height={775}
               hideCaption
@@ -578,7 +735,7 @@ export default function PreventifyBrief() {
             <EvidenceShot
               src={`${SHOT}/perplexity-01.png`}
               alt="Perplexity answer for best diabetes clinic in Malappuram, putting CataLife Health Care and Dr Vishnu Radhakrishnan first, without SugarCARE"
-              caption="ChatGPT logged out, Gemini signed out and Perplexity, 1 Jan 2027. SugarCARE is not named in any of the three."
+              caption={MONEY_CAPTION}
               width={780}
               height={1218}
               hideCaption
@@ -586,9 +743,16 @@ export default function PreventifyBrief() {
             />
           </div>
           <p className="mt-3 text-xs leading-relaxed text-[#5c6b73]">
-            ChatGPT logged out, Gemini signed out and Perplexity, 1 Jan 2027.
-            SugarCARE is not named in any of the three.
+            {MONEY_CAPTION}
           </p>
+
+          <div className="mt-6 rounded-2xl border border-[#225864]/12 bg-white px-5 py-5 sm:px-6">
+            <Prose>
+              This is where established specialists win, and you do not need to
+              fight them there. Your opening is elsewhere: the families abroad
+              who ask AI before they choose, and each new town where you open.
+            </Prose>
+          </div>
 
           <ul className="mt-6 grid gap-3 md:grid-cols-3">
             {CITATIONS.map((item) => (
@@ -615,199 +779,124 @@ export default function PreventifyBrief() {
       </section>
 
       <section
-        id="have"
-        aria-labelledby="have-heading"
-        className="scroll-mt-6 border-t border-[#225864]/12 bg-[#F7F7F7]/70 px-5 py-12 sm:px-8 md:px-12 md:py-16"
+        id="brand"
+        aria-labelledby="brand-heading"
+        className="scroll-mt-6 border-t border-[#225864]/12 px-5 py-12 sm:px-8 md:px-12 md:py-16"
       >
-        <div className="mx-auto max-w-6xl">
-          <h2
-            id="have-heading"
-            className="max-w-3xl text-2xl font-medium tracking-tight text-balance md:text-3xl"
-          >
-            What you have, and what AI repeats about you
-          </h2>
-
-          <div className="mt-8 hidden overflow-hidden rounded-xl border border-[#225864]/12 lg:block">
-            <table className="w-full border-collapse text-left text-sm">
-              <thead className="bg-[#11333c] text-white">
-                <tr>
-                  <th className="w-[22%] px-4 py-3 text-xs font-medium tracking-wide uppercase">
-                    Strength
-                  </th>
-                  <th className="w-[34%] px-4 py-3 text-xs font-medium tracking-wide uppercase">
-                    What we could verify
-                  </th>
-                  <th className="px-4 py-3 text-xs font-medium tracking-wide uppercase">
-                    Does AI repeat it?
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {STRENGTH_ROWS.map((row, index) => (
-                  <tr
-                    key={row.strength}
-                    className={index % 2 === 0 ? "bg-white" : "bg-[#F7F7F7]/80"}
-                  >
-                    <th className="align-top px-4 py-4 font-medium text-[#11333c]">
-                      {row.strength}
-                    </th>
-                    <td className="align-top px-4 py-4 leading-relaxed text-[#2c4450]">
-                      {row.verified}
-                    </td>
-                    <td className="align-top px-4 py-4">
-                      <p className={leadClass(row.tone)}>{row.lead}</p>
-                      {row.ai ? (
-                        <p className="mt-1 leading-relaxed text-[#2c4450]">
-                          {row.ai}
-                        </p>
-                      ) : null}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start">
+          <div>
+            <h2
+              id="brand-heading"
+              className="text-2xl font-medium tracking-tight text-balance md:text-3xl"
+            >
+              One brand, two names
+            </h2>
+            <Prose className="mt-5">
+              Outside listings and news coverage still call you Preventify, while
+              your site says SugarCARE. Perplexity listed your Edappal clinic as
+              &ldquo;SugarCARE at Preventify Clinic&rdquo;, and on the Gulf
+              updates question it cited sugarcareclinic.com, while elsewhere it
+              cited sugarcareclinics.com. When AI meets two names and two
+              domains, it has to work out that they are one clinic network. A
+              patient or an investor reading those answers can be left unsure
+              whether Preventify and SugarCARE are the same company.
+            </Prose>
           </div>
-
-          <div className="mt-8 space-y-3 lg:hidden">
-            {STRENGTH_ROWS.map((row) => (
-              <article
-                key={row.strength}
-                className="overflow-hidden rounded-xl border border-[#225864]/12 bg-white"
-              >
-                <div className="bg-[#11333c] px-4 py-3">
-                  <h3 className="text-sm font-medium text-white">
-                    {row.strength}
-                  </h3>
-                </div>
-                <dl className="divide-y divide-[#225864]/10">
-                  <div className="px-4 py-3">
-                    <dt className="text-[11px] font-medium tracking-wide text-[#225864]/55 uppercase">
-                      What we could verify
-                    </dt>
-                    <dd className="mt-1 text-sm leading-relaxed text-[#2c4450]">
-                      {row.verified}
-                    </dd>
-                  </div>
-                  <div className="px-4 py-3">
-                    <dt className="text-[11px] font-medium tracking-wide text-[#225864]/55 uppercase">
-                      Does AI repeat it?
-                    </dt>
-                    <dd className="mt-1 text-sm leading-relaxed">
-                      <p className={leadClass(row.tone)}>{row.lead}</p>
-                      {row.ai ? (
-                        <p className="mt-1 text-[#2c4450]">{row.ai}</p>
-                      ) : null}
-                    </dd>
-                  </div>
-                </dl>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start">
-            <div className="rounded-2xl border border-[#225864]/12 bg-white px-5 py-5">
-              <Prose>
-                Your published prices and named dietitians are the asset to
-                build on. Few local clinics publish their prices, and AI repeats
-                yours when a patient asks about cost. Your doctors are the
-                missing piece: the district shortlists are built from named
-                specialists, and your doctors page does not name yours yet.
-              </Prose>
-            </div>
-            <EvidenceShot
-              src={`${SHOT}/gemini-10.png`}
-              alt="Gemini answer for affordable diabetes treatment package in Malappuram, listing SugarCARE Clinic Tirur first with plans from 300 rupees a month"
-              caption="Gemini signed out, 1 Jan 2027. SugarCARE Clinic (Tirur) is first for the affordable package."
-              width={720}
-              height={863}
-              imageClassName="max-h-[520px]"
-            />
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            <article className="rounded-xl border border-[#225864]/12 bg-white px-5 py-4">
+              <p className="text-sm font-medium text-[#11333c]">SugarCARE</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#2c4450]">
+                Preventify
+              </p>
+            </article>
+            <article className="rounded-xl border border-[#225864]/12 bg-white px-5 py-4">
+              <p className="text-sm leading-relaxed text-[#2c4450]">
+                sugarcareclinics.com
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#2c4450]">
+                sugarcareclinic.com
+              </p>
+            </article>
           </div>
         </div>
       </section>
 
-      <section className="scroll-mt-6 border-t border-[#225864]/12 px-5 py-12 sm:px-8 md:px-12 md:py-16">
-        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-2 lg:items-start">
-          <div id="win" aria-labelledby="win-heading" className="scroll-mt-6">
-            <p className="mb-3 font-mono text-[11px] font-medium tracking-wide text-[#2a6b4a] uppercase">
-              Our reading
-            </p>
-            <h2
-              id="win-heading"
-              className="text-2xl font-medium tracking-tight text-balance md:text-3xl"
-            >
-              Where you can win first
-            </h2>
-
-            <ol className="mt-6 space-y-3">
-              {WIN_ITEMS.map((item, index) => (
-                <li
-                  key={item.kicker}
-                  className={
-                    item.tone === "win"
-                      ? "rounded-xl border border-[#45ab8d]/35 bg-[#45ab8d]/[0.07] px-5 py-4"
-                      : "rounded-xl border border-[#225864]/12 bg-white px-5 py-4"
-                  }
-                >
-                  <p className="text-sm leading-relaxed text-[#2c4450]">
-                    <span className="font-medium text-[#11333c]">
-                      {index + 1}. {item.kicker}
-                    </span>{" "}
-                    {item.body}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div id="do" aria-labelledby="do-heading" className="scroll-mt-6">
-            <h2
-              id="do-heading"
-              className="text-2xl font-medium tracking-tight text-balance md:text-3xl"
-            >
-              What we would do
-            </h2>
-
-            <ol className="mt-6 space-y-3">
-              {DO_ITEMS.map((item, index) => (
-                <li
-                  key={item.title}
-                  className="flex gap-4 rounded-xl border border-[#225864]/12 bg-white p-4"
-                >
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#11333c] font-mono text-[11px] font-medium text-white">
-                    {index + 1}
-                  </span>
-                  <div>
-                    <p className="text-sm font-medium text-[#11333c]">
-                      {item.title}
-                    </p>
-                    <p className="mt-1 text-sm leading-relaxed text-[#2c4450]">
-                      {item.body}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-
-            <p className="mt-5 text-sm leading-relaxed text-[#5c6b73]">
-              Two site items are worth tidying. Your doctors and dietitians pages
-              say profiles are &ldquo;coming soon&rdquo;. And preventify.me is
-              still live with older content and does not point to
-              sugarcareclinics.com.
-            </p>
+      <section
+        id="site"
+        aria-labelledby="site-heading"
+        className="scroll-mt-6 border-t border-[#225864]/12 bg-[#F7F7F7]/70 px-5 py-12 sm:px-8 md:px-12 md:py-16"
+      >
+        <div className="mx-auto max-w-6xl">
+          <h2
+            id="site-heading"
+            className="max-w-4xl text-2xl font-medium tracking-tight text-balance md:text-3xl"
+          >
+            Why changing your own site will not move this on its own
+          </h2>
+          <div className="mt-5 max-w-4xl">
+            <Prose>
+              Your Gulf parents post shows the point. Gemini read it and cited
+              it. ChatGPT answered the same question from government pages and
+              did not cite it. An AI answer is assembled from the pages each
+              engine trusts for that question, and many of those pages are not
+              yours: government scheme pages, Gulf diaspora guides, rival doctor
+              sites and directories. Your site can hold the facts. Whether an
+              engine uses them depends on what else it reads, and that differs by
+              engine and by question.
+            </Prose>
           </div>
         </div>
+      </section>
 
-        <div className="mx-auto mt-8 max-w-6xl rounded-2xl border border-[#225864]/12 bg-white px-5 py-5 sm:px-6">
-          <Prose>
-            Changing your own site will not move these shortlists on its own. On
-            the money prompt, the engines read rival doctor sites, hospital
-            department pages and directories such as Justdial, Practo and
-            threebestrated.in. A patient who asks AI for the best clinic is shown
-            the specialists those pages name. Your site can give AI the facts, but
-            the district answer is assembled from pages you do not control, and
-            from doctors those pages can name.
+      <section
+        id="do"
+        aria-labelledby="do-heading"
+        className="scroll-mt-6 border-t border-[#225864]/12 px-5 py-12 sm:px-8 md:px-12 md:py-16"
+      >
+        <div className="mx-auto max-w-6xl">
+          <h2
+            id="do-heading"
+            className="text-2xl font-medium tracking-tight text-balance md:text-3xl"
+          >
+            What Dodox would do
+          </h2>
+          <Prose className="mt-5 max-w-3xl">
+            We would work on the questions that bring you patients, and measure
+            the result in patient enrolments and enquiries from families abroad,
+            not in mentions.
           </Prose>
+
+          <ol className="mt-8 grid gap-3 md:grid-cols-3">
+            {DO_ITEMS.map((item, index) => (
+              <li
+                key={item.title}
+                className="rounded-xl border border-[#225864]/12 bg-white p-5"
+              >
+                <span className="flex size-7 items-center justify-center rounded-full bg-[#11333c] font-mono text-[11px] font-medium text-white">
+                  {index + 1}
+                </span>
+                <p className="mt-4 text-sm font-medium text-[#11333c]">
+                  {item.title}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[#2c4450]">
+                  {item.body}
+                </p>
+              </li>
+            ))}
+          </ol>
+
+          <Prose className="mt-6 max-w-3xl">
+            We would track the same family and town questions on all three
+            engines over time, so you can see whether enrolments and Gulf
+            enquiries move with them.
+          </Prose>
+
+          <p className="mt-5 max-w-3xl text-sm leading-relaxed text-[#5c6b73]">
+            Two site items are worth tidying. Your doctors and dietitians pages
+            say profiles are &ldquo;coming soon&rdquo;. And preventify.me is
+            still live with older content and does not point to
+            sugarcareclinics.com.
+          </p>
         </div>
       </section>
 
@@ -826,9 +915,9 @@ export default function PreventifyBrief() {
 
           <ol className="mt-8 grid gap-3 md:grid-cols-3">
             {[
-              "Which doctors lead care at each clinic, and which of them can be named publicly.",
-              "Which name you want patients and AI to use: SugarCARE Clinics, Preventify, or both together.",
-              "Which towns and patient groups matter most to you this year, including families arranging care from the Gulf.",
+              "How many enquiries come from families abroad today, and through which channel.",
+              "Which towns open next, and when.",
+              "Which brand name you want to lead with: SugarCARE Clinics or Preventify.",
             ].map((item, index) => (
               <li
                 key={item}
@@ -847,7 +936,7 @@ export default function PreventifyBrief() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <Prose className="max-w-2xl">
               Bring these to a 10 minute calibration call. That is enough to
-              settle them and choose what to test first.
+              settle them and choose what to work on first.
             </Prose>
             <p className="text-sm font-medium text-[#11333c]">
               Rudra Narayan Ghosh, Dodox
@@ -860,9 +949,11 @@ export default function PreventifyBrief() {
         <p className="mx-auto max-w-6xl text-[11px] leading-relaxed text-[#5c6b73]/75">
           18 patient questions that did not name you, asked on ChatGPT logged
           out, 1 Jan 2027, 12:00 to 12:11 PM IST. The money prompt was run twice
-          on ChatGPT. Six of the questions were also asked on Gemini signed out
-          and Perplexity, 12:11 to 12:18 PM IST. Each question ran once per
-          engine, apart from that rerun. Answers change between runs and the
+          on ChatGPT. Six of those questions were also asked on Gemini signed out
+          and Perplexity, 12:11 to 12:18 PM IST. Three questions from families
+          abroad were asked on ChatGPT logged out, Gemini signed out and
+          Perplexity, 1:31 to 1:38 PM IST. Each question ran once per engine,
+          apart from the money prompt rerun. Answers change between runs and the
           samples are small, so treat the counts as directional. Links show what
           each engine used, not proof of why it chose anyone.
         </p>
