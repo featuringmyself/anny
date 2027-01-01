@@ -14,7 +14,7 @@ export const ahrefsCompare: CompareContent = {
     "Ahrefs Brand Radar tracks brand mentions and citations in AI answers, with a large prompt index and custom prompt packs from $50/mo. Dodox is the fit when the team wants a published monthly workflow on its own buyer prompts, then an audit, a Snapshot, or managed work. Keep Ahrefs when backlinks, keywords, and crawl history are still the main job.",
   prices: {
     dodox: {
-      amount: "$10/mo",
+      amount: "$19/mo",
       note: "AI Monitoring, after a free first month. The Agent is $150/mo and includes Monitoring.",
     },
     competitor: {
@@ -26,7 +26,7 @@ export const ahrefsCompare: CompareContent = {
   products: [
     {
       name: "Dodox",
-      body: "Dodox is an AI search visibility product for marketing teams. It tracks whether answer engines name a brand, which sources those answers cite, and how that compares with competitors on the same prompts. AI Monitoring is free for the first month, then $10/mo. No credit card required. The SEO & GEO Agent is $150/mo and includes Monitoring. Dodox is not a classic SEO crawler.",
+      body: "Dodox is an AI search visibility product for marketing teams. It tracks whether answer engines name a brand, which sources those answers cite, and how that compares with competitors on the same prompts. AI Monitoring is free for the first month, then $19/mo. No credit card required. The SEO & GEO Agent is $150/mo and includes Monitoring. Dodox is not a classic SEO crawler.",
     },
     {
       name: "Ahrefs Brand Radar",
@@ -135,7 +135,14 @@ export const ahrefsCompare: CompareContent = {
       answer:
         "Yes. Backlinks, keyword research, and crawl history remain Ahrefs' job. Dodox does not replace that toolkit.",
       paragraphs: [
-        "Dodox does not sell a referring-domain index, a keyword database, or a technical site crawler. Teams that already live in Ahrefs for SEO can keep that subscription. The free Dodox Domain Rating checker is a public lookup of Ahrefs Domain Rating. It is not Dodox's AI visibility product.",
+        {
+          before:
+            "Dodox does not sell a referring-domain index, a keyword database, or a technical site crawler. Teams that already live in Ahrefs for SEO can keep that subscription. The free Dodox ",
+          href: "/tools/domain-rating-checker",
+          label: "Domain Rating checker",
+          after:
+            " is a public lookup of Ahrefs Domain Rating. It is not Dodox's AI visibility product.",
+        },
         "The overlap is AI answers. If the team only needs a side report inside a tool it already pays for, Brand Radar may be enough. If AI answers are a weekly operating channel, the team still needs a workflow for mentions, citations, and the next action.",
       ],
     },
@@ -151,7 +158,7 @@ export const ahrefsCompare: CompareContent = {
   pricing: [
     {
       label: "Entry AI tracking",
-      dodox: "AI Monitoring, first month free, then $10/mo. No credit card required.",
+      dodox: "AI Monitoring, first month free, then $19/mo. No credit card required.",
       competitor: "Custom prompts, $50/mo for 2,500 checks. One check is one prompt, one platform, one location.",
     },
     {

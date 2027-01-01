@@ -8,7 +8,7 @@ import { absoluteUrl, pageMetadata, webpageJsonLd } from "@/lib/seo";
 
 const title = "Pricing · Dodox";
 const description =
-  "AI Monitoring first month free, then $10/mo. No credit card required. SEO & GEO Agent + Monitoring at $150 (includes Monitoring). Managed services start at $250/mo.";
+  "AI Monitoring first month free, then $19/mo. No credit card required. SEO & GEO Agent + Monitoring at $150 (includes Monitoring). Managed services start at $250/mo.";
 
 export const metadata = pageMetadata({
   path: "/pricing",
@@ -32,7 +32,12 @@ export default function PricingPage() {
     <main className="flex flex-col gap-3 px-3 py-3 pb-3 sm:gap-4 sm:px-4 sm:pb-4">
       <JsonLd
         data={{
-          ...webpageJsonLd({ path: "/pricing", title, description }),
+          ...webpageJsonLd({
+            path: "/pricing",
+            title,
+            description,
+            dateModified: "2026-12-29",
+          }),
           offers: pricingOffersJsonLd(),
         }}
       />

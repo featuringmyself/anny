@@ -7,6 +7,8 @@ import {
   getCaseStudyBySlug,
   getCaseStudySlugs,
 } from "@/components/pages/case-studies/data";
+import { PageBreadcrumbs } from "@/components/pages/shared/PageBreadcrumbs";
+import { FOUNDER_AUTHOR } from "@/lib/authors";
 import {
   absoluteUrl,
   breadcrumbJsonLd,
@@ -41,12 +43,23 @@ export async function generateMetadata({
   }
 
   if (study.seo?.index) {
-    return pageMetadata({
+    const metadata = pageMetadata({
       path: `/case-studies/${study.slug}`,
       title: study.seo.title,
       description: study.seo.description,
+      image: false,
       robots: { index: true, follow: true },
     });
+
+    return {
+      ...metadata,
+      alternates: {
+        ...metadata.alternates,
+        types: {
+          "text/markdown": absoluteUrl(`/case-studies/${study.slug}.md`),
+        },
+      },
+    };
   }
 
   return {
@@ -76,6 +89,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const path = `/case-studies/${study.slug}`;
   const title = study.seo?.title ?? `${study.company} case study - ${SITE_NAME}`;
   const description = study.seo?.description ?? study.dek;
+  const datePublished = study.datePublished;
+  const dateModified = study.dateModified ?? study.datePublished;
 
   return (
     <main>
@@ -86,6 +101,10 @@ export default async function CaseStudyPage({ params }: PageProps) {
               path,
               title,
               description,
+              image: absoluteUrl(`${path}/opengraph-image`),
+              imageAlt: study.seo.title,
+              datePublished,
+              dateModified,
             })}
           />
           <JsonLd
@@ -95,11 +114,18 @@ export default async function CaseStudyPage({ params }: PageProps) {
               "@id": `${absoluteUrl(path)}#article`,
               headline: study.title,
               description,
-              dateModified: "2026-12-24",
+              datePublished,
+              dateModified,
               inLanguage: "en",
               mainEntityOfPage: absoluteUrl(path),
               url: absoluteUrl(path),
-              author: { "@id": `${SITE_URL}#organization` },
+              author: {
+                "@type": "Person",
+                name: FOUNDER_AUTHOR.name,
+                url: absoluteUrl(FOUNDER_AUTHOR.path),
+                jobTitle: FOUNDER_AUTHOR.role,
+                sameAs: [FOUNDER_AUTHOR.linkedIn],
+              },
               publisher: { "@id": `${SITE_URL}#organization` },
               about: {
                 "@type": "Organization",
@@ -111,9 +137,19 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <JsonLd
             data={breadcrumbJsonLd([
               { name: "Home", path: "/" },
+              { name: "Case studies", path: "/case-studies" },
               { name: study.company, path },
             ])}
           />
+          <div className="px-6 pt-6 md:px-12">
+            <PageBreadcrumbs
+              items={[
+                { name: "Home", href: "/" },
+                { name: "Case studies", href: "/case-studies" },
+                { name: study.company },
+              ]}
+            />
+          </div>
         </>
       ) : null}
       <CaseStudyView study={study} />

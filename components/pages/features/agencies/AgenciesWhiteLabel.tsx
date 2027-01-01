@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { TalkToSalesButton } from "@/components/talk-to-sales";
 
 const points = [
@@ -29,7 +31,12 @@ export default function AgenciesWhiteLabel() {
         </h2>
         <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-400 text-balance">
           Deliver GEO as a productized service under your own name. Clients get a clean portal; you
-          keep the relationship, the pricing power, and the margin.
+          keep the relationship, the pricing power, and the margin. For a one-time client standing,
+          use{" "}
+          <Link href="/standings" className="text-white underline underline-offset-2">
+            Dodox Snapshots
+          </Link>
+          .
         </p>
         <div className="mt-8">
           <TalkToSalesButton

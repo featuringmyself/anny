@@ -155,10 +155,8 @@ export default function ServicesHero() {
         <h1
           id="services-hero-heading"
           className="text-4xl font-bold text-balance text-[#225864] md:text-6xl"
+          aria-label={`Monitor and boost your brand's visibility on ${AI_MODELS_PHRASE}`}
         >
-          <span className="sr-only">
-            Monitor and boost your brand&apos;s visibility on {AI_MODELS_PHRASE}
-          </span>
           <span aria-hidden="true">
             Monitor &amp; Boost Your Brand&apos;s Visibility on{" "}
             <RotatingModelName />
@@ -166,7 +164,7 @@ export default function ServicesHero() {
         </h1>
 
         <p className="max-w-4xl text-base leading-tight font-semibold text-balance text-zinc-800 md:text-lg">
-          Dodox is an award-winning GEO agency and the creator of the #1
+          Dodox is an award-winning GEO agency and the creator of the
           open-source AI search optimization tool, a powerful alternative to
           Profound, Semrush AI Toolkit, and Otterly AI.
         </p>

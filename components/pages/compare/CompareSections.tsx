@@ -1,6 +1,34 @@
+import Link from "next/link";
+
 import { brand } from "@/components/Home/brand";
 
-import type { ComparePrice, CompareSection } from "./types";
+import type { CompareParagraph, ComparePrice, CompareSection } from "./types";
+
+function paragraphKey(paragraph: CompareParagraph) {
+  return typeof paragraph === "string"
+    ? paragraph
+    : `${paragraph.before}${paragraph.label}${paragraph.after}`;
+}
+
+function CompareParagraphText({ paragraph }: { paragraph: CompareParagraph }) {
+  if (typeof paragraph === "string") {
+    return paragraph;
+  }
+
+  return (
+    <>
+      {paragraph.before}
+      <Link
+        href={paragraph.href}
+        className="font-semibold underline underline-offset-4"
+        style={{ color: brand.tertiary }}
+      >
+        {paragraph.label}
+      </Link>
+      {paragraph.after}
+    </>
+  );
+}
 
 export function CompareHeading({
   id,
@@ -177,11 +205,11 @@ export function CompareNarrative({
             </p>
             {section.paragraphs.map((paragraph) => (
               <p
-                key={paragraph}
+                key={paragraphKey(paragraph)}
                 className="mt-4 text-base leading-relaxed font-medium"
                 style={{ color: brand.body }}
               >
-                {paragraph}
+                <CompareParagraphText paragraph={paragraph} />
               </p>
             ))}
           </article>

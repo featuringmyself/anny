@@ -10,7 +10,11 @@ export function MarketingChrome({
   children: ReactNode;
 }) {
   const pathname = usePathname();
-  if (pathname.startsWith("/audits/") || pathname === "/register") {
+  if (
+    pathname.startsWith("/audits/") ||
+    pathname.startsWith("/r/") ||
+    pathname === "/register"
+  ) {
     return null;
   }
   return children;

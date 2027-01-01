@@ -109,7 +109,7 @@ export default function PricingFeatures() {
               <p className="text-center text-sm font-bold" style={{ color: TERTIARY }}>
                 Monitoring
                 <span className="mt-0.5 block text-xs font-semibold text-zinc-500">
-                  First month free · then $10/mo
+                  First month free · then $19/mo
                 </span>
               </p>
             </div>

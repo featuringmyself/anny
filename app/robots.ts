@@ -36,17 +36,12 @@ const AI_BOTS = [
   "cohere-ai",
 ] as const;
 
-const CASE_STUDY_DISALLOW = [
-  "/case-studies/life-pro-fitness",
-  "/case-studies/winn-dixie",
-] as const;
-
-const DISALLOW = ["/api/", "/audits/", ...CASE_STUDY_DISALLOW] as const;
+const DISALLOW = ["/api/", "/audits/", "/r/"] as const;
 
 /**
  * Extra Allow prefixes for AI bots are signals (GEO / citation surfaces), not a
  * whitelist. The real crawl policy is Allow: / plus the shared disallows.
- * `/audits/` stays disallowed for private outreach reports and screenshot assets.
+ * `/audits/` and `/r/` stay disallowed for private outreach reports and screenshot assets.
  * Public offer: `/aeo-audit` (legacy `/audit` 301s here).
  */
 const AI_BOT_ALLOW_SIGNALS = [
@@ -55,6 +50,7 @@ const AI_BOT_ALLOW_SIGNALS = [
   "/llms-full.txt",
   "/ai-instructions",
   "/blog",
+  "/docs",
   "/rss.xml",
   "/tools/",
   "/aeo-audit",

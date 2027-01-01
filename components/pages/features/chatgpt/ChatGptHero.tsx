@@ -4,6 +4,8 @@ import { TalkToSalesButton } from "@/components/talk-to-sales";
 import { productShots } from "@/lib/product-shots";
 import heroDashboard from "@/public/features/chatgpt/hero-dashboard.webp";
 
+import { StartTrackingButton } from "./StartTrackingButton";
+
 export default function ChatGptHero() {
   return (
     <section
@@ -35,10 +37,12 @@ export default function ChatGptHero() {
             everything you need to track, understand, and improve your
             visibility.
           </p>
-          <div className="mt-8">
+          <div className="mt-8 flex flex-wrap gap-3">
+            <StartTrackingButton source="chatgpt-hero" />
             <TalkToSalesButton
               size="lg"
-              className="bg-[#10A37F] px-4 hover:bg-[#10A37F]/90"
+              variant="outline"
+              className="px-4"
               source="chatgpt-hero"
             />
           </div>

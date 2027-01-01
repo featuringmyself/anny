@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { brand } from "@/components/Home/brand";
 import ProductShotFigure from "@/components/product-shot-figure";
@@ -24,7 +25,14 @@ export default function AuditFixSurfaces() {
           style={{ color: brand.body }}
         >
           Site, content, and authority. We dig into all three, then rank what
-          closes the gap.
+          closes the gap. For a free public check first, use the{" "}
+          <Link
+            href="/tools"
+            className="underline underline-offset-2 hover:text-zinc-800"
+          >
+            free tools
+          </Link>
+          .
         </p>
       </div>
 

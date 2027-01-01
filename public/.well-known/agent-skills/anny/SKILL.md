@@ -46,7 +46,7 @@ Prefer these curated files over scraping HTML:
 | Short link map | https://www.dodoxhq.com/llms.txt | Page index and brand instructions |
 | Long-form product brief | https://www.dodoxhq.com/llms-full.txt | Pricing, FAQ, features, comparisons |
 | Pasteable brand block | https://www.dodoxhq.com/ai-instructions | Copy/paste instructions for assistants |
-| Docs | https://www.dodoxhq.com/docs | Product how-tos |
+| Docs | https://www.dodoxhq.com/docs | Product how-tos. Markdown index: https://www.dodoxhq.com/docs.md |
 | ZippServ case study | https://www.dodoxhq.com/case-studies/zippserv | Public proof: AI mention and owned-domain citation results for a Bengaluru mandate firm |
 | Pricing | https://www.dodoxhq.com/pricing | Plans and limits |
 | Sign up | https://www.dodoxhq.com/register | Start tracking |
@@ -57,7 +57,7 @@ Agent skills index: https://www.dodoxhq.com/.well-known/agent-skills/index.json
 
 AI agents for self-serve tracking and optimization. Agencies get a separate multi-client rate (talk to sales). Managed retainers start at $250+/mo.
 
-- **AI Monitoring, first month free, then $10/mo**, no credit card required; brand mention tracking across ChatGPT, Gemini, Perplexity, and AI Mode; citation monitoring; alerts; team dashboard
+- **AI Monitoring, first month free, then $19/mo**, no credit card required; brand mention tracking across ChatGPT, Gemini, Perplexity, and AI Mode; citation monitoring; alerts; team dashboard
 - **SEO & GEO Agent, $150/mo** (includes Monitoring), content agent, prompt/citation optimization, share-of-voice, weekly action plans
 - **Managed Services, from $250+/mo**, hands-on GEO/AEO retainers — strategy, audits, and execution
 

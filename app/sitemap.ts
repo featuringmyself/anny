@@ -5,6 +5,7 @@ export const revalidate = 60;
 import { getRoleSlugs } from "@/components/pages/careers/roles";
 import { getIndexableCaseStudies } from "@/components/pages/case-studies/data";
 import { getBlogSitemapEntries } from "@/lib/blog/content";
+import { getDocSlugs } from "@/lib/docs/articles";
 import { SITE_URL } from "@/lib/site";
 import {
   getSitemapLastModifiedLookup,
@@ -22,6 +23,8 @@ const routes: {
   { path: "/services", changeFrequency: "weekly", priority: 0.9 },
   { path: "/aeo-audit", changeFrequency: "weekly", priority: 0.85 },
   { path: "/faq", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/about", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/case-studies", changeFrequency: "monthly", priority: 0.75 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.6 },
   { path: "/docs", changeFrequency: "monthly", priority: 0.7 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
@@ -95,5 +98,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.75,
   }));
 
-  return [...staticEntries, ...blogEntries, ...careerEntries, ...caseStudyEntries];
+  const docEntries = getDocSlugs().map((slug) => ({
+    url: `${SITE_URL}/docs/${slug}`,
+    lastModified: lastModifiedFor(`/docs/${slug}`),
+    changeFrequency: "monthly" as const,
+    priority: 0.65,
+  }));
+
+  return [
+    ...staticEntries,
+    ...blogEntries,
+    ...careerEntries,
+    ...caseStudyEntries,
+    ...docEntries,
+  ];
 }

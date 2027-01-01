@@ -17,17 +17,17 @@ export const faqs: FaqItem[] = [
   {
     question: "Does the Agent include Monitoring?",
     answer:
-      "Yes. The SEO & GEO Agent plan at $150/mo includes everything in AI Monitoring, plus the agent that ships SEO and GEO work. AI Monitoring alone is free for the first month, then $10/mo, if you only need tracking and alerts. No credit card is required to start.",
+      "Yes. The SEO & GEO Agent plan at $150/mo includes everything in AI Monitoring, plus the agent that ships SEO and GEO work. AI Monitoring alone is free for the first month, then $19/mo, if you only need tracking and alerts. No credit card is required to start.",
   },
   {
     question: "Is the first month of AI Monitoring free?",
     answer:
-      "Yes. AI Monitoring is free for the first month, and no credit card is required to start. After that, Monitoring is $10/mo. The SEO & GEO Agent stays $150/mo and includes Monitoring.",
+      "Yes. AI Monitoring is free for the first month, and no credit card is required to start. After that, Monitoring is $19/mo. The SEO & GEO Agent stays $150/mo and includes Monitoring.",
   },
   {
     question: "Do I need to install anything or change my website?",
     answer:
-      "Nope. No code, no plugins, no website changes required to start monitoring. Enter your URL and begin tracking. Managed services are optional if you want us to run the work for you.",
+      "Nope. No code, no plugins, no website changes required to start monitoring. Enter your URL and begin tracking. Managed services are optional if you want us to run the work for you. For a free public check of crawl access, llms.txt, or AI readiness, use the free tools.",
   },
   {
     question: "What's a good Visibility Score?",

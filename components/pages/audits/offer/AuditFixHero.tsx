@@ -35,9 +35,8 @@ export default function AuditFixHero() {
           id="audit-offer-hero-heading"
           className="w-full max-w-3xl text-[1.65rem] leading-[1.2] font-bold tracking-tight sm:text-5xl sm:leading-[1.08]"
           style={{ color: brand.tertiary }}
+          aria-label={AUDIT_HERO_HEADLINE}
         >
-          <span className="sr-only">{AUDIT_HERO_HEADLINE}</span>
-
           <span aria-hidden="true" className="block text-balance">
             Why <RotatingModelName /> doesn&apos;t recommend you
             <span className="mt-2 hidden text-[0.55em] text-zinc-500 sm:block">

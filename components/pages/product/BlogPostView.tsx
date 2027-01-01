@@ -86,7 +86,9 @@ export default function BlogPostView({ post }: { post: BlogPostArticle }) {
           {post.author?.name ? (
             <span className="inline-flex items-center gap-1.5">
               <User className="size-3.5" strokeWidth={1.75} aria-hidden />
-              {post.author.name}
+              <Link href="/about" className="underline-offset-2 hover:underline">
+                {post.author.name}
+              </Link>
               {post.author.role ? ` · ${post.author.role}` : ""}
             </span>
           ) : null}

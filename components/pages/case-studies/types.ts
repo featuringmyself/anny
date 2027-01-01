@@ -56,6 +56,9 @@ export type CaseStudy = {
   dek: string;
   category: string;
   lastUpdated: string;
+  /** ISO date. Required when the study is indexable. */
+  datePublished?: string;
+  dateModified?: string;
   seo?: CaseStudySeo;
   intro?: string[];
   trackingNote?: string;

@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@react-pdf/renderer"],
   outputFileTracingIncludes: {
     "/sitemap.xml": ["./lib/sitemap-git-dates.json"],
+    "/api/r/preventify/pdf": [
+      "./public/r/preventify/**/*",
+      "./public/fonts/space-grotesk/**/*",
+    ],
   },
   images: {
     remotePatterns: [
@@ -88,6 +92,18 @@ const nextConfig: NextConfig = {
         destination: "/api/blog/:slug/markdown",
       },
       {
+        source: "/case-studies/:slug.md",
+        destination: "/api/case-studies/:slug/markdown",
+      },
+      {
+        source: "/docs.md",
+        destination: "/api/docs/markdown",
+      },
+      {
+        source: "/docs/:slug.md",
+        destination: "/api/docs/:slug/markdown",
+      },
+      {
         source: "/ingest/static/:path*",
         destination: "https://us-assets.i.posthog.com/static/:path*",
       },
@@ -133,6 +149,27 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/blog/:slug.md",
+        headers: [
+          { key: "Content-Type", value: "text/markdown; charset=utf-8" },
+          { key: "Access-Control-Allow-Origin", value: "*" },
+        ],
+      },
+      {
+        source: "/case-studies/:slug.md",
+        headers: [
+          { key: "Content-Type", value: "text/markdown; charset=utf-8" },
+          { key: "Access-Control-Allow-Origin", value: "*" },
+        ],
+      },
+      {
+        source: "/docs.md",
+        headers: [
+          { key: "Content-Type", value: "text/markdown; charset=utf-8" },
+          { key: "Access-Control-Allow-Origin", value: "*" },
+        ],
+      },
+      {
+        source: "/docs/:slug.md",
         headers: [
           { key: "Content-Type", value: "text/markdown; charset=utf-8" },
           { key: "Access-Control-Allow-Origin", value: "*" },

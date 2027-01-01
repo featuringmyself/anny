@@ -14,7 +14,7 @@ export const semrushCompare: CompareContent = {
     "The Semrush AI Visibility Toolkit is a real product at $99/mo per domain, with a visibility score, competitor research, prompt research, and 25 daily tracked prompts. Dodox is the fit when AI answers are the workflow and the team wants mention and citation detail plus a path to execution. Keep Semrush when SEO, PPC, content, and social need to sit in one vendor.",
   prices: {
     dodox: {
-      amount: "$10/mo",
+      amount: "$19/mo",
       note: "AI Monitoring, after a free first month. The Agent is $150/mo and includes Monitoring.",
     },
     competitor: {
@@ -26,7 +26,7 @@ export const semrushCompare: CompareContent = {
   products: [
     {
       name: "Dodox",
-      body: "Dodox tracks whether ChatGPT, Gemini, Perplexity, AI Mode, and other named engines mention a brand, which sources they cite, and what to do next. AI Monitoring is free for the first month, then $10/mo. No credit card required. The SEO & GEO Agent is $150/mo and includes Monitoring. Dodox is not an all-in-one marketing suite.",
+      body: "Dodox tracks whether ChatGPT, Gemini, Perplexity, AI Mode, and other named engines mention a brand, which sources they cite, and what to do next. AI Monitoring is free for the first month, then $19/mo. No credit card required. The SEO & GEO Agent is $150/mo and includes Monitoring. Dodox is not an all-in-one marketing suite.",
     },
     {
       name: "Semrush AI Visibility Toolkit",
@@ -115,7 +115,7 @@ export const semrushCompare: CompareContent = {
         "On 20 December 2026, the base toolkit was $99/mo, with 25 tracked prompts, one Brand Performance domain, and no free trial.",
       paragraphs: [
         "The knowledge base says each extra user needs another $99 license, and an extra Brand Performance domain is $99/mo. Fifty more tracked prompts are $60/mo. Semrush One bundles SEO and AI visibility, with 50, 100, or 200 tracked prompts on Starter, Pro+, and Advanced.",
-        "Dodox's public plans are Monitoring at $10/mo after a free first month, and the Agent at $150/mo. The Dodox pricing page does not publish a prompt cap, so this page does not invent one to make the seat math look cleaner.",
+        "Dodox's public plans are Monitoring at $19/mo after a free first month, and the Agent at $150/mo. The Dodox pricing page does not publish a prompt cap, so this page does not invent one to make the seat math look cleaner.",
       ],
     },
     {
@@ -150,7 +150,7 @@ export const semrushCompare: CompareContent = {
   pricing: [
     {
       label: "AI visibility entry",
-      dodox: "AI Monitoring, first month free, then $10/mo. No credit card required.",
+      dodox: "AI Monitoring, first month free, then $19/mo. No credit card required.",
       competitor: "$99/mo per domain. Pricing page shows this billed annually. No free trial.",
     },
     {
