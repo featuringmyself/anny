@@ -84,19 +84,6 @@ function SectionLabel({ children }: { children: ReactNode }) {
 }
 
 const SECTION_LINKS = [
-  {
-    href: "#knows",
-    label: "AI knows your towns and your prices. It does not know your doctors.",
-  },
-  {
-    href: "#picks",
-    label: "How AI picks: a named doctor, and a role for each clinic",
-  },
-  { href: "#money", label: "The money prompt" },
-  {
-    href: "#have",
-    label: "What you have, and what AI repeats about you",
-  },
   { href: "#win", label: "Where you can win first" },
   { href: "#do", label: "What we would do" },
   { href: "#three", label: "Three things only your team knows" },
@@ -139,11 +126,11 @@ export default function PreventifyBrief() {
             clinic in Malappuram&rdquo;, it names doctors.
           </h1>
           <nav
-            aria-label="Contents"
+            aria-label="Jump to"
             className="mt-8 overflow-hidden rounded-2xl border border-[#225864]/12 bg-white"
           >
-            <p className="border-b border-[#225864]/10 px-5 py-3 font-mono text-[11px] font-medium tracking-wide text-[#225864]/55 uppercase sm:px-6">
-              Contents
+            <p className="border-b border-[#225864]/10 px-5 py-3 font-mono text-[11px] font-medium tracking-wide text-[#225864]/55 sm:px-6">
+              Jump to
             </p>
             <ol className="divide-y divide-[#225864]/10">
               {SECTION_LINKS.map((item, index) => (
