@@ -6,6 +6,7 @@ import {
 } from "@/components/ui/accordion";
 import { brand } from "@/components/Home/brand";
 
+import { CompareHeading } from "./CompareSections";
 import type { CompareFaq as CompareFaqItem } from "./types";
 
 export default function CompareFaq({
@@ -18,31 +19,26 @@ export default function CompareFaq({
       className="w-full rounded-2xl bg-white"
       aria-labelledby="compare-faq-heading"
     >
-      <div className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
-        <h2
-          id="compare-faq-heading"
-          className="text-[1.75rem] leading-tight font-bold tracking-tight sm:text-3xl"
-          style={{ color: brand.tertiary }}
-        >
-          Questions this comparison still gets
-        </h2>
-        <Accordion defaultValue={["item-0"]} className="mt-8">
-          {faqs.map((faq, index) => (
-            <AccordionItem
-              key={faq.question}
-              value={`item-${index}`}
-              className="border-b border-zinc-900/10"
-            >
-              <AccordionTrigger className="py-5 text-base font-semibold hover:no-underline">
-                {faq.question}
-              </AccordionTrigger>
-              <AccordionContent className="text-base leading-relaxed">
-                <p style={{ color: brand.body }}>{faq.answer}</p>
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </div>
+      <CompareHeading
+        id="compare-faq-heading"
+        title="Questions this comparison still gets"
+      />
+      <Accordion defaultValue={["item-0"]} className="mx-auto mt-8 max-w-2xl px-6 pb-16 sm:pb-20">
+        {faqs.map((faq, index) => (
+          <AccordionItem
+            key={faq.question}
+            value={`item-${index}`}
+            className="border-b border-zinc-900/10"
+          >
+            <AccordionTrigger className="py-5 text-base font-semibold hover:no-underline">
+              {faq.question}
+            </AccordionTrigger>
+            <AccordionContent className="text-base leading-relaxed">
+              <p style={{ color: brand.body }}>{faq.answer}</p>
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
     </section>
   );
 }

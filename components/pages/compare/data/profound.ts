@@ -12,6 +12,16 @@ export const profoundCompare: CompareContent = {
   headline: "Both track AI answers. The purchase is an enterprise contract, or a published price.",
   shortAnswer:
     "Profound now sells custom Enterprise plans, with up to 11 answer engines, SSO, SOC 2, an API, and Agents. Dodox publishes Monitoring at $19/mo after a free first month and the Agent at $150/mo, plus a $100 audit and $10 agency Snapshots. Choose Profound for enterprise controls and engine breadth. Choose Dodox for a self-serve start and a published monthly price.",
+  prices: {
+    dodox: {
+      amount: "$19/mo",
+      note: "AI Monitoring, after a free first month. The Agent is $150/mo and includes Monitoring.",
+    },
+    competitor: {
+      amount: "Custom quote",
+      note: "Enterprise only. Profound publishes no self-serve price for new subscriptions.",
+    },
+  },
   method: compareMethod,
   products: [
     {
