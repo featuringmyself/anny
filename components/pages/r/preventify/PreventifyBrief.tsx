@@ -10,6 +10,7 @@ import logoImg from "@/public/logo.png";
 import { captureProspectEvent } from "../capture";
 import EvidenceShot from "../EvidenceShot";
 import ProspectTracking from "../ProspectTracking";
+import BookPreventifyCallButton from "./BookPreventifyCallButton";
 import { MoneyPromptChart, NamingShareChart } from "./charts";
 import DownloadPreventifyPdfButton from "./DownloadPreventifyPdfButton";
 
@@ -340,7 +341,10 @@ export default function PreventifyBrief() {
             <p className="font-mono text-[11px] font-medium tracking-wide text-[#225864]/55 uppercase">
               Private brief
             </p>
-            <DownloadPreventifyPdfButton />
+            <div className="flex flex-wrap items-center gap-2">
+              <BookPreventifyCallButton compact placement="top" />
+              <DownloadPreventifyPdfButton />
+            </div>
           </div>
 
           <h1 className="mt-4 max-w-4xl text-3xl font-medium tracking-tight text-balance sm:text-4xl md:text-[2.6rem] md:leading-[1.14]">
@@ -868,11 +872,16 @@ export default function PreventifyBrief() {
             ))}
           </ol>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <Prose className="max-w-2xl">
-              Bring these to a 10 minute calibration call. That is enough to
-              settle them and choose what to work on first.
-            </Prose>
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <Prose>
+                Bring these to a 10 minute calibration call. That is enough to
+                settle them and choose what to work on first.
+              </Prose>
+              <div className="mt-5">
+                <BookPreventifyCallButton placement="close" />
+              </div>
+            </div>
             <p className="text-sm font-medium text-[#11333c]">
               Rudra Narayan Ghosh, Dodox
             </p>
