@@ -646,20 +646,7 @@ export default function OwshoBrief() {
             ))}
           </ol>
 
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <Prose>
-                Bring these to a 10 minute call. That is enough to settle them
-                and choose what to work on first.
-              </Prose>
-              <div className="mt-5">
-                <BookOwshoCallButton placement="close" />
-              </div>
-            </div>
-            <p className="text-sm font-medium text-[#11333c]">
-              Rudra Narayan Ghosh, Dodox
-            </p>
-          </div>
+          <BookOwshoCallButton placement="close" variant="card" />
         </div>
       </section>
 
