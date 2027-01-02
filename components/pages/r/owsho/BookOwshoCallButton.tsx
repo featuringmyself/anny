@@ -31,12 +31,12 @@ function BookingLink({
   compact,
   placement,
   fullWidth = false,
-  inverted = false,
+  tone = "ink",
 }: {
   compact?: boolean;
   placement: "top" | "close";
   fullWidth?: boolean;
-  inverted?: boolean;
+  tone?: "ink" | "brand";
 }) {
   return (
     <Link
@@ -45,19 +45,19 @@ function BookingLink({
       rel="noopener noreferrer"
       aria-label={`${BOOKING_LABEL} (opens in a new tab)`}
       onClick={() => trackBooking(placement)}
-      className={`inline-flex items-center justify-center gap-2 rounded-full font-medium transition focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none ${
-        inverted
-          ? "border border-white bg-white text-[#11333c] hover:bg-white/90 focus-visible:ring-white/50 focus-visible:ring-offset-[#11333c]"
+      className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold transition focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none ${
+        tone === "brand"
+          ? "border border-[#45ab8d] bg-[#45ab8d] text-[#0b2228] hover:bg-[#5bb89b] focus-visible:ring-[#45ab8d]/50 focus-visible:ring-offset-[#0b2228]"
           : "border border-[#11333c] bg-[#11333c] text-white hover:bg-[#225864] focus-visible:ring-[#225864]/35 focus-visible:ring-offset-[#FAFAF8]"
       } ${
         compact
-          ? "h-9 px-3.5 text-sm"
-          : "h-11 px-5 text-sm sm:text-[0.95rem]"
+          ? "h-9 px-3.5 text-sm font-medium"
+          : "h-12 px-6 text-[0.95rem]"
       } ${fullWidth ? "w-full sm:w-auto" : ""}`}
     >
       <Calendar
         className={compact ? "size-3.5" : "size-4"}
-        strokeWidth={1.5}
+        strokeWidth={1.75}
         aria-hidden
       />
       {BOOKING_LABEL}
@@ -72,19 +72,20 @@ export default function BookOwshoCallButton({
 }: BookOwshoCallButtonProps) {
   if (variant === "card") {
     return (
-      <div className="mt-8 overflow-hidden rounded-2xl border border-[#225864]/15 bg-[#11333c] text-white">
-        <div className="flex flex-col gap-6 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-10 sm:px-8 sm:py-8">
+      <div className="mt-8 overflow-hidden rounded-2xl bg-[#0b2228] text-white shadow-[0_20px_48px_-28px_rgba(11,34,40,0.85)]">
+        <div className="h-1.5 bg-[#45ab8d]" />
+        <div className="flex flex-col gap-6 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:px-8 sm:py-8">
           <div className="min-w-0 flex-1">
-            <p className="max-w-[34rem] text-[1.05rem] leading-7 text-balance text-white">
+            <p className="max-w-[36rem] text-[1.08rem] font-medium leading-7 text-balance text-white sm:text-[1.28rem] sm:leading-8">
               Bring these to a 10 minute call. That is enough to settle them and
               choose what to work on first.
             </p>
-            <p className="mt-3 text-sm font-medium text-white/70">
+            <p className="mt-3 text-sm font-medium text-white">
               Rudra Narayan Ghosh, Dodox
             </p>
           </div>
-          <div className="shrink-0 sm:pl-4">
-            <BookingLink placement={placement} fullWidth inverted />
+          <div className="shrink-0">
+            <BookingLink placement={placement} fullWidth tone="brand" />
           </div>
         </div>
       </div>
