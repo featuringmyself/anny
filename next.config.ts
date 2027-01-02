@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
       "./public/r/preventify/**/*",
       "./public/fonts/space-grotesk/**/*",
     ],
+    "/api/r/owsho/pdf": [
+      "./public/r/owsho/**/*",
+      "./public/fonts/space-grotesk/**/*",
+    ],
   },
   images: {
     remotePatterns: [
