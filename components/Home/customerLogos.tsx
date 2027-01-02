@@ -76,7 +76,7 @@ export default function CustomerLogos() {
         style={{ color: brand.body }}
       >
         <span className="h-px w-10 bg-zinc-300 sm:w-16" aria-hidden />
-        Trusted by brands growing in AI search
+        Trusted by teams who dominate their AI narrative
         <span className="h-px w-10 bg-zinc-300 sm:w-16" aria-hidden />
       </h2>
 
